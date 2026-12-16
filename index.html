@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var _f=JSON.parse(localStorage.getItem("fin_fid")||"null");if(_f&&!(Date.now()-(+localStorage.getItem("fin_fsaiu")||0)<(_f.min==null?5:_f.min)*60000))document.documentElement.classList.add("trancado");var _t=localStorage.getItem("fin_tema")||"off",_h=new Date().getHours();if(_t==="on"||(_t==="auto"&&(_h>=19||_h<6)))document.documentElement.classList.add("noite")}catch(e){}</script>
 <title>Evolumo</title>
-<meta name="app-version" content="v130">
+<meta name="app-version" content="v131">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1187,6 +1187,39 @@ html body #insCard .iaBloco:only-child{grid-column:1/-1}
 html body .iaPainel .iaBloco{display:block}
 html body #insCard .iaBloco{display:flex;align-items:flex-start;gap:9px}
 html body .iaFala b{color:#7c3aed}html.noite body .iaFala b{color:#c4b5fd}
+/* v131: quadro de hábitos refinado */
+.calhead{grid-template-columns:36px minmax(0,1fr) 36px!important;margin-bottom:12px!important;gap:6px!important}
+.calhead button{width:36px!important;height:36px!important;min-height:0!important;font-size:19px!important;border-radius:11px!important;border:1px solid var(--line)!important;background:transparent!important;box-shadow:none!important;color:var(--mute)!important}
+.calm{font:700 19px/1.2 "Space Grotesk",sans-serif!important;letter-spacing:-.01em}
+#cSub{font-size:11.5px!important;margin-top:1px}
+.yrow{gap:5px!important}
+.yrow button{min-height:40px!important;padding:3px 0!important;border-radius:10px!important;border:1px solid transparent!important;background:var(--soft);font-size:11.5px!important;font-weight:600!important;color:var(--ink);box-shadow:none!important;gap:0!important}
+.yrow button small{font-size:9.5px!important;font-weight:600!important}
+.yrow button[aria-current=true]{border-color:#7c3aed!important;box-shadow:0 0 0 3px rgba(124,58,237,.12)!important;color:#6d28d9}
+.yrow button[aria-current=true] small{color:#7c3aed}
+html.noite .yrow button[aria-current=true]{color:#c4b5fd;border-color:#a78bfa!important}
+html.noite .yrow button[aria-current=true] small{color:#c4b5fd}
+#retroBtn{min-height:36px!important;margin-top:10px!important;border:0!important;border-radius:11px!important;background:rgba(124,58,237,.07)!important;color:#6d28d9!important;font-size:13.5px!important;font-weight:600!important;box-shadow:none!important;display:flex!important;align-items:center;justify-content:center;gap:6px}
+#retroBtn::after{content:"→";font-size:14px;opacity:.8}
+html.noite #retroBtn{background:rgba(167,139,250,.14)!important;color:#c4b5fd!important}
+#retroBtn+p{font-size:11.5px!important;margin:10px 0 6px!important}
+.grid-wrap{margin:0 -2px!important;padding:0 2px 4px!important;scrollbar-width:thin}
+table.hg{border-spacing:4px 5px!important;font-size:11px!important}
+table.hg th{min-width:26px!important;font-size:11px!important;font-weight:600!important;line-height:1.25;padding:0 0 2px!important}
+table.hg th .wk{font-size:9.5px;font-weight:500;opacity:.8}
+table.hg tr:first-child th:first-child{position:sticky;left:0;z-index:2;background:var(--card)}
+table.hg td.nm{background:var(--card)!important;font-size:12.5px!important;font-weight:600!important;max-width:118px!important;padding-right:8px!important;box-shadow:6px 0 8px -6px rgba(16,24,40,.12)}
+table.hg button.c{width:26px!important;height:26px!important;border-radius:7px!important;border:1px solid var(--line)!important;background:transparent!important;transition:transform .12s}
+table.hg button.c:active{transform:scale(.88)}
+table.hg button.c.on{background:var(--hc)!important;border-color:var(--hc)!important;filter:saturate(.82)}
+table.hg button.c.td{box-shadow:none!important;outline:2px solid #7c3aed;outline-offset:1px}
+html.noite table.hg button.c.td{outline-color:#a78bfa}
+table.hg button.c:disabled{opacity:.3!important;background:var(--soft)!important;border-color:transparent!important}
+table.hg td.pc{height:22px!important;font-size:10.5px!important;font-weight:700!important;border-radius:6px!important;color:var(--ink)!important;background-image:linear-gradient(rgba(255,255,255,.6),rgba(255,255,255,.6))!important;font-variant-numeric:tabular-nums}
+table.hg td.pc:empty{background:transparent!important}
+html.noite table.hg td.pc{background-image:linear-gradient(rgba(22,33,42,.5),rgba(22,33,42,.5))!important}
+table.hg td.mp{font-size:11.5px!important;padding-left:6px!important}
+table.hg td{padding:0!important}table.hg td.nm{padding:0 8px 0 4px!important}table.hg th{padding:0 0 2px!important}.grid-wrap{margin:0!important;padding:0 0 4px!important}
 
 </style>
 <section class="view wrap fx" id="v-resumo">
