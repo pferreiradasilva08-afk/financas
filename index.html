@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var _f=JSON.parse(localStorage.getItem("fin_fid")||"null");if(_f&&!(Date.now()-(+localStorage.getItem("fin_fsaiu")||0)<(_f.min==null?5:_f.min)*60000))document.documentElement.classList.add("trancado");var _t=localStorage.getItem("fin_tema")||"off",_h=new Date().getHours();if(_t==="on"||(_t==="auto"&&(_h>=19||_h<6)))document.documentElement.classList.add("noite")}catch(e){}</script>
 <title>Evolumo</title>
-<meta name="app-version" content="v138">
+<meta name="app-version" content="v139">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1495,6 +1495,12 @@ html body #cfgPage .cfgSobre .cfgV{font-size:12.5px!important;align-self:start}
 html body #cfgPage #cfgBv .cfgI{background:var(--acSoft)!important;color:var(--acTxt)!important}
 /* v138: assinatura da marca no selo da Lua */
 html body #insCard .iaBadge{background:var(--ev-grad)!important;color:#fff!important;border:0!important}
+/* v139: componentes globais com os tokens */
+html body .card{border-radius:var(--ev-r-lg)}
+html:not(.noite) body .card:not(#insCard){box-shadow:var(--ev-sh-1),0 0 0 1px color-mix(in srgb,var(--line) 55%,transparent)}
+html body .bar{height:8px;border-radius:999px}
+html body .bar>i,html body .bar>span,html body .bar>div{border-radius:999px}
+html body .card h2{letter-spacing:-.01em}
 
 </style>
 <section class="view wrap fx" id="v-resumo">
