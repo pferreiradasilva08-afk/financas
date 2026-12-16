@@ -38,7 +38,7 @@ const BASE = { fin_ok: '1', fin_bv: '2', fin_perfil: 'geral', fin_v1: JSON.strin
 
   // 1. Aceite dos termos, histórico, novo aceite, política, baixar e excluir
   {
-    const { ctx, pg, externos, csp, erros } = await abre(b, BASE);
+    const { ctx, pg, externos, csp, erros } = await abre(b, Object.assign({}, BASE, { fin_v1: JSON.stringify({ tx: [{ id: 'a1', type: 'out', cat: 'Alimentação', amount: 50, date: '2026-12-10' }], acts: [], settings: { nome: 'Teste', falUrl: FAL, falKey: 'k'.repeat(32) } }) }));
     ok('Tela de aceite aparece no primeiro uso', await pg.evaluate(() => !document.getElementById('acPage').hidden));
     ok('Botão desligado sem marcar nada', await pg.isDisabled('#acOk'));
     await pg.check('#acT');
@@ -59,8 +59,9 @@ const BASE = { fin_ok: '1', fin_bv: '2', fin_perfil: 'geral', fin_v1: JSON.strin
     let dl = null; pg.on('download', d => dl = d);
     await pg.evaluate(() => { navigator.canShare = () => false; document.getElementById('cfgMeus').click(); }); await pg.waitForTimeout(1200);
     const arq = dl ? JSON.parse(fs.readFileSync(await dl.path(), 'utf8')) : null;
+    ok('Backup não leva a chave da LUA', !!arq && !('falKey' in arq.settings) && !/kkkkkkkkkkkkkkkkkkkk/.test(JSON.stringify(arq)));
     ok('Baixar meus dados gera arquivo com lançamentos e aceites', !!arq && arq.tx.length === 1 && arq.settings.consent.hist.length >= 3);
-    ok('Aviso de que o backup tem a chave da LUA', /chave da sua LUA/.test(await pg.evaluate(() => (document.getElementById('bMsg') || {}).textContent + ' ' + document.getElementById('cfgPage').textContent)));
+    ok('Aviso de que o backup não leva a chave da LUA', /não leva a chave da LUA/.test(await pg.evaluate(() => (document.getElementById('bMsg') || {}).textContent + ' ' + document.getElementById('cfgPage').textContent)));
     await pg.evaluate(() => document.getElementById('cfgExcluir').click()); await pg.waitForTimeout(300);
     ok('Excluir pede confirmação', await pg.isDisabled('#exVai'));
     await pg.fill('#exConf', 'EXCLUIR'); await pg.click('#exVai'); await pg.waitForTimeout(3500);
