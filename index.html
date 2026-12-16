@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var _f=JSON.parse(localStorage.getItem("fin_fid")||"null");if(_f&&!(Date.now()-(+localStorage.getItem("fin_fsaiu")||0)<(_f.min==null?5:_f.min)*60000))document.documentElement.classList.add("trancado");var _t=localStorage.getItem("fin_tema")||"off",_h=new Date().getHours();if(_t==="on"||(_t==="auto"&&(_h>=19||_h<6)))document.documentElement.classList.add("noite")}catch(e){}</script>
 <title>Evolumo</title>
-<meta name="app-version" content="v132">
+<meta name="app-version" content="v133">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1313,6 +1313,27 @@ html body .iaPainel .iaTit b{font-size:12.5px;letter-spacing:.09em}
 html body .iaPainel .iaBadge{border-radius:999px;font-size:9px;letter-spacing:.08em}
 html body .iaPainel .iaIcoG{background:linear-gradient(135deg,#a78bfa,#7c3aed)!important;color:#fff!important;width:32px!important;height:32px!important;border-radius:11px!important}
 html body .iaBadge{white-space:nowrap;flex:none}html body .iaTit{flex-wrap:wrap;row-gap:3px}html body .iaTit b{overflow:visible!important;text-overflow:clip!important;white-space:nowrap}@media(max-width:380px){html body #insCard .iaTit b{font-size:11.5px;letter-spacing:.06em}}
+/* v133: Lua compacta */
+html body #insCard,html.noite body #insCard{padding:11px 12px 10px!important;border-radius:18px!important}
+html body #insCard .iaHead{column-gap:8px}
+html body #insCard .iaIcoG{width:28px!important;height:28px!important;border-radius:9px!important}
+html body #insCard .iaIcoG svg{width:14px;height:14px}
+html body #insCard .iaTit b{font-size:11.5px}
+html body #insCard .iaBadge{font-size:8.5px;padding:1px 6px}
+html body #insCard .iaLua{font-size:11px!important}
+html body #insCard .riX{width:26px;height:26px;min-height:26px!important}
+html body #insCard::after{width:90px;height:90px;right:-24px;top:-24px}
+html body #insCard .iaMsg{margin:9px 0 0}
+html body #insCard .iaMsg b{font-size:15px;display:inline}
+html body #insCard .iaMsg span{display:inline;margin:0 0 0 4px;font-size:12px}
+html body #insCard .iaBlocos{margin-top:8px!important;gap:6px!important}
+html body #insCard .iaBloco{padding:7px 9px!important;border-radius:11px!important;gap:7px!important;align-items:center!important}
+html body #insCard .iaBi{width:22px;height:22px;border-radius:7px}
+html body #insCard .iaBi svg{width:13px;height:13px}
+html body #insCard .iaBloco small{font-size:9px!important}
+html body #insCard .iaBloco b{font-size:12.5px!important;line-height:1.25!important}
+html body #insCard .iaExplorar,html.noite body #insCard .iaExplorar{min-height:34px!important;margin-top:8px!important;border-radius:10px!important;font-size:13px!important}
+html body #insCard .iaMsg{line-height:1.35}
 
 </style>
 <section class="view wrap fx" id="v-resumo">
