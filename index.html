@@ -14,7 +14,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var _f=JSON.parse(localStorage.getItem("fin_fid")||"null");if(_f&&!(Date.now()-(+localStorage.getItem("fin_fsaiu")||0)<(_f.min==null?5:_f.min)*60000))document.documentElement.classList.add("trancado");var _t=localStorage.getItem("fin_tema")||"off",_h=new Date().getHours();if(_t==="on"||(_t==="auto"&&(_h>=19||_h<6)))document.documentElement.classList.add("noite")}catch(e){}</script>
 <title>Evolumo</title>
-<meta name="app-version" content="v137">
+<meta name="app-version" content="v138">
 <meta http-equiv="Cache-Control" content="no-cache">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -1418,6 +1418,83 @@ html body .tuDoc table.tuTbl tr.tuTh{display:none}
 html body .fxNome{display:block;font-size:12px;font-weight:600;color:var(--mute);margin:2px 0 10px}
 html body .fxNome input{display:block;width:100%;margin-top:4px;font-size:16px}
 html body .fxNome input{text-transform:none!important;letter-spacing:normal!important;font-weight:500;color:var(--ink)!important}
+/* ===== v138: Design System Evolumo — tokens globais ===== */
+:root{--ev-grad:linear-gradient(90deg,#ff2e7e 0%,#ff3b6b 36%,#ff5a4f 68%,#ff7a3d 100%);--ev-grad-d:linear-gradient(135deg,#ff2e7e 0%,#ff3b6b 36%,#ff5a4f 68%,#ff7a3d 100%);--ev-rosa:#ff2e7e;--ev-laranja:#ff7a3d;--ev-roxo:#7c3aed;--ev-roxo2:#8b5cf6;--ev-roxoSoft:#f3edff;--ev-roxoTxt:#6d28d9;--ev-atencao:#f59e0b;--ev-ok:var(--in);--ev-erro:var(--out);--ev-r-lg:18px;--ev-r-md:14px;--ev-r-sm:10px;--ev-sh-1:0 1px 2px rgba(16,24,40,.04),0 4px 14px rgba(16,24,40,.04);--ev-sh-2:0 2px 6px rgba(16,24,40,.06),0 10px 24px rgba(16,24,40,.06);--ev-fs-h1:28px;--ev-fs-h2:18px;--ev-fs-h3:15px;--ev-fs-body:14px;--ev-fs-cap:12px;--ev-fs-micro:11px}
+html.noite{--ev-roxoSoft:rgba(167,139,250,.16);--ev-roxoTxt:#c4b5fd;--ev-sh-1:none;--ev-sh-2:none}
+/* assinatura da marca: barra superior com o gradiente (cobre a área do relógio no iPhone e aparece como filete fino no navegador) */
+html body #statusBg{background:var(--ev-grad)!important;height:max(env(safe-area-inset-top),3px)!important}
+/* botão de lançamento rápido volta a ser a peça de marca */
+html body #fab{background:var(--ev-grad-d)!important;box-shadow:0 6px 16px rgba(255,59,107,.32)!important;color:#fff}
+/* números financeiros legíveis */
+html body .fx #kSaldo,html body .fx .fxKv b,html body #fxPrevV{font-variant-numeric:tabular-nums}
+/* navegação inferior: seleção roxa, safe area */
+html body #bnav button[aria-selected=true]{color:var(--ev-roxo)!important}
+html.noite body #bnav button[aria-selected=true]{color:#c4b5fd!important}
+
+/* ===== v138: Configurações ===== */
+html body #cfgPage{--ac:var(--ev-roxo);--acSoft:var(--ev-roxoSoft);--acTxt:var(--ev-roxoTxt)}
+html body #cfgPage .cfgTop{padding:calc(8px + env(safe-area-inset-top)) 16px 10px!important;gap:10px;border-bottom:1px solid color-mix(in srgb,var(--line) 70%,transparent)!important;background:color-mix(in srgb,var(--bg) 92%,transparent)!important;-webkit-backdrop-filter:saturate(1.4) blur(14px);backdrop-filter:saturate(1.4) blur(14px)}
+html body #cfgPage .cfgTop h1{font-size:21px!important;line-height:1.15;letter-spacing:-.015em;font-weight:700}
+html body #cfgPage .cfgSub{font-size:12.5px;margin-top:1px}
+html body #cfgBack{width:36px!important;height:36px!important;min-height:36px!important;border-radius:12px!important;box-shadow:none!important;border:1px solid var(--line)!important}
+html body #cfgPage .cfgWrap{padding:2px 16px calc(40px + env(safe-area-inset-bottom))!important}
+html body #cfgPage .cfgT{color:var(--mute)!important;font-size:11.5px!important;font-weight:700!important;letter-spacing:.08em!important;margin:24px 6px 8px!important}
+html body #cfgPage .cfgT:first-child{margin-top:12px!important}
+html body #cfgPage .cfgG{border-radius:16px!important;border:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;box-shadow:var(--ev-sh-1)!important;background:var(--card)!important}
+html body #cfgPage .cfgR{min-height:52px!important;padding:8px 14px!important;gap:12px!important;font-size:15px!important}
+html body #cfgPage .cfgR b{font-weight:600!important;font-size:15px;line-height:1.25}
+html body #cfgPage .cfgR b .small{font-size:12.5px!important;margin-top:1px!important;color:var(--mute)}
+html body #cfgPage .cfgI{width:30px!important;height:30px!important;border-radius:9px!important;background:var(--acSoft)!important;color:var(--acTxt)!important}
+html body #cfgPage .cfgI .ic,html body #cfgPage .cfgI svg{width:16px!important;height:16px!important}
+html body #cfgPage .cfgG>.cfgR+.cfgR::before,html body #cfgPage .cfgG>.cfgR+div+.cfgR::before{left:56px!important;background:color-mix(in srgb,var(--line) 85%,transparent)!important}
+html body #cfgPage .cfgR i{font-size:18px!important;color:color-mix(in srgb,var(--mute) 55%,transparent)!important}
+html body #cfgPage .cfgV{font-size:13px!important;color:var(--mute)!important}
+html body #cfgPage .cfgN{font-size:12px!important;margin:8px 8px 0!important;line-height:1.45}
+/* switches padronizados */
+html body #cfgPage .sw{width:44px!important;height:26px!important;min-height:0!important}
+html body #cfgPage .sw::after{width:22px!important;height:22px!important;top:2px!important;left:2px!important;box-shadow:0 1px 3px rgba(0,0,0,.18)!important}
+html body #cfgPage .sw[aria-checked=true]{background:var(--ev-roxo)!important}
+html body #cfgPage .sw[aria-checked=true]::after{transform:translateX(18px)!important}
+/* aparência */
+html body #cfgPage #temaSeg{border-radius:12px;padding:3px}
+html body #cfgPage #temaSeg button{min-height:48px!important;font-size:12.5px!important;border-radius:10px}
+html body #cfgPage #temaSeg svg{width:16px;height:16px}
+/* segurança */
+html body #fidCfg{padding:0 14px 14px!important}
+html body #fidCfg p{font-size:12.5px!important;color:var(--mute)}
+html body #fidCfg input{min-height:44px!important;border-radius:11px!important;font-size:16px!important}
+html body #fidCfg #fidOn{min-height:44px!important;border-radius:12px!important;font-size:14.5px!important;font-weight:600!important;background:var(--ev-roxo)!important}
+/* notificações */
+html body #cfgPage #ntfLiga{min-height:32px!important;padding:0 14px!important;border-radius:999px!important;background:var(--ev-roxo)!important;color:#fff!important;font-size:13px!important;font-weight:600!important;border:0!important;box-shadow:none!important}
+/* Assistente LUA: mesma linha padrão, status discreto */
+html body #cfgPage .cfgFalG{background:var(--card)!important}
+html body #cfgPage .cfgFalG .cfgR{min-height:52px!important}
+html body #cfgPage .cfgFalG .cfgI{width:30px!important;height:30px!important;border-radius:9px!important;background:var(--acSoft)!important;color:var(--acTxt)!important}
+html body #cfgFalV{display:inline-flex;align-items:center;gap:6px;background:none!important;padding:0!important;font-size:12.5px!important;font-weight:600!important}
+html body #cfgFalV::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
+/* backup compacto em lista */
+html body #cfgPage .cfgBk{display:block!important;background:var(--card)!important;border:1px solid color-mix(in srgb,var(--line) 75%,transparent)!important;box-shadow:var(--ev-sh-1)!important;border-radius:16px!important;overflow:hidden}
+html body #cfgPage .cfgBk .cfgR{flex-direction:row!important;align-items:center!important;min-height:52px!important;padding:8px 14px!important;gap:12px!important;border-radius:0!important;background:none!important;box-shadow:none!important;border:0!important;margin:0!important}
+html.noite body #cfgPage .cfgBk .cfgR{border:0!important}
+html body #cfgPage .cfgBk .cfgR+.cfgR{border-top:1px solid color-mix(in srgb,var(--line) 85%,transparent)!important}
+html body #cfgPage .cfgBk .cfgR i{display:inline!important}
+html body #cfgPage .cfgBk .cfgR b{flex:1!important;font-size:15px!important}
+html body #cfgPage .cfgBk .cfgV{background:none!important;padding:0!important;margin:0!important;font-size:12.5px!important}
+html body #cfgPage #cfgBkV::before{content:"Último: "}
+html body #cfgPage #cfgBkMsg{display:flex;gap:6px;align-items:flex-start}
+html body #cfgPage #cfgBkMsg::before{content:"";flex:none;width:13px;height:13px;margin-top:2px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
+/* privacidade: só excluir em vermelho */
+html body #cfgPage .cfgPerigo b{color:var(--out)!important}
+html body #cfgPage .cfgPerigo .cfgI{background:color-mix(in srgb,var(--out) 10%,transparent)!important;color:var(--out)!important}
+/* Sobre: compacto, com a assinatura da marca */
+html body #cfgPage .cfgSobre{display:grid!important;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;row-gap:0;justify-items:start;align-items:center;text-align:left;padding:14px!important;position:relative}
+html body #cfgPage .cfgSobre::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--ev-grad)}
+html body #cfgPage .cfgSobre img{grid-row:1/3;width:44px!important;height:44px!important;border-radius:12px!important;margin:0!important;box-shadow:0 4px 12px rgba(255,59,107,.22)!important}
+html body #cfgPage .cfgSobre b{font-size:17px!important;align-self:end;background:var(--ev-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+html body #cfgPage .cfgSobre .cfgV{font-size:12.5px!important;align-self:start}
+html body #cfgPage #cfgBv .cfgI{background:var(--acSoft)!important;color:var(--acTxt)!important}
+/* v138: assinatura da marca no selo da Lua */
+html body #insCard .iaBadge{background:var(--ev-grad)!important;color:#fff!important;border:0!important}
 
 </style>
 <section class="view wrap fx" id="v-resumo">
@@ -1469,7 +1546,7 @@ input[type=date]{min-width:0;max-width:100%;width:100%;box-sizing:border-box;-we
     <div class="cfgG"><div class="cfgR"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg></span><b>Modo noite</b></div>
       <div style="padding:0 14px 14px"><div class="temaSeg" id="temaSeg"><button type="button" data-tema="off"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg><span>Desligado</span></button><button type="button" data-tema="auto"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 10V2M4.93 10.93l1.41 1.41M2 18h2M20 18h2M19.07 10.93l-1.41 1.41M22 22H2M16 18a4 4 0 0 0-8 0"/></svg><span>Automático</span></button><button type="button" data-tema="on"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg><span>Sempre</span></button></div>
       <p class="small mute" style="margin:8px 0 0">Automático: escurece às 19h e clareia às 6h.</p></div></div>
-    <div class="cfgT">Senha e segurança</div>
+    <div class="cfgT">Segurança</div>
     <div class="cfgG"><div class="cfgR"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span><b>Face ID e código</b></div><div id="fidCfg" style="padding:0 14px 14px"></div></div>
     <div class="cfgT so-amigo">Seu perfil</div>
     <div class="cfgG so-amigo"><div class="cfgR"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13l2-5h12l2 5v4H4z M6 17v2 M18 17v2 M7.5 14h.01 M16.5 14h.01"/></svg></span><b>Uber e quartel<br><span class="small mute" style="font-weight:400">Mostra Uber, soldo e dias de serviço</span></b><button type="button" class="sw" role="switch" aria-label="Uber e quartel" aria-checked="false" id="swUbq"></button></div></div>
@@ -1479,11 +1556,11 @@ input[type=date]{min-width:0;max-width:100%;width:100%;box-sizing:border-box;-we
     <p class="small mute cfgN" id="ntfNota"></p>
     <div class="cfgT">Assistente LUA</div>
     <div class="cfgG cfgFalG"><button type="button" class="cfgR" id="cfgFal"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4H8M2 14h2M20 14h2M9 13v2M15 13v2"/></svg></span><b>Conexão com a LUA</b><span class="cfgV" id="cfgFalV"></span><i>›</i></button><div class="cfgR" id="cfgSync" role="button" tabindex="0"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg></span><b>Sincronizar aparelhos<br><span class="small mute" style="font-weight:400" id="cfgSyV"></span></b><span class="sw" role="switch" aria-label="Sincronizar aparelhos" aria-checked="false" id="swSync"></span></div></div>
-    <div class="cfgT">Seus dados</div>
+    <div class="cfgT">Dados e backup</div>
     <div class="cfgG cfgBk"><button type="button" class="cfgR" id="cfgExp"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg></span><b>Exportar backup</b><span class="cfgV" id="cfgBkV"></span><i>›</i></button>
       <button type="button" class="cfgR" id="cfgImp"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><b>Restaurar backup</b><i>›</i></button></div>
     <p class="small mute cfgN" id="cfgBkMsg">Seus dados ficam só neste celular. Faça backup e salve no iCloud Drive.</p>
-    <div class="cfgT">Privacidade</div>
+    <div class="cfgT">Privacidade e permissões</div>
     <div class="cfgG"><button type="button" class="cfgR" id="cfgPriv"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><rect x="9" y="11" width="6" height="5" rx="1"/><path d="M10 11V9.5a2 2 0 0 1 4 0V11"/></svg></span><b>Política de privacidade</b><i>›</i></button><button type="button" class="cfgR" id="cfgTermos"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></span><b>Termos de uso</b><i>›</i></button><button type="button" class="cfgR" id="cfgIa"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 0 7 4.5v.3A3 3 0 0 0 4.5 8a3 3 0 0 0 .4 1.5A3 3 0 0 0 4 12a3 3 0 0 0 1.7 2.7A3 3 0 0 0 9 19.5a2.5 2.5 0 0 0 3 2V4.5A2.5 2.5 0 0 0 9.5 2z"/><path d="M12 7h3M12 12h5M12 17h3"/><circle cx="16" cy="7" r="1.3"/><circle cx="18.5" cy="12" r="1.3"/><circle cx="16" cy="17" r="1.3"/></svg></span><b>Uso de IA pela LUA</b><span class="cfgV" id="cfgIaV"></span><i>›</i></button><button type="button" class="cfgR" id="cfgReg"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><b>Meus registros de aceite</b><i>›</i></button><button type="button" class="cfgR" id="cfgMeus"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg></span><b>Baixar meus dados</b><i>›</i></button><button type="button" class="cfgR cfgPerigo" id="cfgExcluir"><span class="cfgI"><svg class="ic" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/></svg></span><b>Excluir todos os meus dados</b><i>›</i></button></div>
     <p class="small mute cfgN">Seus dados ficam no seu celular. Sem anúncios, sem rastreadores e sem venda de dados.</p>
     <div class="cfgT">Sobre</div>
