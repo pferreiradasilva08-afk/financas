@@ -17,7 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://pferreiradasilva08-afk.github.io/financas/site/img/compartilhar.jpg">
 <link rel="preload" as="image" href="img/icone.webp">
+<link rel="preload" as="image" href="img/demo.jpg">
 <meta name="theme-color" content="#6d28d9">
+<link rel="canonical" href="https://pferreiradasilva08-afk.github.io/financas/site/">
+<meta name="robots" content="index,follow">
+<link rel="sitemap" type="application/xml" href="sitemap.xml">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="img/icone.webp">
@@ -552,6 +556,12 @@ section[id],div[id]{scroll-margin-top:76px}
 .comp .sim{font-style:normal;color:var(--ok);font-weight:900}.comp .nao{font-style:normal;color:#b8b3cc}
 @media(max-width:560px){.comp table{font-size:13px;min-width:0}.comp th,.comp td{padding:10px 6px}}
 .px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+/* v4: vídeo do app no topo */
+.telV{position:relative;border:9px solid #14112b;border-radius:42px;overflow:hidden;background:#f0f1f5;box-shadow:0 30px 60px -18px rgba(20,0,60,.55),inset 0 0 0 1px rgba(255,255,255,.08);aspect-ratio:540/1168}
+.telV video{display:block;width:100%;height:100%;object-fit:cover}
+.telEx{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);background:rgba(20,17,43,.72);color:#fff;font-size:10px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;letter-spacing:.02em}
+.tel .telImg{display:none}
+@media (prefers-reduced-motion:reduce){.telV{display:none}.tel .telImg{display:block}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -579,7 +589,7 @@ section[id],div[id]{scroll-margin-top:76px}
  </div>
  <div class="palco" aria-hidden="true">
   <div class="luz"></div><div class="pedestal"></div>
-  <div class="tel"><img src="img/1_hoje.webp" alt="Tela Hoje do Evolumo" width="380" height="780" fetchpriority="high"></div>
+  <div class="tel"><div class="telV"><video src="img/demo.mp4" poster="img/demo.jpg" autoplay muted loop playsinline preload="auto" width="540" height="1168" disablepictureinpicture></video><span class="telEx">Dados de exemplo</span></div><img class="telImg" src="img/1_hoje.webp" alt="Tela Hoje do Evolumo" width="380" height="780"></div>
   <div class="chip c1"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></i><div>Saldo livre<b>R$ <span class="conta d1240" aria-hidden="true"></span><span class="sr">1.240</span></b></div></div>
   <div class="chip c2"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></i><div>Sequência<b><span class="conta d21" aria-hidden="true"></span><span class="sr">21</span> dias</b></div></div>
   <div class="chip c3"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></i><div>Estudos hoje<b>2h 30min</b></div></div>
@@ -734,7 +744,10 @@ section[id],div[id]{scroll-margin-top:76px}
  <h2>Dúvidas frequentes</h2>
  <div class="lista">
   <details><summary>Preciso pagar para usar?</summary><p>Não. O plano Free é grátis e já tem finanças, hábitos, metas, estudos, sono e a LUA para anotar gastos. Os planos pagos acrescentam análises, alertas e a nuvem.</p></details>
-  <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular e pode ser adicionado à tela de início como um app. A versão da Google Play está chegando.</p></details>
+  <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular. Para usar como um app: no iPhone, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". No Android, abra no Chrome, toque nos três pontinhos e em "Adicionar à tela inicial".</p></details>
+   <details><summary>Quando o app sai na Play Store?</summary><p>Em breve. Enquanto isso, você já pode usar tudo pelo navegador do celular. Quando a versão da Play Store sair, é só entrar com a mesma conta.</p></details>
+   <details><summary>Como funciona o plano anual?</summary><p>Você paga uma vez por ano e economiza cerca de 2 meses: o Pro sai por R$ 99 por ano (cerca de R$ 8,25 por mês) e o Premium por R$ 199 por ano (cerca de R$ 16,58 por mês). Renova sozinho depois de 12 meses e você pode cancelar quando quiser, direto no app.</p></details>
+   <details><summary>Perco meus dados se trocar de celular?</summary><p>Não, se você se preparar. No Premium, seus dados ficam numa cópia protegida na nuvem e aparecem no celular novo assim que você entra na conta. No Free e no Pro, eles ficam só no aparelho: antes de trocar, vá em Configurações, toque em "Exportar backup" e, no celular novo, use "Restaurar backup".</p></details>
   <details><summary>Meus dados ficam seguros?</summary><p>O que você registra fica no seu celular. No Premium, há também uma cópia protegida na nuvem, no Brasil, que só a sua conta acessa. Você pode baixar ou apagar tudo quando quiser.</p></details>
   <details><summary>A LUA usa inteligência artificial?</summary><p>Não. A LUA funciona por regras, no seu aparelho, e aprende as palavras que você usa. Seus dados não vão para empresas de IA.</p></details>
   <details><summary>Como cancelo a assinatura?</summary><p>No app, em Configurações → Meu plano → Cancelar assinatura. Sem multa e sem falar com atendente. O plano continua até o fim do período já pago.</p></details>
