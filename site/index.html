@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Evolumo: finanças, hábitos e metas num só app</title>
+<meta name="description" content="Organize seu dinheiro, seus hábitos, metas, estudos e sono num só app. Grátis para começar, com a LUA, uma assistente que entende o jeito que você fala.">
+<meta property="og:title" content="Evolumo: sua vida organizada num só app">
+<meta property="og:description" content="Finanças, hábitos, metas, estudos e sono. Grátis para começar.">
+<meta property="og:image" content="img/icone.png">
+<meta name="theme-color" content="#6d28d9">
+<link rel="icon" href="img/icone.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#6d28d9;--roxo2:#c026d3;--rosa:#ff2e7e;--tinta:#14112b;--mudo:#5d5a72;--fundo:#ffffff;--suave:#f5f1ff;--linha:#e7e2f5}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fundo);overflow-x:clip}
+a{color:inherit}
+img{max-width:100%;display:block}
+.w{max-width:1160px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
+.bt.pri{background:#fff;color:var(--roxo)}
+.bt.esc{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff}
+.bt.cla{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.bt:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.topo{position:sticky;top:0;z-index:5;background:rgba(109,40,217,.92);backdrop-filter:blur(10px);color:#fff}
+.topo .w{display:flex;align-items:center;gap:12px;min-height:64px}
+.topo .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.topo .marca img{width:36px;height:36px;border-radius:10px}
+.topo nav{display:flex;gap:18px;font-weight:600;font-size:15px}
+.topo nav a{text-decoration:none;opacity:.9}
+.topo .bt{min-height:42px;padding:0 16px}
+@media(max-width:720px){.topo nav{display:none}}
+</style>
+<header class="topo"><div class="w">
+  <a class="marca" href="#"><img src="img/icone.png" alt="">Evolumo</a>
+  <nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <a class="bt pri" href="../">Entrar</a>
+</div></header>
+
+<style>
+.heroi{background:radial-gradient(120% 80% at 80% 0%,#d946ef 0%,transparent 55%),linear-gradient(160deg,#4c1d95,#6d28d9 45%,#a21caf);color:#fff;overflow:hidden}
+.heroi .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:0}
+.heroi h1{font-size:clamp(38px,6vw,60px);font-weight:800}
+.heroi p.sub{font-size:19px;opacity:.92;margin:18px 0 26px;max-width:34ch}
+.heroi .acoes{display:flex;flex-wrap:wrap;gap:12px}
+.heroi .nota{font-size:14px;opacity:.8;margin-top:14px}
+.heroi .tel{align-self:end;justify-self:center;width:min(380px,100%)}
+.heroi .tel img{filter:drop-shadow(0 30px 50px rgba(20,0,60,.45));height:auto}
+@media(max-width:820px){.heroi .w{grid-template-columns:minmax(0,1fr);padding-top:40px;text-align:center}.heroi p.sub{margin-inline:auto}.heroi .acoes{justify-content:center}.heroi .tel{width:min(320px,86%)}}
+</style>
+<section class="heroi"><div class="w">
+  <div style="padding-bottom:48px">
+    <h1>Sua vida organizada num só app</h1>
+    <p class="sub">Dinheiro, hábitos, metas, estudos e sono no mesmo lugar, com a LUA, uma assistente que entende o jeito que você fala.</p>
+    <div class="acoes"><a class="bt pri" href="../">Começar grátis</a><a class="bt cla" href="#recursos">Ver como funciona</a></div>
+    <p class="nota">Grátis para sempre no plano Free. Em breve na Google Play.</p>
+  </div>
+  <div class="tel"><img src="img/1_hoje.webp" alt="Tela Hoje do Evolumo com hábitos do dia, a LUA e o resumo da semana" width="640" height="1200"></div>
+</div></section>
+
+<style>
+.faixa{background:var(--suave);border-bottom:1px solid var(--linha)}
+.faixa .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:28px;padding-bottom:28px}
+.faixa div{font-size:15px;color:var(--mudo)}
+.faixa b{display:block;font-size:22px;color:var(--tinta)}
+@media(max-width:720px){.faixa .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="faixa" aria-label="Destaques"><div class="w">
+  <div><b>1 toque</b>para lançar um gasto comum</div>
+  <div><b>Sem internet</b>abre e funciona offline</div>
+  <div><b>Seus dados</b>ficam no seu celular</div>
+  <div><b>R$ 0</b>para começar, sem cartão</div>
+</div></section>
+
+<style>
+.rec{padding:72px 0 24px}
+.rec .tit{text-align:center;max-width:640px;margin:0 auto 48px}
+.rec .tit h2{font-size:clamp(30px,4.5vw,44px)}
+.rec .tit p{color:var(--mudo);margin-top:12px}
+.bloco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:28px 0}
+.bloco:nth-child(even) .img{order:2}
+.bloco .img{justify-self:center;width:min(320px,100%)}
+.bloco .img{background:linear-gradient(160deg,#ede9fe,#fae8ff);border-radius:28px;padding:28px 28px 0;overflow:hidden}.bloco .img img{filter:drop-shadow(0 16px 30px rgba(76,29,149,.25));height:auto}
+.bloco h3{font-size:clamp(26px,3.4vw,34px)}
+.bloco p{color:var(--mudo);margin:14px 0 0;max-width:46ch}
+.bloco ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.bloco li{display:flex;gap:10px;align-items:flex-start}
+.bloco li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--roxo);background:var(--suave);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+@media(max-width:820px){.bloco{grid-template-columns:minmax(0,1fr);gap:24px}.bloco:nth-child(even) .img{order:0}.bloco .img{width:min(280px,80%)}}
+</style>
+<section class="rec" id="recursos"><div class="w">
+  <div class="tit"><h2>Tudo o que importa, sem complicar</h2><p>Feito para quem tem a rotina corrida e quer ver a própria evolução todos os dias.</p></div>
+  <div>
+    <div class="bloco"><div class="img"><img src="img/2_lua.webp" alt="Conversa com a LUA mostrando padrões de gastos e sono" loading="lazy" width="640" height="1200"></div>
+      <div><span class="tag">LUA</span><h3>Fale do seu jeito. A LUA anota.</h3><p>"Gastei 30 no mercado", "uber 18", "quanto gastei com lanche?". A LUA entende, lança e responde, e aprende as palavras que você usa.</p>
+      <ul><li>Lança gastos por voz ou texto</li><li>Responde quanto você gastou, quando e com o quê</li><li>Mostra padrões: dia mais caro, sono e gastos, fim de semana</li></ul></div></div>
+    <div class="bloco"><div class="img"><img src="img/4_fin.webp" alt="Tela Finanças com saldo livre e previsão do mês" loading="lazy" width="640" height="1200"></div>
+      <div><span class="tag">Finanças</span><h3>Saiba quanto você ainda pode gastar</h3><p>Saldo livre do mês, contas para pagar e a previsão de como o mês vai fechar, antes de ele acabar.</p>
+      <ul><li>Contas do mês com lembrete</li><li>Gastos que se repetem todo mês são sugeridos sozinhos</li><li>Importa o extrato do banco (OFX ou CSV)</li></ul></div></div>
+    <div class="bloco"><div class="img"><img src="img/5_hab.webp" alt="Tela Hábitos com troféu e objetivo do ano" loading="lazy" width="640" height="1200"></div>
+      <div><span class="tag">Hábitos e metas</span><h3>Hábitos que viram conquistas</h3><p>Marque com um toque, acompanhe a sequência de dias e veja cada dia virar um tijolo da sua meta do ano.</p>
+      <ul><li>Hábitos diários ou algumas vezes por semana</li><li>Lembrete no horário que você escolher</li><li>Troféus, sequências e metas com prazo</li></ul></div></div>
+    <div class="bloco"><div class="img"><img src="img/6_analise.webp" alt="Análise da semana com hábitos, gastos e sono" loading="lazy" width="640" height="1200"></div>
+      <div><span class="tag">Inteligência Evolumo</span><h3>Sua semana explicada</h3><p>Onde foi o dinheiro, quais hábitos seguraram o ritmo e o que mudar na semana que vem, num plano de ação simples.</p>
+      <ul><li>Análise da semana completa</li><li>Plano de ação semanal</li><li>Alertas de saldo negativo e conta atrasada</li></ul></div></div>
+  </div>
+</div></section>
+
+<style>
+.priv{background:linear-gradient(160deg,#1e1145,#2e1065);color:#fff;margin-top:48px}
+.priv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:64px;padding-bottom:64px;align-items:center}
+.priv h2{font-size:clamp(28px,4vw,40px)}
+.priv p{opacity:.85;margin-top:14px}
+.priv .itens{display:grid;gap:14px}
+.priv .itens div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
+.priv .itens b{display:block;margin-bottom:4px}
+.priv .itens span{opacity:.8;font-size:15px}
+@media(max-width:820px){.priv .w{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="priv"><div class="w">
+  <div><h2>Seus dados são seus</h2><p>O Evolumo guarda o que você registra no seu próprio celular. Nada de vender dados, nada de marketing no seu e-mail.</p></div>
+  <div class="itens">
+    <div><b>No seu aparelho</b><span>Gastos, hábitos, metas e sono ficam no celular. No Premium, também numa cópia protegida na nuvem, no Brasil.</span></div>
+    <div><b>Sem inteligência artificial com seus dados</b><span>A LUA funciona por regras, no seu aparelho. Nada vai para empresas de IA.</span></div>
+    <div><b>Você no controle</b><span>Baixe ou apague tudo quando quiser, direto no app, seguindo a LGPD.</span></div>
+  </div>
+</div></section>
+
+<style>
+.planos{padding:80px 0}
+.planos .tit{text-align:center;margin-bottom:40px}
+.planos .tit h2{font-size:clamp(30px,4.5vw,44px)}
+.planos .tit p{color:var(--mudo);margin-top:10px}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
+.plano{border:1px solid var(--linha);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;background:#fff}
+.plano.top{border:2px solid var(--roxo);box-shadow:0 24px 60px rgba(109,40,217,.18);position:relative}
+.plano.top::before{content:"Mais escolhido";position:absolute;top:-13px;left:24px;background:var(--roxo);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+.plano h3{font-size:22px}
+.plano .preco{font-size:38px;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+.plano .preco small{font-size:16px;font-weight:600;color:var(--mudo)}
+.plano .obs{font-size:14px;color:var(--mudo);min-height:22px}
+.plano ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;font-size:15px;flex:1}
+.plano li{display:flex;gap:8px}
+.plano li::before{content:"✓";color:var(--roxo);font-weight:800}
+.plano .bt{width:100%}
+.plano .bt.cin{background:var(--suave);color:var(--roxo)}
+@media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}}
+</style>
+<section class="planos" id="planos"><div class="w">
+  <div class="tit"><h2>Comece grátis. Evolua quando quiser.</h2><p>Sem fidelidade. Cancele direto no app, quando quiser.</p></div>
+  <div class="pgrid">
+    <div class="plano"><h3>Free</h3><div class="preco">R$ 0</div><div class="obs">Grátis para sempre, com anúncios</div>
+      <ul><li>Lançamentos, contas, metas, hábitos, estudos e sono sem limite</li><li>A LUA anota gastos por voz ou texto</li><li>Lembrete dos hábitos</li><li>Funciona sem internet</li></ul>
+      <a class="bt cin" href="../">Começar grátis</a></div>
+    <div class="plano top"><h3>Pro</h3><div class="preco">R$ 9,90 <small>/mês</small></div><div class="obs">7 dias grátis para testar</div>
+      <ul><li>Tudo do Free, sem anúncios</li><li>A LUA responde e analisa seus gastos</li><li>Inteligência Evolumo: análise da semana</li><li>Plano de ação semanal</li><li>Alertas de saldo e contas</li></ul>
+      <a class="bt esc" href="../">Testar 7 dias grátis</a></div>
+    <div class="plano"><h3>Premium</h3><div class="preco">R$ 19,90 <small>/mês</small></div><div class="obs">Para usar em mais de um aparelho</div>
+      <ul><li>Tudo do Pro</li><li>Cópia na nuvem com backup automático</li><li>O mesmo app no celular e no tablet</li><li>Troque de celular sem perder nada</li></ul>
+      <a class="bt cin" href="../">Assinar Premium</a></div>
+  </div>
+</div></section>
+
+<style>
+.duv{background:var(--suave);padding:72px 0}
+.duv h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:28px}
+.duv .lista{max-width:760px;margin:0 auto;display:grid;gap:10px}
+.duv details{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px 20px}
+.duv summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.duv summary::after{content:"+";font-weight:800;color:var(--roxo)}
+.duv details[open] summary::after{content:"–"}
+.duv details p{color:var(--mudo);margin:10px 0 0}
+</style>
+<section class="duv" id="duvidas"><div class="w">
+  <h2>Dúvidas frequentes</h2>
+  <div class="lista">
+    <details><summary>Preciso pagar para usar?</summary><p>Não. O plano Free é grátis para sempre e já tem finanças, hábitos, metas, estudos, sono e a LUA para anotar gastos. Os planos pagos acrescentam análises, alertas e a nuvem.</p></details>
+    <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular e pode ser adicionado à tela de início como um app. A versão da Google Play está chegando.</p></details>
+    <details><summary>Meus dados ficam seguros?</summary><p>O que você registra fica no seu celular. No Premium, há também uma cópia protegida na nuvem, no Brasil, que só a sua conta acessa. Você pode baixar ou apagar tudo quando quiser.</p></details>
+    <details><summary>A LUA usa inteligência artificial?</summary><p>Não. A LUA funciona por regras, no seu aparelho, e aprende as palavras que você usa. Seus dados não vão para empresas de IA.</p></details>
+    <details><summary>Como cancelo a assinatura?</summary><p>No app, em Configurações → Meu plano → Cancelar assinatura. Sem multa e sem falar com atendente. O plano continua até o fim do período já pago.</p></details>
+    <details><summary>Posso pedir o dinheiro de volta?</summary><p>Sim, em até 7 dias depois do primeiro pagamento. É só escrever para suporte.evolumo@gmail.com.</p></details>
+  </div>
+</div></section>
+
+<style>
+.cta{background:linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;text-align:center;padding:72px 0}
+.cta h2{font-size:clamp(30px,4.5vw,44px)}
+.cta p{opacity:.9;margin:12px 0 24px}
+.rodape{background:#120c2b;color:#cfc8ea;font-size:15px}
+.rodape .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding-top:32px;padding-bottom:32px}
+.rodape .marca{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;margin-right:auto}
+.rodape .marca img{width:30px;height:30px;border-radius:8px}
+.rodape a{text-decoration:none}
+.rodape a:hover{text-decoration:underline}
+</style>
+<section class="cta"><div class="w"><h2>Bora evoluir?</h2><p>Leva um minuto para começar. Sem cartão.</p><a class="bt pri" href="../">Começar grátis</a></div></section>
+<footer class="rodape"><div class="w">
+  <span class="marca"><img src="img/icone.png" alt="">Evolumo</span>
+  <a href="../termos.html">Termos de uso</a><a href="../privacidade.html">Privacidade</a><a href="../excluir-conta.html">Excluir conta</a><a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>
+  <span style="width:100%;font-size:13px;opacity:.7">© 2026 Evolumo. Todos os direitos reservados. Imagens com dados de exemplo.</span>
+</div></footer>
+</body>
+</html>
