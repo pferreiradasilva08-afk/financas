@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sobre o Evolumo: quem criou e por quê</title>
+<meta name="description" content="O Evolumo foi criado pelo Pedro, militar que organiza a rotina um tijolinho por dia.">
+<meta property="og:title" content="Sobre o Evolumo: quem criou e por quê">
+<meta property="og:description" content="Um militar que organiza a rotina tijolo por tijolo, e o app que nasceu disso.">
+<meta property="og:image" content="https://pferreiradasilva08-afk.github.io/financas/site/img/compartilhar.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#6d28d9">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="img/icone.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#6d28d9;--roxo2:#c026d3;--rosa:#ff2e7e;--tinta:#14112b;--mudo:#5d5a72;--suave:#f5f1ff;--linha:#e7e2f5;--ok:#16a34a}
+*{box-sizing:border-box;margin:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.w{width:min(100% - 40px,760px);margin:0 auto}
+.topo{position:sticky;top:0;z-index:20;background:rgba(109,40,217,.92);backdrop-filter:blur(10px);color:#fff}
+.topo .w{display:flex;align-items:center;gap:12px;min-height:64px;width:min(100% - 40px,1100px)}
+.marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
+.marca img{width:36px;height:36px;border-radius:10px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:14px;font-weight:800;text-decoration:none;transition:transform .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt:focus-visible,a:focus-visible{outline:3px solid #fde047;outline-offset:2px}
+.bt.pri{background:#fff;color:var(--roxo)}
+.bt.esc{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;min-height:54px;padding:0 28px;box-shadow:0 12px 30px -12px var(--roxo)}
+.heroi{background:radial-gradient(70% 80% at 85% 0%,rgba(255,46,126,.45),transparent 60%),linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;padding:70px 0 80px;text-align:center}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:#fff;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:4px 12px;margin-bottom:14px}
+h1{font-size:clamp(34px,6vw,60px);font-weight:900;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}
+h1 span{color:#fde047}
+.heroi p{font-size:clamp(17px,2.2vw,20px);opacity:.92;margin:16px auto 0;max-width:34ch;text-wrap:balance}
+main section{padding:56px 0 0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:900;letter-spacing:-.02em;margin-bottom:14px;text-wrap:balance}
+.grad{background:linear-gradient(135deg,var(--roxo),var(--roxo2) 60%,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
+.texto p{font-size:18px;color:#2b2742;margin-bottom:16px;text-wrap:pretty}
+.cit{margin:28px 0;padding:22px 24px;border-left:5px solid var(--roxo);background:var(--suave);border-radius:0 18px 18px 0;font-size:20px;font-weight:700;color:var(--roxo);text-wrap:balance}
+.tijolos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:8px}
+.tij{border:1px solid var(--linha);border-radius:20px;padding:20px;background:#fff;box-shadow:0 18px 40px -30px rgba(76,29,149,.5)}
+.tij b{display:block;font-size:17px;margin-bottom:4px}
+.tij span{color:var(--mudo);font-size:15px}
+.prom{list-style:none;padding:0;display:grid;gap:10px}
+.prom li{display:flex;gap:12px;align-items:flex-start;font-size:17px;padding:14px 16px;border:1px solid var(--linha);border-radius:16px;background:#fff}
+.prom li::before{content:"✓";flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--suave);color:var(--roxo);font-weight:900}
+.fim{text-align:center;padding:64px 0 80px}
+.fim p{color:var(--mudo);margin:10px 0 22px}
+.rodape{background:#120c2b;color:#cfc8ea;font-size:15px}
+.rodape .w{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center;padding:30px 0;width:min(100% - 40px,1100px)}
+.rodape .marca{color:#fff;font-size:17px}
+.rodape small{width:100%;opacity:.7}
+.px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+@media(max-width:720px){.tijolos{grid-template-columns:1fr}.heroi{padding:54px 0 64px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+ <a class="marca" href="./"><img src="img/icone.webp" alt="">Evolumo</a>
+ <a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Entrar</a>
+</div></header>
+<main>
+<div class="heroi"><div class="w">
+ <span class="tag">Quem criou e por quê</span>
+ <h1>Um militar, uma rotina apertada e <span>um tijolinho por dia.</span></h1>
+ <p>A história por trás do Evolumo.</p>
+</div></div>
+
+<section><div class="w texto">
+ <h2>Oi, eu sou o <span class="grad">Pedro</span>.</h2>
+ <p>Sou militar. Minha rotina tem escala, dias de serviço, treino físico e, nas horas vagas, corridas por aplicativo para reforçar a renda. Com tanta coisa ao mesmo tempo, era fácil esquecer uma conta, perder a sequência na academia e chegar no fim do mês sem saber para onde o dinheiro tinha ido.</p>
+ <p>Eu testei vários aplicativos, mas cada um cuidava de uma coisa só: um para gastos, outro para hábitos, outro para estudos. Eu precisava de um lugar só, rápido de usar no intervalo entre uma tarefa e outra.</p>
+ <p>Então eu criei o Evolumo, primeiro para mim.</p>
+ <div class="cit">Disciplina não é fazer tudo de uma vez. É colocar um tijolo por dia, todo dia.</div>
+ <p>Foi isso que a vida militar me ensinou, e foi assim que o app nasceu: cada hábito marcado vira um tijolo, cada real guardado vira parte de uma meta. No fim do ano você olha para trás e vê a obra que construiu.</p>
+</div></section>
+
+<section><div class="w">
+ <h2>Como o Evolumo me ajuda <span class="grad">no dia a dia</span></h2>
+ <div class="tijolos">
+  <div class="tij"><b>Dinheiro em ordem</b><span>Anoto a corrida e o gasto em segundos, até por voz, e sei quanto sobra no mês.</span></div>
+  <div class="tij"><b>Hábitos que ficam</b><span>Academia, leitura e estudo marcados com um toque. A sequência não me deixa parar.</span></div>
+  <div class="tij"><b>Metas no papel</b><span>Reserva, viagem, prova: cada meta com o caminho até ela.</span></div>
+ </div>
+</div></section>
+
+<section><div class="w">
+ <h2>O que eu prometo para <span class="grad">quem usa</span></h2>
+ <ul class="prom">
+  <li>Seus registros ficam no seu celular. A nuvem só existe no Premium e é protegida.</li>
+  <li>Não vendo dados e não uso inteligência artificial com o que você registra.</li>
+  <li>O plano Free é grátis para sempre. Para cancelar um plano pago, é só tocar num botão no app, sem atendente.</li>
+  <li>Eu leio as mensagens do suporte. Sugestão boa vira melhoria no app.</li>
+ </ul>
+</div></section>
+
+<div class="fim"><div class="w">
+ <h2>Bora construir <span class="grad">junto?</span></h2>
+ <p>Leva um minuto para começar. Sem cartão.</p>
+ <a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis →</a>
+</div></div>
+</main>
+<footer class="rodape"><div class="w">
+ <a class="marca" href="./"><img src="img/icone.webp" alt="">Evolumo</a>
+ <a href="./">Página inicial</a>
+ <a href="https://pferreiradasilva08-afk.github.io/financas/termos.html">Termos de uso</a>
+ <a href="https://pferreiradasilva08-afk.github.io/financas/privacidade.html">Privacidade</a>
+ <a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>
+ <small>© 2026 Evolumo. Todos os direitos reservados.</small>
+</div></footer>
+<img class="px" src="https://culiuojpzjtvkzurcgku.supabase.co/functions/v1/evolumo/visita?p=sobre" alt="" width="1" height="1" referrerpolicy="unsafe-url">
+</body>
+</html>

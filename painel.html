@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-IaknOGc9sOUPlLn7Yg8HfuDimMjhwMMvgoP106jDT/M='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Q5tHWIuuSGmBTT3Eb5hdWWI7Tfkgjh12tv1qvas7X0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Painel do Evolumo</title>
 <link rel="icon" href="apple-touch-icon.png">
 <style>
@@ -83,6 +83,9 @@ h3{margin:24px 0 10px;font-size:17px}
   <div class="grade" id="cards"></div>
   <h3>Pessoas usando o app por dia (últimos 30 dias)</h3><div class="barras" id="barras"></div>
   <div class="duas" style="margin-top:12px"><div><h3 style="margin-top:12px">Assinaturas</h3><div class="linhas" id="assin"></div></div><div><h3 style="margin-top:12px">O que usaram (últimos 7 dias)</h3><div class="linhas" id="recursos"></div></div></div>
+  <h3>Visitas ao site (últimos 30 dias)</h3><div class="barras" id="vBarras"></div>
+  <div class="duas" style="margin-top:12px"><div><h3 style="margin-top:12px">Resumo das visitas</h3><div class="linhas" id="vResumo"></div></div><div><h3 style="margin-top:12px">De onde vieram</h3><div class="linhas" id="vOrigem"></div></div></div>
+  <p class="small mute">Para saber de onde vem cada pessoa, divulgue o site com a origem no fim do link, por exemplo: <b>…/financas/site/?origem=instagram</b>, <b>?origem=tiktok</b>, <b>?origem=whatsapp</b>. Sem origem, a visita conta como "direto". Não usamos cookies nem guardamos IP.</p>
   <p class="small mute">Valores por mês antes das taxas: o Google Play fica com cerca de 15% e o Mercado Pago cobra a taxa dele. Os números de uso só contam quem deixou ligado "Ajudar a melhorar o app".</p>
 </section>
 
@@ -167,6 +170,12 @@ async function geral() {
   $("#assin").innerHTML = l("Pro pagando", r.pagantes_pro + " · " + brl(r.pagantes_pro * 9.9)) + l("Premium pagando", r.pagantes_premium + " · " + brl(r.pagantes_premium * 19.9)) + l("Em teste grátis", r.em_teste) + l("Cancelaram (ainda no período pago)", r.cancelando) + l("Pelo Google Play", r.pela_play) + l("Pelo Mercado Pago", r.pelo_mp) + l("De presente", r.cortesia) + l("Com lembrete ligado", r.lembretes);
   const N = { lancamentos: "Lançaram gastos", habitos: "Marcaram hábitos", metas: "Têm metas", lembrete: "Lembrete ligado" }, R = r.recursos || {};
   $("#recursos").innerHTML = Object.keys(N).map(k => l(N[k], R[k] || 0)).join("");
+  try { const v = await rpc("painel_visitas", { p_dias: 30 }), VD = v.por_dia || [], vmx = Math.max(1, ...VD.map(x => x.n)), vm = Object.fromEntries(VD.map(x => [x.dia, x.n]));
+    $("#vBarras").innerHTML = Array.from({ length: 30 }, (_, i) => { const d = new Date(hoje - (29 - i) * 864e5), k = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), n = vm[k] || 0; return `<div style="height:${Math.round(n / vmx * 100)}%" data-t="${d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}: ${n}"></div>`; }).join("");
+    const pct = v.total ? Math.round(v.cadastros / v.total * 100) : 0;
+    $("#vResumo").innerHTML = l("Visitas hoje", v.hoje) + l("Visitas em 30 dias", v.total) + l("Pelo celular", v.total ? Math.round(v.celular / v.total * 100) + "%" : "—") + l("Contas criadas em 30 dias", v.cadastros + (v.total ? " · " + pct + "% das visitas" : "")) + (v.por_pagina || []).map(x => l("Página " + esc(x.pagina), x.n)).join("");
+    $("#vOrigem").innerHTML = (v.por_origem || []).map(x => l(esc(x.origem), x.n)).join("") || '<p class="mute">Nenhuma visita ainda.</p>';
+  } catch (x) { $("#vResumo").innerHTML = `<p class="mute">${esc(x.message)}</p>`; }
 }
 $("#fBusca").onsubmit = async e => { e.preventDefault(); try { mostraUsu(await rpc("painel_usuario", { email_busca: $("#bEm").value })); } catch (x) { $("#rBusca").innerHTML = `<p class="msg">${esc(x.message)}</p>`; } };
 function mostraUsu(u) { if (!u) { $("#rBusca").innerHTML = '<p class="mute">Ninguém com esse e-mail.</p>'; return; }

@@ -18,7 +18,7 @@
 <meta name="twitter:image" content="https://pferreiradasilva08-afk.github.io/financas/site/img/compartilhar.jpg">
 <link rel="preload" as="image" href="img/icone.webp">
 <meta name="theme-color" content="#6d28d9">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="img/icone.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -513,7 +513,7 @@ section[id],div[id]{scroll-margin-top:76px}
 }
 /* v2: como começar + aviso do app */
 .passos{padding:90px 0 40px}
-.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:passo}
+.psgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:passo}
 .passo{position:relative;background:#fff;border:1px solid var(--linha);border-radius:24px;padding:28px 24px 26px;box-shadow:0 18px 40px -28px rgba(76,29,149,.45)}
 .passo::before{counter-increment:passo;content:counter(passo);display:grid;place-items:center;width:44px;height:44px;border-radius:14px;margin-bottom:16px;background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;font-weight:900;font-size:20px}
 .passo h3{font-size:20px;font-weight:800;margin:0 0 6px}
@@ -526,7 +526,32 @@ section[id],div[id]{scroll-margin-top:76px}
 .heroi .avisoApp{display:flex;justify-content:center}
 .passos .embreve{background:var(--suave);color:var(--roxo)}
 .passos .embreve i{background:var(--rosa);box-shadow:0 0 0 0 rgba(255,46,126,.6)}
-@media(max-width:820px){.pgrid{grid-template-columns:1fr}.passos{padding:70px 0 30px}}
+@media(max-width:820px){.psgrid{grid-template-columns:1fr}.passos{padding:70px 0 30px}}
+/* v3: mensal/anual, comparação e contador */
+.perIn{position:absolute;opacity:0;pointer-events:none}
+.perSel{display:grid;grid-template-columns:1fr 1fr;gap:4px;max-width:380px;margin:-14px auto 30px;padding:5px;border-radius:16px;background:var(--suave);border:1px solid var(--linha)}
+.perSel label{min-height:48px;display:grid;place-content:center;text-align:center;border-radius:12px;font-weight:800;cursor:pointer;color:var(--mudo);line-height:1.1}
+.perSel em{font-style:normal;font-size:12px;color:var(--ok);font-weight:700}
+#perM:checked~.perSel label[for=perM],#perA:checked~.perSel label[for=perA]{background:#fff;color:var(--roxo);box-shadow:0 4px 14px -6px rgba(76,29,149,.45)}
+#perM:focus-visible~.perSel label[for=perM],#perA:focus-visible~.perSel label[for=perA]{outline:3px solid #fde047;outline-offset:2px}
+.planos .ano{display:none}
+#perA:checked~.pgrid .ano{display:inline}#perA:checked~.pgrid .mes{display:none}
+.comp{max-width:900px;margin:30px auto 0;border:1px solid var(--linha);border-radius:20px;background:#fff;overflow:hidden}
+.comp summary{cursor:pointer;list-style:none;padding:18px 22px;font-weight:800;color:var(--roxo);display:flex;justify-content:space-between;align-items:center;min-height:56px}
+.comp summary::-webkit-details-marker{display:none}
+.comp summary::after{content:"+";font-size:24px;line-height:1;transition:transform .2s}
+.comp[open] summary::after{transform:rotate(45deg)}
+.compRol{overflow-x:auto;border-top:1px solid var(--linha)}
+.comp table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+.comp th,.comp td{padding:12px 14px;border-bottom:1px solid var(--linha);text-align:center}
+.comp thead th{background:var(--suave);font-weight:800;position:sticky;top:0}
+.comp thead th:nth-child(3){color:var(--roxo)}
+.comp tbody th{text-align:left;font-weight:600}
+.comp td:nth-child(3){background:rgba(109,40,217,.05);font-weight:700}
+.comp tr:last-child th,.comp tr:last-child td{border-bottom:0}
+.comp .sim{font-style:normal;color:var(--ok);font-weight:900}.comp .nao{font-style:normal;color:#b8b3cc}
+@media(max-width:560px){.comp table{font-size:13px;min-width:0}.comp th,.comp td{padding:10px 6px}}
+.px{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -536,7 +561,7 @@ section[id],div[id]{scroll-margin-top:76px}
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="w">
  <a class="marca" href="#"><img src="img/icone.webp" alt="">Evolumo</a>
- <nav aria-label="Seções"><a href="#areas">Recursos</a><a href="#dia">Hábitos</a><a href="#conquista">Conquistas</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+ <nav aria-label="Seções"><a href="#areas">Recursos</a><a href="#dia">Hábitos</a><a href="#conquista">Conquistas</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="sobre.html">Sobre</a></nav>
  <a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Entrar</a>
 </div></header>
 
@@ -684,7 +709,7 @@ section[id],div[id]{scroll-margin-top:76px}
 
 <section class="passos" id="comecar"><div class="w">
  <div class="tit sobe"><span class="tag">Como começar</span><h2>Em 3 passos, <span class="grad">sem baixar nada</span></h2><p>O Evolumo já funciona no navegador do celular. Sem cartão e sem instalar.</p></div>
- <div class="pgrid sobe">
+ <div class="psgrid sobe">
   <div class="passo"><h3>Crie sua conta</h3><p>Toque em Começar grátis e cadastre seu e-mail e uma senha. Leva menos de um minuto.</p></div>
   <div class="passo"><h3>Escolha seus hábitos</h3><p>Pegue modelos prontos, como academia, leitura ou estudo, ou crie os seus do zero.</p></div>
   <div class="passo"><h3>Marque o primeiro tijolo</h3><p>Um toque por dia. Dica: no navegador, use "Adicionar à tela de início" para abrir como um app.</p></div>
@@ -694,11 +719,14 @@ section[id],div[id]{scroll-margin-top:76px}
 
 <section class="planos" id="planos"><div class="w">
  <div class="tit sobe"><span class="tag">Planos</span><h2>Comece grátis. Evolua quando quiser.</h2><p>Sem fidelidade. Cancele direto no app, quando quiser.</p></div>
+ <input type="radio" name="periodo" id="perM" class="perIn" checked><input type="radio" name="periodo" id="perA" class="perIn">
+ <div class="perSel sobe" role="group" aria-label="Período de pagamento"><label for="perM">Mensal</label><label for="perA">Anual <em>2 meses grátis</em></label></div>
  <div class="pgrid sobe">
   <div class="plano"><h3>Free</h3><div class="preco">R$ 0</div><div class="obs">Grátis para sempre, com anúncios</div><ul><li>Lançamentos, contas, metas, hábitos, estudos e sono sem limite</li><li>A LUA anota gastos por voz ou texto</li><li>Lembrete dos hábitos</li><li>Funciona sem internet</li></ul><a class="bt cin" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis</a></div>
-  <div class="plano top"><h3>Pro</h3><div class="preco">R$ 9,90 <small>/mês</small></div><div class="obs">7 dias grátis · cerca de R$ 0,33 por dia</div><ul><li>Tudo do Free, sem anúncios</li><li>A LUA responde e analisa seus gastos</li><li>Inteligência Evolumo: análise da semana</li><li>Plano de ação semanal</li><li>Alertas de saldo e contas</li></ul><a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Testar 7 dias grátis</a><p class="letra">Depois, R$ 9,90/mês. Cancele quando quiser.</p></div>
-  <div class="plano"><h3>Premium</h3><div class="preco">R$ 19,90 <small>/mês</small></div><div class="obs">Para usar em mais de um aparelho</div><ul><li>Tudo do Pro</li><li>Cópia na nuvem com backup automático</li><li>O mesmo app no celular e no tablet</li><li>Troque de celular sem perder nada</li></ul><a class="bt cin" href="https://pferreiradasilva08-afk.github.io/financas/">Assinar Premium</a></div>
+  <div class="plano top"><h3>Pro</h3><div class="preco"><span class="mes">R$ 9,90 <small>/mês</small></span><span class="ano">R$ 99 <small>/ano</small></span></div><div class="obs"><span class="mes">7 dias grátis · cerca de R$ 0,33 por dia</span><span class="ano">7 dias grátis · R$ 8,25 por mês</span></div><ul><li>Tudo do Free, sem anúncios</li><li>A LUA responde e analisa seus gastos</li><li>Inteligência Evolumo: análise da semana</li><li>Plano de ação semanal</li><li>Alertas de saldo e contas</li></ul><a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Testar 7 dias grátis</a><p class="letra"><span class="mes">Depois, R$ 9,90/mês.</span><span class="ano">Depois, R$ 99 por ano, cobrado de uma vez. Economia de R$ 19,80.</span> Cancele quando quiser.</p></div>
+  <div class="plano"><h3>Premium</h3><div class="preco"><span class="mes">R$ 19,90 <small>/mês</small></span><span class="ano">R$ 199 <small>/ano</small></span></div><div class="obs"><span class="mes">Para usar em mais de um aparelho</span><span class="ano">R$ 16,58 por mês · economia de R$ 39,80</span></div><ul><li>Tudo do Pro</li><li>Cópia na nuvem com backup automático</li><li>O mesmo app no celular e no tablet</li><li>Troque de celular sem perder nada</li></ul><a class="bt cin" href="https://pferreiradasilva08-afk.github.io/financas/">Assinar Premium</a></div>
  </div>
+ <details class="comp sobe"><summary>Comparar os planos item por item</summary><div class="compRol"><table><thead><tr><th scope="col">O que tem</th><th scope="col">Free</th><th scope="col">Pro</th><th scope="col">Premium</th></tr></thead><tbody><tr><th scope="row">Finanças, contas do mês, metas, hábitos, estudos e sono</th><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">A LUA anota gastos por voz ou texto</th><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Lembrete dos hábitos</th><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Funciona sem internet</th><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Resumo do mês e backup manual</th><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Sem anúncios</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">A LUA responde e analisa seus gastos</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Inteligência Evolumo: análise da semana</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Plano de ação semanal</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Alertas de saldo, conta atrasada e previsão do mês</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Cópia na nuvem com backup automático</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">O mesmo app no celular e no tablet</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Trocar de celular sem perder nada</th><td><i class="nao" aria-label="Não">–</i></td><td><i class="nao" aria-label="Não">–</i></td><td><i class="sim" aria-label="Sim">✓</i></td></tr><tr><th scope="row">Teste grátis</th><td><i class="nao" aria-label="Não">–</i></td><td>7 dias</td><td><i class="nao" aria-label="Não">–</i></td></tr><tr><th scope="row">Preço por mês</th><td>Grátis</td><td>R$ 9,90</td><td>R$ 19,90</td></tr><tr><th scope="row">Preço no plano anual</th><td>Grátis</td><td>R$ 99/ano</td><td>R$ 199/ano</td></tr></tbody></table></div></details>
  <div class="garantias"><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></i>Sem fidelidade</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></i>Cancele no app, sem atendente</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i>Reembolso em até 7 dias</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i>Dados no seu aparelho</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>Seguindo a LGPD</span></div>
 </div></section>
 
@@ -724,6 +752,7 @@ section[id],div[id]{scroll-margin-top:76px}
 </main>
 <footer class="rodape"><div class="w">
  <span class="marca"><img src="img/icone.webp" alt="">Evolumo</span>
+ <a href="sobre.html">Quem criou</a>
  <a href="https://pferreiradasilva08-afk.github.io/financas/termos.html">Termos de uso</a>
  <a href="https://pferreiradasilva08-afk.github.io/financas/privacidade.html">Privacidade</a>
  <a href="https://pferreiradasilva08-afk.github.io/financas/excluir-conta.html">Excluir conta</a>
@@ -731,5 +760,6 @@ section[id],div[id]{scroll-margin-top:76px}
  <span class="selo-priv"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Seus dados ficam no seu celular</span>
  <small>© 2026 Evolumo. Todos os direitos reservados. Imagens com dados de exemplo.</small>
 </div></footer>
+<img class="px" src="https://culiuojpzjtvkzurcgku.supabase.co/functions/v1/evolumo/visita?p=site" alt="" width="1" height="1" referrerpolicy="unsafe-url">
 </body>
 </html>
