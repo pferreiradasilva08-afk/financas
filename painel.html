@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-NKzo2UtRcE4CTkA0KDZpImbVGoSE5u0VPI1reRZu1Aw='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Painel do Evolumo</title>
 <link rel="icon" href="apple-touch-icon.png">
 <style>
@@ -117,6 +118,7 @@ h3{margin:24px 0 10px;font-size:17px}
 </main>
 
 <script>
+if (top !== self) { document.documentElement.innerHTML = ""; top.location = self.location; }
 {
 const URL_SB = "https://culiuojpzjtvkzurcgku.supabase.co", CHAVE = "sb_publishable_q7OUCR1C9wcjmlmyIFTtjA_e2mcxTNv";
 const $ = s => document.querySelector(s), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
