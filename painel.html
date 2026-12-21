@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Painel do Evolumo</title>
+<link rel="icon" href="apple-touch-icon.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f5f3fb,#0f0d1a);--card:light-dark(#fff,#1a1729);--ink:light-dark(#16132a,#ece9f7);--mute:light-dark(#6b6782,#a29dbb);--line:light-dark(#e6e2f2,#2c2842);--roxo:#6d28d9;--rosa:#e11d74;--verde:#0f9d6b;--verm:#dc2626;--soft:light-dark(#f0ecfb,#231f37)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+input,textarea,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:16px;width:100%}
+textarea{min-height:70px;resize:vertical}
+.bt{min-height:44px;border:0;border-radius:12px;padding:0 16px;font-weight:700;background:var(--soft);color:var(--ink)}
+.bt.pri{background:linear-gradient(135deg,var(--roxo),#c026d3);color:#fff}
+.bt.del{background:transparent;color:var(--verm)}
+.bt:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--roxo);outline-offset:1px}
+.mute{color:var(--mute)}.small{font-size:13px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:linear-gradient(135deg,#4c1d95,#6d28d9 55%,#a21caf);color:#fff}
+header .w{max-width:1100px;margin:0 auto;padding:16px 18px;display:flex;align-items:center;gap:12px}
+header img{width:38px;height:38px;border-radius:10px}
+header h1{font-size:20px;margin:0;margin-right:auto}
+header button{background:rgba(255,255,255,.16);color:#fff;border:0;border-radius:10px;min-height:38px;padding:0 12px;font-weight:600}
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+nav .w{max-width:1100px;margin:0 auto;padding:0 10px;display:flex;gap:4px;overflow-x:auto}
+nav button{flex:none;border:0;background:transparent;min-height:48px;padding:0 14px;font-weight:700;color:var(--mute);border-bottom:3px solid transparent}
+nav button[aria-selected=true]{color:var(--roxo);border-color:var(--roxo)}
+main{max-width:1100px;margin:0 auto;padding:18px}
+</style>
+<header><div class="w"><img src="apple-touch-icon.png" alt=""><h1>Painel do Evolumo</h1><button type="button" id="sair" hidden>Sair</button></div></header>
+<nav id="abas" hidden><div class="w">
+  <button type="button" data-aba="geral" aria-selected="true">Visão geral</button>
+  <button type="button" data-aba="usuarios" aria-selected="false">Usuários</button>
+  <button type="button" data-aba="avisos" aria-selected="false">Avisos no app</button>
+  <button type="button" data-aba="faq" aria-selected="false">Perguntas frequentes</button>
+  <button type="button" data-aba="erros" aria-selected="false">Erros</button>
+</div></nav>
+
+<style>
+.login{max-width:400px;margin:40px auto;background:var(--card);border-radius:20px;padding:24px;border:1px solid var(--line)}
+.login h2{margin:0 0 4px;font-size:22px}
+.login label{display:block;margin:12px 0 4px;font-size:13px;color:var(--mute)}
+.msg{min-height:22px;margin-top:10px;font-size:14px;color:var(--verm)}
+</style>
+<main>
+<section id="vLogin" class="login">
+  <h2>Entrar no painel</h2><p class="mute small" style="margin:0">Use o e-mail e a senha da sua conta do Evolumo.</p>
+  <form id="fLogin"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" required>
+  <button class="bt pri" style="width:100%;margin-top:16px">Entrar</button></form><div class="msg" id="mLogin"></div>
+</section>
+<section id="vAtivar" class="login" hidden>
+  <h2>Ativar o painel</h2><p class="mute small" style="margin:0">Primeira vez: digite o código de ativação que o Claude te passou. Ele só funciona uma vez, e esta conta vira a dona do painel.</p>
+  <form id="fAtivar"><label for="cod">Código de ativação</label><input id="cod" autocomplete="off" maxlength="20" style="text-transform:uppercase;letter-spacing:.1em;font-weight:700" required>
+  <button class="bt pri" style="width:100%;margin-top:16px">Ativar</button></form><div class="msg" id="mAtivar"></div>
+</section>
+
+<style>
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.cx{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.cx .n{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1}
+.cx .r{font-size:13px;color:var(--mute)}
+.cx.dest{background:linear-gradient(135deg,#6d28d9,#a21caf);color:#fff;border:0}.cx.dest .r{color:#ede9fe}
+h3{margin:24px 0 10px;font-size:17px}
+.barras{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;display:flex;align-items:flex-end;gap:3px;height:170px}
+.barras div{flex:1;background:var(--roxo);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.barras div:hover::after{content:attr(data-t);position:absolute;bottom:100%;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:11px;padding:2px 6px;border-radius:6px;white-space:nowrap}
+.linhas{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 16px}
+.linhas div{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.linhas div:last-child{border:0}
+@media(max-width:800px){.grade{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section id="vGeral" hidden>
+  <div class="grade" id="cards"></div>
+  <h3>Pessoas usando o app por dia (últimos 30 dias)</h3><div class="barras" id="barras"></div>
+  <div class="duas" style="margin-top:12px"><div><h3 style="margin-top:12px">Assinaturas</h3><div class="linhas" id="assin"></div></div><div><h3 style="margin-top:12px">O que usaram (últimos 7 dias)</h3><div class="linhas" id="recursos"></div></div></div>
+  <p class="small mute">Valores por mês antes das taxas: o Google Play fica com cerca de 15% e o Mercado Pago cobra a taxa dele. Os números de uso só contam quem deixou ligado "Ajudar a melhorar o app".</p>
+</section>
+
+<style>
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.bloco{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bloco h3{margin:0 0 10px}
+.ficha{background:var(--soft);border-radius:12px;padding:12px;margin-top:12px}
+.ficha div{display:flex;justify-content:space-between;gap:10px;padding:3px 0}
+.row{display:flex;gap:8px;margin-top:8px}
+@media(max-width:800px){.duas{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="vUsuarios" hidden>
+  <div class="duas"><div class="bloco"><h3>Buscar pessoa</h3><form id="fBusca" class="row" style="margin:0"><input id="bEm" type="email" placeholder="e-mail da pessoa" required><button class="bt pri">Buscar</button></form><div id="rBusca"></div></div>
+  <div class="bloco"><h3>Dar um plano de presente</h3><p class="small mute" style="margin:0 0 8px">Para amigos, parceiros ou influenciadores. Não cobra nada. A pessoa precisa já ter conta no app.</p>
+    <form id="fPresente"><input id="pEm" type="email" placeholder="e-mail da pessoa" required><div class="row"><select id="pPl"><option value="pro">Pro</option><option value="premium">Premium</option><option value="free">Voltar para o Free</option></select><select id="pDias"><option value="7">7 dias</option><option value="30" selected>30 dias</option><option value="90">3 meses</option><option value="365">1 ano</option><option value="3650">Para sempre</option></select></div><button class="bt pri" style="width:100%;margin-top:10px">Dar plano</button></form><div class="msg" id="mPresente"></div></div></div>
+</section>
+
+<section id="vAvisos" hidden>
+  <div class="duas"><div class="bloco"><h3>Novo aviso</h3><p class="small mute" style="margin:0 0 8px">Aparece no topo da tela Hoje de todo mundo. Cada pessoa pode fechar o aviso.</p>
+    <form id="fAviso"><textarea id="aTx" maxlength="200" placeholder="Ex.: Novidade! Agora dá para registrar seu treino da academia 💪" required></textarea><input id="aLk" type="url" placeholder="Link (opcional, começando com https://)" style="margin-top:8px"><div class="row"><select id="aDias"><option value="3">Mostrar por 3 dias</option><option value="7" selected>Mostrar por 7 dias</option><option value="30">Mostrar por 30 dias</option><option value="0">Até eu desligar</option></select></div><button class="bt pri" style="width:100%;margin-top:10px">Publicar aviso</button></form><div class="msg" id="mAviso"></div></div>
+  <div class="bloco"><h3>Avisos</h3><div id="lAvisos" class="linhas" style="border:0;padding:0"></div></div></div>
+</section>
+
+<section id="vFaq" hidden>
+  <div class="bloco"><h3>Perguntas frequentes</h3><p class="small mute" style="margin:0 0 10px">Aparecem em Configurações → Ajuda e suporte, no app. Edite, mude a ordem, apague ou crie novas. Toque em Salvar no fim.</p>
+  <div id="lFaq"></div><div class="row"><button type="button" class="bt" id="faqAdd">+ Pergunta</button><button type="button" class="bt pri" id="faqSalva" style="margin-left:auto">Salvar perguntas</button></div><div class="msg" id="mFaq"></div></div>
+</section>
+
+<section id="vErros" hidden>
+  <div class="bloco"><h3>Erros nos últimos 30 dias</h3><p class="small mute" style="margin:0 0 10px">Mensagens técnicas de erro no celular das pessoas, sem dados pessoais. Se algo aparecer muitas vezes, copie e mande para o Claude.</p><div id="lErros"></div></div>
+</section>
+</main>
+
+<script>
+{
+const URL_SB = "https://culiuojpzjtvkzurcgku.supabase.co", CHAVE = "sb_publishable_q7OUCR1C9wcjmlmyIFTtjA_e2mcxTNv";
+const $ = s => document.querySelector(s), esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const brl = v => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" }), dt = v => v ? new Date(v).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
+let ses = null; try { ses = JSON.parse(sessionStorage.getItem("painel_ses") || "null"); } catch (e) { }
+async function auth(p, body) { const r = await fetch(URL_SB + "/auth/v1/" + p, { method: "POST", headers: { apikey: CHAVE, "Content-Type": "application/json" }, body: JSON.stringify(body) }); const d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(/invalid/i.test(d.error_description || d.msg || "") ? "E-mail ou senha errados." : "Não deu certo. Tente de novo."); return d; }
+function guarda(d) { ses = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + ((d.expires_in || 3600) - 60) * 1000 }; try { sessionStorage.setItem("painel_ses", JSON.stringify(ses)); } catch (e) { } }
+async function token() { if (!ses) throw new Error("login"); if (Date.now() > ses.exp) guarda(await auth("token?grant_type=refresh_token", { refresh_token: ses.rt })); return ses.at; }
+async function rpc(nome, args) { const r = await fetch(URL_SB + "/rest/v1/rpc/" + nome, { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + await token(), "Content-Type": "application/json" }, body: JSON.stringify(args || {}) });
+  const t = await r.text(); let d = null; try { d = t ? JSON.parse(t) : null; } catch (e) { } if (!r.ok) throw new Error((d && (d.message || d.hint)) || "Erro " + r.status); return d; }
+function mostra(id) { ["vLogin", "vAtivar", "vGeral", "vUsuarios", "vAvisos", "vFaq", "vErros"].forEach(x => $("#" + x).hidden = x !== id); }
+async function entrouOk() {
+  try { if (!(await rpc("eh_admin"))) { mostra("vAtivar"); $("#sair").hidden = false; return; } } catch (e) { sair(); return; }
+  $("#abas").hidden = false; $("#sair").hidden = false; abre("geral");
+}
+function sair() { ses = null; try { sessionStorage.removeItem("painel_ses"); } catch (e) { } $("#abas").hidden = true; $("#sair").hidden = true; mostra("vLogin"); }
+$("#sair").onclick = sair;
+$("#fLogin").onsubmit = async e => { e.preventDefault(); $("#mLogin").textContent = ""; try { guarda(await auth("token?grant_type=password", { email: $("#em").value.trim(), password: $("#se").value })); $("#se").value = ""; entrouOk(); } catch (x) { $("#mLogin").textContent = x.message; } };
+$("#fAtivar").onsubmit = async e => { e.preventDefault(); try { if (await rpc("painel_reivindicar", { codigo: $("#cod").value })) entrouOk(); else $("#mAtivar").textContent = "Código errado ou já usado."; } catch (x) { $("#mAtivar").textContent = x.message; } };
+document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => abre(b.dataset.aba));
+const ABAS = { geral: ["vGeral", geral], usuarios: ["vUsuarios", () => { }], avisos: ["vAvisos", avisos], faq: ["vFaq", faq], erros: ["vErros", erros] };
+function abre(a) { document.querySelectorAll("[data-aba]").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === a)); mostra(ABAS[a][0]); Promise.resolve().then(ABAS[a][1]).catch(x => alert(x.message)); }
+
+async function geral() {
+  const r = await rpc("painel_resumo"), mrr = r.pagantes_pro * 9.9 + r.pagantes_premium * 19.9;
+  const c = (n, t, d) => `<div class="cx${d ? " dest" : ""}"><div class="n">${n}</div><div class="r">${t}</div></div>`;
+  $("#cards").innerHTML = c(brl(mrr), "entrando por mês (assinaturas pagas)", 1) + c(r.usuarios, "contas criadas · +" + r.novos7 + " na semana") + c(r.ativos_hoje, "usando hoje · " + r.ativos7 + " na semana") + c(r.ret7 == null ? "—" : r.ret7 + "%", "voltaram depois de 7 dias" + (r.ret30 == null ? "" : " · " + r.ret30 + "% depois de 30"))
+    + c(r.free, "no Free") + c(r.pro, "no Pro") + c(r.premium, "no Premium") + c(r.erros7, "erros na semana");
+  const D = r.uso_dias || [], mx = Math.max(1, ...D.map(x => x.n)), mapa = Object.fromEntries(D.map(x => [x.dia, x.n])), hoje = new Date();
+  $("#barras").innerHTML = Array.from({ length: 30 }, (_, i) => { const d = new Date(hoje - (29 - i) * 864e5), k = new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10), n = mapa[k] || 0; return `<div style="height:${Math.round(n / mx * 100)}%" data-t="${d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" })}: ${n}"></div>`; }).join("");
+  const l = (a, b) => `<div><span>${a}</span><b>${b}</b></div>`;
+  $("#assin").innerHTML = l("Pro pagando", r.pagantes_pro + " · " + brl(r.pagantes_pro * 9.9)) + l("Premium pagando", r.pagantes_premium + " · " + brl(r.pagantes_premium * 19.9)) + l("Em teste grátis", r.em_teste) + l("Cancelaram (ainda no período pago)", r.cancelando) + l("Pelo Google Play", r.pela_play) + l("Pelo Mercado Pago", r.pelo_mp) + l("De presente", r.cortesia) + l("Com lembrete ligado", r.lembretes);
+  const N = { lancamentos: "Lançaram gastos", habitos: "Marcaram hábitos", metas: "Têm metas", lembrete: "Lembrete ligado" }, R = r.recursos || {};
+  $("#recursos").innerHTML = Object.keys(N).map(k => l(N[k], R[k] || 0)).join("");
+}
+$("#fBusca").onsubmit = async e => { e.preventDefault(); try { mostraUsu(await rpc("painel_usuario", { email_busca: $("#bEm").value })); } catch (x) { $("#rBusca").innerHTML = `<p class="msg">${esc(x.message)}</p>`; } };
+function mostraUsu(u) { if (!u) { $("#rBusca").innerHTML = '<p class="mute">Ninguém com esse e-mail.</p>'; return; }
+  const f = { mp: "Mercado Pago", play: "Google Play" }[u.fonte] || (u.plano !== "free" ? "presente" : "—"), l = (a, b) => `<div><span class="mute">${a}</span><b>${esc(b)}</b></div>`;
+  $("#rBusca").innerHTML = `<div class="ficha">${l("E-mail", u.email)}${l("Plano agora", ({ free: "Free", pro: "Pro", premium: "Premium" })[u.plano])}${l("Situação", u.status || "—")}${l("Vale até", dt(u.expira))}${l("Pagamento", f)}${l("Já usou teste grátis", u.teste_usado ? "sim" : "não")}${l("Conta criada", dt(u.criado))}${l("Último login", dt(u.ultimo_login))}</div>`; }
+$("#fPresente").onsubmit = async e => { e.preventDefault(); const m = $("#mPresente"); m.style.color = ""; try { const u = await rpc("painel_dar_plano", { email_busca: $("#pEm").value, plano_novo: $("#pPl").value, dias: +$("#pDias").value }); m.style.color = "var(--verde)"; m.textContent = "Pronto! " + u.email + " agora está no " + u.plano + "."; } catch (x) { m.textContent = x.message; } };
+async function avisos() { const L = await rpc("painel_avisos");
+  $("#lAvisos").innerHTML = L.map(a => { const on = a.ativo && (!a.ate || new Date(a.ate) > new Date()); return `<div style="flex-wrap:wrap"><span style="flex:1 1 220px">${esc(a.texto)}<br><span class="small mute">${dt(a.criado)}${a.ate ? " · até " + dt(a.ate) : ""}${on ? "" : " · desligado"}</span></span>${on ? `<button type="button" class="bt del" data-desl="${a.id}">Desligar</button>` : ""}</div>`; }).join("") || '<p class="mute">Nenhum aviso ainda.</p>'; }
+$("#fAviso").onsubmit = async e => { e.preventDefault(); const m = $("#mAviso"); m.style.color = ""; try { await rpc("painel_aviso", { texto_novo: $("#aTx").value, link_novo: $("#aLk").value, dias: +$("#aDias").value }); $("#aTx").value = ""; $("#aLk").value = ""; m.style.color = "var(--verde)"; m.textContent = "Aviso publicado. Aparece para todo mundo ao abrir o app."; avisos(); } catch (x) { m.textContent = x.message; } };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-desl]"); if (!b) return; try { await rpc("painel_aviso_desliga", { aviso: +b.dataset.desl }); avisos(); } catch (x) { alert(x.message); } });
+let FAQ = [];
+async function faq() { const r = await fetch(URL_SB + "/rest/v1/conteudo?chave=eq.faq&select=valor", { headers: { apikey: CHAVE } }); FAQ = ((await r.json())[0] || {}).valor || []; pintaFaq(); }
+function pintaFaq() { $("#lFaq").innerHTML = FAQ.map((q, i) => `<div class="ficha" style="display:block"><input data-q="${i}" data-c="p" value="${esc(q.p)}" placeholder="Pergunta" style="font-weight:700"><textarea data-q="${i}" data-c="r" placeholder="Resposta" style="margin-top:6px">${esc(q.r)}</textarea><div class="row"><button type="button" class="bt" data-mv="${i}:-1">↑</button><button type="button" class="bt" data-mv="${i}:1">↓</button><button type="button" class="bt del" data-rm="${i}" style="margin-left:auto">Apagar</button></div></div>`).join(""); }
+document.addEventListener("input", e => { const t = e.target; if (t.dataset.q !== undefined) FAQ[+t.dataset.q][t.dataset.c] = t.value; });
+document.addEventListener("click", e => { let b = e.target.closest("[data-mv]"); if (b) { const [i, d] = b.dataset.mv.split(":").map(Number), j = i + d; if (j >= 0 && j < FAQ.length) { [FAQ[i], FAQ[j]] = [FAQ[j], FAQ[i]]; pintaFaq(); } return; }
+  b = e.target.closest("[data-rm]"); if (b) { FAQ.splice(+b.dataset.rm, 1); pintaFaq(); } });
+$("#faqAdd").onclick = () => { FAQ.push({ p: "", r: "" }); pintaFaq(); const q = document.querySelectorAll("[data-c=p]"); q[q.length - 1].focus(); };
+$("#faqSalva").onclick = async () => { const m = $("#mFaq"); m.style.color = ""; const L = FAQ.map(q => ({ p: q.p.trim(), r: q.r.trim() })).filter(q => q.p && q.r); try { await rpc("painel_conteudo", { chave_nova: "faq", valor_novo: L }); m.style.color = "var(--verde)"; m.textContent = "Salvo! O app mostra as perguntas novas na próxima vez que abrir."; } catch (x) { m.textContent = x.message; } };
+async function erros() { const L = await rpc("painel_erros");
+  $("#lErros").innerHTML = L.map(x => `<details class="ficha" style="display:block"><summary><b>${esc(x.msg || "(sem mensagem)")}</b><br><span class="small mute">${x.vezes} vez(es) · último ${dt(x.ultimo)} · ${esc(x.versao || "")} · tela ${esc(x.tela || "—")}</span></summary><pre style="white-space:pre-wrap;font-size:12px;margin:8px 0 0">${esc(x.pilha || "")}\n${esc(x.navegador || "")}</pre></details>`).join("") || '<p class="mute">Nenhum erro nos últimos 30 dias. 🎉</p>'; }
+if (ses) entrouOk(); else mostra("vLogin");
+}
+</script>
+</body>
+</html>
