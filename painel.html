@@ -53,9 +53,10 @@ main{max-width:1100px;margin:0 auto;padding:18px}
 </style>
 <main>
 <section id="vLogin" class="login">
-  <h2>Entrar no painel</h2><p class="mute small" style="margin:0">Use o e-mail e a senha da sua conta do Evolumo.</p>
+  <h2 id="tLogin">Entrar no painel</h2><p class="mute small" style="margin:0" id="sLogin">Use o e-mail e a senha da sua conta do Evolumo.</p>
   <form id="fLogin"><label for="em">E-mail</label><input id="em" type="email" autocomplete="username" required><label for="se">Senha</label><input id="se" type="password" autocomplete="current-password" required>
-  <button class="bt pri" style="width:100%;margin-top:16px">Entrar</button></form><div class="msg" id="mLogin"></div>
+  <button class="bt pri" style="width:100%;margin-top:16px" id="bLogin">Entrar</button></form><div class="msg" id="mLogin"></div>
+  <button type="button" class="bt" id="trocaModo" style="width:100%;margin-top:8px;background:transparent;color:var(--roxo)">Não tenho conta: criar uma</button>
 </section>
 <section id="vAtivar" class="login" hidden>
   <h2>Ativar o painel</h2><p class="mute small" style="margin:0">Primeira vez: digite o código de ativação que o Claude te passou. Ele só funciona uma vez, e esta conta vira a dona do painel.</p>
@@ -133,7 +134,17 @@ async function entrouOk() {
 }
 function sair() { ses = null; try { sessionStorage.removeItem("painel_ses"); } catch (e) { } $("#abas").hidden = true; $("#sair").hidden = true; mostra("vLogin"); }
 $("#sair").onclick = sair;
-$("#fLogin").onsubmit = async e => { e.preventDefault(); $("#mLogin").textContent = ""; try { guarda(await auth("token?grant_type=password", { email: $("#em").value.trim(), password: $("#se").value })); $("#se").value = ""; entrouOk(); } catch (x) { $("#mLogin").textContent = x.message; } };
+let criar = false;
+$("#trocaModo").onclick = () => { criar = !criar; $("#tLogin").textContent = criar ? "Criar conta de dono" : "Entrar no painel"; $("#sLogin").textContent = criar ? "Crie a conta que vai cuidar do Evolumo. Use um e-mail seu e uma senha forte (8+ caracteres, letras e números)." : "Use o e-mail e a senha da sua conta do Evolumo."; $("#bLogin").textContent = criar ? "Criar conta" : "Entrar"; $("#trocaModo").textContent = criar ? "Já tenho conta: entrar" : "Não tenho conta: criar uma"; $("#se").autocomplete = criar ? "new-password" : "current-password"; $("#mLogin").textContent = ""; };
+$("#fLogin").onsubmit = async e => { e.preventDefault(); $("#mLogin").textContent = ""; const em = $("#em").value.trim(), pw = $("#se").value;
+  try {
+    if (criar) { if (pw.length < 8 || !/[a-z]/i.test(pw) || !/\d/.test(pw)) { $("#mLogin").textContent = "A senha precisa ter 8 caracteres ou mais, com letras e números."; return; }
+      const r = await fetch(URL_SB + "/auth/v1/signup", { method: "POST", headers: { apikey: CHAVE, "Content-Type": "application/json" }, body: JSON.stringify({ email: em, password: pw }) }); const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(/already|exists/i.test(d.msg || d.error_description || "") ? "Esse e-mail já tem conta. Toque em \"Já tenho conta: entrar\"." : /password/i.test(d.msg || "") ? "Senha fraca ou vazada. Escolha outra." : "Não deu certo. Tente de novo.");
+      if (!d.access_token) { $("#mLogin").style.color = "var(--verde)"; $("#mLogin").textContent = "Conta criada. Confirme no e-mail que chegou e depois entre."; return; }
+      guarda(d); }
+    else guarda(await auth("token?grant_type=password", { email: em, password: pw }));
+    $("#se").value = ""; entrouOk(); } catch (x) { $("#mLogin").textContent = x.message; } };
 $("#fAtivar").onsubmit = async e => { e.preventDefault(); try { if (await rpc("painel_reivindicar", { codigo: $("#cod").value })) entrouOk(); else $("#mAtivar").textContent = "Código errado ou já usado."; } catch (x) { $("#mAtivar").textContent = x.message; } };
 document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => abre(b.dataset.aba));
 const ABAS = { geral: ["vGeral", geral], usuarios: ["vUsuarios", () => { }], avisos: ["vAvisos", avisos], faq: ["vFaq", faq], erros: ["vErros", erros] };
