@@ -13,28 +13,30 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="img/icone.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--roxo:#6d28d9;--roxo2:#c026d3;--rosa:#ff2e7e;--tinta:#14112b;--mudo:#5d5a72;--fundo:#ffffff;--suave:#f5f1ff;--linha:#e7e2f5}
+:root{--roxo:#6d28d9;--roxo2:#c026d3;--rosa:#ff2e7e;--tinta:#14112b;--mudo:#5d5a72;--fundo:#ffffff;--suave:#f5f1ff;--linha:#e7e2f5;--ok:#16a34a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
 body{margin:0;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:var(--fundo);overflow-x:clip}
 a{color:inherit}
 img{max-width:100%;display:block}
 .w{max-width:1160px;margin:0 auto;padding:0 20px}
-h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
-.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px}
-.bt.pri{background:#fff;color:var(--roxo)}
-.bt.esc{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.03em}
+.bt{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:700;text-decoration:none;font-size:16px;transition:transform .2s,box-shadow .2s}
+.bt:hover{transform:translateY(-2px)}
+.bt.pri{background:#fff;color:var(--roxo);box-shadow:0 12px 30px -10px rgba(20,0,60,.5)}
+.bt.esc{background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;box-shadow:0 12px 30px -12px var(--roxo)}
 .bt.cla{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.35)}
 .bt:focus-visible{outline:3px solid #fde047;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style>
-</head>
-<body>
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--roxo);background:var(--suave);border-radius:999px;padding:4px 12px;margin-bottom:12px}
+.tit{text-align:center;max-width:680px;margin:0 auto 44px}
+.tit h2{font-size:clamp(32px,5vw,52px);font-weight:900}
+.tit p{color:var(--mudo);margin-top:12px;font-size:18px}
+.grad{background:linear-gradient(135deg,var(--roxo),var(--roxo2) 60%,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-<style>
-.topo{position:sticky;top:0;z-index:5;background:rgba(109,40,217,.92);backdrop-filter:blur(10px);color:#fff}
+/* topo */
+.topo{position:sticky;top:0;z-index:20;background:rgba(109,40,217,.92);backdrop-filter:blur(10px);color:#fff}
 .topo .w{display:flex;align-items:center;gap:12px;min-height:64px}
 .topo .marca{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;text-decoration:none;margin-right:auto}
 .topo .marca img{width:36px;height:36px;border-radius:10px}
@@ -42,114 +44,313 @@ h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
 .topo nav a{text-decoration:none;opacity:.9}
 .topo .bt{min-height:42px;padding:0 16px}
 @media(max-width:720px){.topo nav{display:none}}
-</style>
-<header class="topo"><div class="w">
-  <a class="marca" href="#"><img src="img/icone.png" alt="">Evolumo</a>
-  <nav aria-label="Seções"><a href="#recursos">Recursos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
-  <a class="bt pri" href="../">Entrar</a>
-</div></header>
 
-<style>
-.heroi{background:radial-gradient(120% 80% at 80% 0%,#d946ef 0%,transparent 55%),linear-gradient(160deg,#4c1d95,#6d28d9 45%,#a21caf);color:#fff;overflow:hidden}
-.heroi .w{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-top:56px;padding-bottom:0}
-.heroi h1{font-size:clamp(38px,6vw,60px);font-weight:800}
-.heroi p.sub{font-size:19px;opacity:.92;margin:18px 0 26px;max-width:34ch}
+/* herói com palco */
+.heroi{position:relative;background:radial-gradient(120% 80% at 80% 0%,#d946ef 0%,transparent 55%),linear-gradient(160deg,#4c1d95,#6d28d9 45%,#a21caf);color:#fff;overflow:hidden}
+.heroi::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.5px);background-size:46px 46px;opacity:.18;mask-image:linear-gradient(transparent,#000 40%,transparent)}
+.heroi .w{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:30px;align-items:center;padding-top:64px}
+.heroi h1{font-size:clamp(42px,7vw,78px);font-weight:900}
+.heroi h1 span{display:block;color:#fde047}
+.heroi p.sub{font-size:19px;opacity:.92;margin:20px 0 28px;max-width:38ch}
 .heroi .acoes{display:flex;flex-wrap:wrap;gap:12px}
 .heroi .nota{font-size:14px;opacity:.8;margin-top:14px}
-.heroi .tel{align-self:end;justify-self:center;width:min(380px,100%)}
-.heroi .tel img{filter:drop-shadow(0 30px 50px rgba(20,0,60,.45));height:auto}
-@media(max-width:820px){.heroi .w{grid-template-columns:minmax(0,1fr);padding-top:40px;text-align:center}.heroi p.sub{margin-inline:auto}.heroi .acoes{justify-content:center}.heroi .tel{width:min(320px,86%)}}
-</style>
-<section class="heroi"><div class="w">
-  <div style="padding-bottom:48px">
-    <h1>Sua vida organizada num só app</h1>
-    <p class="sub">Dinheiro, hábitos, metas, estudos e sono no mesmo lugar, com a LUA, uma assistente que entende o jeito que você fala.</p>
-    <div class="acoes"><a class="bt pri" href="../">Começar grátis</a><a class="bt cla" href="#recursos">Ver como funciona</a></div>
-    <p class="nota">Grátis para sempre no plano Free. Em breve na Google Play.</p>
-  </div>
-  <div class="tel"><img src="img/1_hoje.webp" alt="Tela Hoje do Evolumo com hábitos do dia, a LUA e o resumo da semana" width="640" height="1200"></div>
-</div></section>
+.palco{position:relative;height:600px;display:flex;justify-content:center;align-items:flex-end}
+.luz{position:absolute;top:-60px;left:50%;width:380px;height:680px;transform:translateX(-50%);background:linear-gradient(180deg,rgba(255,255,255,.35),rgba(255,255,255,0) 85%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%);filter:blur(14px)}
+.pedestal{position:absolute;bottom:-30px;width:380px;height:90px;border-radius:50%;background:radial-gradient(closest-side,#f5d0fe,#a21caf 60%,#4c1d95);box-shadow:0 0 90px 20px rgba(253,224,71,.25)}
+.tel{position:relative;z-index:2;width:min(300px,78%);animation:flutua 6s ease-in-out infinite}
+.tel img{filter:drop-shadow(0 30px 50px rgba(20,0,60,.5));height:auto}
+.chip{position:absolute;z-index:3;background:#fff;color:var(--tinta);border-radius:18px;padding:12px 16px;font-size:13px;font-weight:600;box-shadow:0 20px 40px -12px rgba(20,0,60,.55);animation:flutua 7s ease-in-out infinite;display:flex;gap:10px;align-items:center}
+.chip i{font-style:normal;font-size:22px;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--suave)}
+.chip b{display:block;font-size:17px;font-weight:800}
+.c1{top:70px;left:-6px;animation-delay:-2s}.c2{top:210px;right:-12px;animation-delay:-4s}.c3{bottom:170px;left:-14px;animation-delay:-1s}.c4{bottom:80px;right:0;animation-delay:-3s}
+@keyframes flutua{50%{transform:translateY(-12px)}}
+@media(max-width:820px){.heroi .destaque{justify-content:center;text-align:left}.heroi .w{grid-template-columns:minmax(0,1fr);text-align:center;padding-top:44px}.heroi p.sub{margin-inline:auto}.heroi .acoes{justify-content:center}.palco{height:520px}.c1,.c3{left:0}.c2,.c4{right:0}}
 
-<style>
-.faixa{background:var(--suave);border-bottom:1px solid var(--linha)}
-.faixa .w{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;padding-top:28px;padding-bottom:28px}
-.faixa div{font-size:15px;color:var(--mudo)}
-.faixa b{display:block;font-size:22px;color:var(--tinta)}
-@media(max-width:720px){.faixa .w{grid-template-columns:repeat(2,minmax(0,1fr))}}
-</style>
-<section class="faixa" aria-label="Destaques"><div class="w">
-  <div><b>1 toque</b>para lançar um gasto comum</div>
-  <div><b>Sem internet</b>abre e funciona offline</div>
-  <div><b>Seus dados</b>ficam no seu celular</div>
-  <div><b>R$ 0</b>para começar, sem cartão</div>
-</div></section>
+/* faixa rolando */
+.letreiro{background:var(--tinta);color:#fff;overflow:hidden;white-space:nowrap;padding:16px 0;font-weight:800;font-size:18px;position:relative;z-index:4}
+.letreiro div{display:inline-block;animation:corre 32s linear infinite}
+.letreiro span{margin:0 22px}.letreiro em{font-style:normal;color:#fde047}
+@keyframes corre{to{transform:translateX(-50%)}}
 
-<style>
-.rec{padding:72px 0 24px}
-.rec .tit{text-align:center;max-width:640px;margin:0 auto 48px}
-.rec .tit h2{font-size:clamp(30px,4.5vw,44px)}
-.rec .tit p{color:var(--mudo);margin-top:12px}
+/* números */
+.num{padding:80px 0 30px}
+.ngrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.n{border-radius:26px;padding:26px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;background:var(--suave);border:1px solid var(--linha);transition:transform .3s}
+.n:hover{transform:translateY(-6px) rotate(-1deg)}
+.n strong{font-size:56px;font-weight:900;letter-spacing:-.04em;line-height:1}
+.n p{margin:0;color:var(--mudo);font-size:15px}
+.n.a{background:linear-gradient(160deg,#4c1d95,#6d28d9);color:#fff;border:0}.n.a p{color:#e9d5ff}
+.n.b{background:linear-gradient(135deg,#c026d3,#ff2e7e);color:#fff;border:0}.n.b p{color:#ffe4f0}
+@media(max-width:820px){.ngrid{grid-template-columns:repeat(2,minmax(0,1fr))}.n strong{font-size:44px}}
+
+/* 5 áreas */
+.areas{padding:70px 0}
+.agrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.ar{border-radius:24px;padding:22px;color:#fff;min-height:220px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;transition:transform .3s}
+.ar:hover{transform:translateY(-6px)}
+.ar .em{position:absolute;top:16px;right:16px;font-size:44px;transition:transform .4s}
+.ar:hover .em{transform:scale(1.2) rotate(-8deg)}
+.ar h3{font-size:24px;font-weight:800}.ar p{margin:6px 0 0;font-size:14px;opacity:.9}
+.ar:nth-child(1){background:linear-gradient(160deg,#6d28d9,#4c1d95)}
+.ar:nth-child(2){background:linear-gradient(160deg,#c026d3,#86198f)}
+.ar:nth-child(3){background:linear-gradient(160deg,#ff2e7e,#be185d)}
+.ar:nth-child(4){background:linear-gradient(160deg,#7c3aed,#c026d3)}
+.ar:nth-child(5){background:linear-gradient(160deg,#312e81,#14112b)}
+@media(max-width:900px){.agrid{grid-template-columns:repeat(2,minmax(0,1fr))}.ar:nth-child(5){grid-column:span 2}}
+
+.ar .em{position:absolute;top:16px;right:16px;width:52px;height:52px;border-radius:16px;display:grid;place-items:center;color:#fff;background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 12px 24px -10px rgba(20,0,60,.6);backdrop-filter:blur(6px);font-size:0;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+.ar .em svg{width:26px;height:26px}
+.ar:hover .em{transform:translateY(-4px) rotate(-6deg)}
+.agrid .ar:nth-child(1) .em{width:auto;height:auto;padding:22px;border-radius:28px;top:auto;bottom:96px;right:24px}
+.ar:nth-child(1) .em svg{width:72px;height:72px;stroke-width:1.4}
+.ar:nth-child(1) .em::after{content:"";position:absolute;inset:-18px;border-radius:40px;background:radial-gradient(closest-side,rgba(253,224,71,.35),transparent);z-index:-1}
+.ar .qt{max-width:calc(100% - 80px);white-space:nowrap}
+@media(max-width:900px){.ar{padding-top:84px;min-height:0}.ar:nth-child(1){min-height:0;padding-top:110px}}
+@media(max-width:900px){.agrid .ar:nth-child(1) .em{bottom:auto;top:18px;right:18px;padding:16px}.ar:nth-child(1) .em svg{width:52px;height:52px}.ar .em{width:44px;height:44px;border-radius:14px}.ar .em svg{width:22px;height:22px}}
+/* vitrine de telas */
+.vit{padding:40px 0 70px;background:linear-gradient(180deg,#fff,var(--suave))}
+.trilho{display:flex;align-items:flex-start;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 20px 26px;scrollbar-width:thin;max-width:1160px;margin:0 auto}
+.tela{flex:0 0 280px;scroll-snap-align:center;background:#fff;border:1px solid var(--linha);border-radius:28px;padding:18px 18px 22px;box-shadow:0 20px 50px -30px rgba(76,29,149,.4);position:relative}
+.tela .arco{height:320px;border-radius:140px 140px 20px 20px;background:linear-gradient(160deg,#ede9fe,#fae8ff);display:flex;justify-content:center;align-items:flex-end;overflow:hidden}
+.tela .arco img{width:180px;height:auto;transform:translateY(24px);transition:transform .4s;filter:drop-shadow(0 16px 30px rgba(76,29,149,.3))}
+.tela:hover .arco img{transform:translateY(4px)}
+.tela h3{font-size:21px;margin-top:16px}.tela p{margin:6px 0 0;color:var(--mudo);font-size:15px}
+.tela .selo{position:absolute;top:30px;left:30px;background:var(--roxo);color:#fff;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;text-transform:uppercase;letter-spacing:.05em}
+.dica{text-align:center;color:var(--mudo);font-size:14px}
+
+
+/* tela que rola dentro do card */
+.tela .cel{position:relative;width:200px;height:330px;margin:0 auto;border:7px solid #14112b;border-bottom:0;border-radius:30px 30px 0 0;overflow:hidden;background:#f0f1f5}
+.tela .rola{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tela .rola::-webkit-scrollbar{display:none}
+.tela .rola img{width:100%;display:block;padding-bottom:40px}
+.tela .cel .nav{position:absolute;left:0;right:0;bottom:0;width:100%;pointer-events:none}
+.tela .role{position:absolute;bottom:46px;left:50%;transform:translateX(-50%);background:var(--roxo);color:#fff;font-size:11px;font-weight:800;padding:5px 11px;border-radius:999px;pointer-events:none;animation:role 1.6s ease-in-out infinite;white-space:nowrap}
+@keyframes role{50%{transform:translate(-50%,6px)}}
+.tela .arco.comcel{align-items:flex-end;padding-top:0}
+/*APPCSS*/.tela .cel{width:230px;height:420px}
+.app{font-family:Inter,system-ui,sans-serif;color:#14112b;font-size:9px;line-height:1.35;text-align:left}
+.app .rola{padding:12px 9px 0;background:#f3f4f8}
+.app b{font-weight:700}.app p{margin:2px 0 0;color:#5d6475;font-size:8.5px}.app small{font-size:7.5px;color:#6b7280}
+.app h4{margin:0;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.app .ah{display:flex;align-items:flex-end;gap:5px;margin-bottom:6px}.app .ah>div{margin-right:auto}
+.app .hi{font-size:8.5px}.app .hi b{color:#e11d48}
+.app .pm{font-size:6.5px;color:#8b5cf6;border:1px solid #c4b5fd;border-radius:9px;padding:1px 5px;background:#f5f3ff;vertical-align:middle}
+.app .bt2{position:relative;width:22px;height:22px;border-radius:8px;background:#e9eaf0;display:grid;place-items:center;font-size:9px}
+.app .bt2 em{position:absolute;top:-3px;right:-3px;background:#e11d48;color:#fff;font-style:normal;font-size:6px;width:10px;height:10px;border-radius:50%;display:grid;place-items:center}
+.app .dt{font-size:9px;font-weight:600;color:#4b5563;margin:0 0 7px}.app .dt.c{text-align:center}
+.app .sub2{margin:0 0 7px}
+.app .cd{background:#fff;border-radius:14px;padding:9px;margin-bottom:7px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.app .row{display:flex;align-items:center;gap:8px}.app .row.g{gap:6px;margin-top:5px}.app .sb{justify-content:space-between}
+.app .lb{font-size:7px;font-weight:700;letter-spacing:.08em;color:#6b7280;margin:0 0 5px}
+.app .big{font-size:14px;font-weight:800;display:block}.app .huge{font-size:20px;font-weight:800;display:block;margin:2px 0 4px}
+.app .ic{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:11px;box-shadow:0 3px 6px -2px rgba(0,0,0,.25)}
+.app .lua .rb{font-size:14px;vertical-align:middle}.app .bl{display:inline-block;background:#f1f2f6;border-radius:10px;padding:3px 7px;font-size:8px;margin-left:3px}
+.app .in{display:flex;gap:4px;margin-top:6px;align-items:center}.app .mic{width:20px;height:20px;border-radius:50%;background:#2a1430;display:grid;place-items:center;font-size:9px}
+.app .tx{flex:1;border:1px solid #e5e7eb;border-radius:10px;padding:4px 7px;color:#9ca3af}.app .go{background:#e11d48;color:#fff;border-radius:7px;padding:3px 7px}
+.app .ring{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:9px;background:radial-gradient(closest-side,#fff 78%,transparent 80%),conic-gradient(#22c55e calc(var(--p)*1%),#eceef2 0)}
+.app .ring.pk{background:radial-gradient(closest-side,#fff 74%,transparent 76%),conic-gradient(#f472b6 calc(var(--p)*1%),#eceef2 0);width:48px;height:48px;font-size:12px}
+.app .ring.or{background:radial-gradient(closest-side,#fff8f3 74%,transparent 76%),conic-gradient(#f97316 calc(var(--p)*1%),#eceef2 0);width:46px;height:46px;font-size:12px}
+.app .hb{display:flex;align-items:center;gap:7px;border:1px solid #eceef2;border-radius:11px;padding:6px;margin-top:5px}.app .hb>div{flex:1}
+.app .ck{width:17px;height:17px;border:1.5px solid #cbd0d8;border-radius:6px;display:grid;place-items:center;color:#fff;font-size:9px}.app .ck.ok{background:#22c55e;border-color:#22c55e}
+.app .pill2{background:#eef0f4;border-radius:10px;text-align:center;font-weight:700;padding:6px;margin-top:6px}
+.app .tags{display:flex;gap:4px;margin-top:5px}.app .tags span{font-size:7px;background:#fff1e6;color:#c2410c;border-radius:9px;padding:2px 6px}
+.app .bars{display:flex;justify-content:space-between;align-items:flex-end;height:62px;margin-top:5px}
+.app .bars div{display:flex;flex-direction:column;align-items:center;gap:2px}.app .bars i{width:16px;background:#fb7ca6;border-radius:5px}.app .bars span{font-size:7px;color:#6b7280}
+.app .sq{width:20px;height:18px;border:1px solid #e5e7eb;border-radius:6px;display:grid;place-items:center}
+.app .en{display:flex;gap:3px;margin-top:5px}.app .en span{flex:1;border:1px solid #e5e7eb;border-radius:7px;text-align:center;font-size:6.5px;padding:3px 0;color:#4b5563}.app .en .on{border-color:#22c55e;background:#f0fdf4}
+.app .cta2{background:#db2777;color:#fff;font-weight:700;text-align:center;border-radius:10px;padding:7px;margin-top:6px}
+.app .tr{border-top:3px solid #f59e0b}.app .tro{flex:none;display:grid;grid-template-columns:repeat(5,7px);gap:1px}.app .tro i{height:5px;border:1px dashed #cfd3da;border-radius:1px}.app .tro i.f{background:#fbbf24;border:0}
+.app .tg{display:inline-block;font-size:6.5px;font-weight:700;letter-spacing:.06em;color:#b45309;background:#fef3c7;border-radius:8px;padding:2px 6px;margin-bottom:3px}
+.app .tg2{font-size:6.5px;letter-spacing:.08em;color:#fcd34d;font-weight:700}
+.app .tg3{display:inline-block;font-size:7.5px;background:#ecfdf5;color:#166534;border-radius:8px;padding:2px 6px}
+.app .br{flex:1;height:5px;background:#eceef2;border-radius:9px;overflow:hidden;margin:4px 0 2px}.app .br i{display:block;height:100%;border-radius:9px}
+.app .dk{background:linear-gradient(160deg,#2a2112,#0b0905);color:#fff}.app .dk p{color:#d6cfc0}.app .dk .br{background:#2d2a24}
+.app .pir{flex:none;display:flex;flex-direction:column;align-items:center;gap:1px}.app .pir div{display:flex;gap:1px}.app .pir i{width:9px;height:6px;background:#3a3428;border-radius:1px}.app .pir div:nth-child(n+4) i:nth-child(-n+2){background:#d4a017}
+.app .mn{font-size:6px;letter-spacing:.12em;margin-top:4px}
+.app .cq{display:flex;justify-content:space-between;margin-top:6px}.app .cq div{display:flex;flex-direction:column;align-items:center;width:44px;text-align:center;font-size:7px;font-weight:700;gap:3px}.app .cq i{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px}
+.app .hg{display:grid;grid-template-columns:62px repeat(7,1fr);gap:3px;align-items:center;margin-top:4px}.app .hg span{font-size:7.5px;font-weight:600;white-space:nowrap;overflow:hidden}.app .hg small{text-align:center}
+.app .hg i{height:15px;border:1px solid #e5e7eb;border-radius:4px}
+.app .hb2{display:flex;gap:7px;align-items:center;margin-top:6px}.app .hb2>div{flex:1}
+.app .kv{display:grid;grid-template-columns:1fr auto;gap:4px;margin-top:5px;font-weight:600}
+.app .pv{background:linear-gradient(135deg,#fff1f2,#fff7ed)}.app .st{display:flex;gap:4px;flex:1}.app .st div{flex:1;background:#f1f2f6;border-radius:9px;text-align:center;padding:5px 0;font-size:7px;color:#4b5563}.app .st b{display:block;font-size:13px;color:#14112b}
+.app .gr{color:#16a34a!important}.app .og{color:#ea580c!important}.app .rd{color:#e11d48!important}.app .pp{color:#7c3aed!important}
+.app .g4,.app .g3{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:5px 0}.app .g3{grid-template-columns:repeat(3,1fr)}
+.app .g4 div,.app .g3 div{background:#f3f4f8;border-radius:8px;padding:5px;font-size:7px;color:#6b7280}.app .g4 b,.app .g3 b{display:block;font-size:10px;color:#14112b}
+.app .gl{border:1px solid #eceef2;border-radius:10px;padding:6px;margin-top:5px}
+.app .chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.app .chips span{background:#eef0f4;border-radius:9px;padding:3px 7px}
+.app .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;margin-top:4px}.app .cal span{padding:4px 0;border-radius:5px;font-weight:600;font-size:7.5px}
+.app .cal .g{background:#22c55e;color:#fff}.app .cal .y{background:#fbbf24}.app .cal .r{background:#fbcfe8}.app .cal .h{border:1.5px solid #e11d48}.app .cal .p{border:1px dashed #d1d5db;color:#6b7280}
+.app .lg{display:flex;align-items:center;gap:3px;margin-top:6px;font-size:7px}.app .lg i{width:7px;height:7px;border-radius:2px;margin-left:4px}
+.app .tabs{display:flex;gap:2px;margin-bottom:7px}.app .tabs span{flex:1;text-align:center;font-size:7px;padding:4px 0;color:#4b5563;border-radius:8px}.app .tabs .on{background:#fff;color:#7c3aed;font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.app .ok2{font-size:7px;color:#16a34a;border:1px solid #d1fae5;border-radius:9px;padding:1px 5px}
+.app .dn{width:84px;height:84px;border-radius:50%;margin:8px auto;display:grid;place-items:center}.app .dn span{width:58px;height:58px;border-radius:50%;background:#fff;display:grid;place-content:center;text-align:center;font-size:7px;color:#6b7280}.app .dn b{font-size:10px;color:#14112b}
+.app .ct{display:flex;gap:7px;align-items:flex-start;padding:6px 0;border-top:1px solid #f0f1f4;margin-top:4px}.app .ct>div:nth-child(2){flex:1}.app .ct .r{text-align:right;display:flex;flex-direction:column;align-items:flex-end;gap:2px}
+.app .ct .at{color:#e11d48;background:#ffe4ea}.app .ct .pe{color:#c2410c;background:#ffedd5}.app .ct .pg{color:#16a34a;background:#dcfce7}.app .ct .r span{font-size:6.5px;border-radius:7px;padding:1px 5px}
+.app .ct .r .pg2{background:#ecfdf5;color:#15803d;border:1px solid #a7f3d0;font-weight:700}
+.app .lk{color:#7c3aed;font-weight:700}
+.app .sp{height:56px}
+.app .anav{position:absolute;left:6px;right:6px;bottom:6px;display:flex;background:rgba(255,255,255,.96);border-radius:16px;padding:3px;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.app .anav span{flex:1;text-align:center;font-size:6.5px;color:#4b5563;padding:3px 0;border-radius:12px}.app .anav b{display:block;font-size:10px;font-weight:400}.app .anav .on{background:#ede9fe;color:#7c3aed;font-weight:700}
+.app .fab{position:absolute;right:8px;bottom:44px;width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,#f43f5e,#fb923c);color:#fff;display:grid;place-items:center;font-size:16px;box-shadow:0 6px 12px -4px #f43f5e}
+.app .role{bottom:80px}
+.tela .arco.comcel{height:auto;padding:16px 0 14px;align-items:center;border-radius:60px 60px 22px 22px}
+.tela .cel.app{border:7px solid #14112b;border-radius:30px;box-shadow:0 20px 40px -20px rgba(76,29,149,.5)}
+.app .role{bottom:auto;top:62%;font-size:9px;padding:4px 10px;animation:role 1.6s ease-in-out infinite,somediz .6s 9s forwards}
+@keyframes somediz{to{opacity:0;visibility:hidden}}
+.tela .selo{z-index:3}
+
+
+/* conquistas: troféu e pirâmide */
+.conq{padding:84px 0;background:linear-gradient(180deg,#fff,var(--suave))}
+.cq-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}
+.cq-card{position:relative;background:#fff;border:1px solid var(--linha);border-top:4px solid #f59e0b;border-radius:26px;padding:26px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(76,29,149,.4)}
+.cq-card.escuro{background:radial-gradient(60% 60% at 25% 30%,#3b2a0c,#0b0905 70%);color:#fff;border:1px solid #3a2e14}
+.cq-sw{position:absolute;opacity:0;pointer-events:none}
+.cq-btn{display:inline-flex;cursor:pointer;margin-bottom:18px;font-weight:700;font-size:14px;padding:10px 16px;border-radius:12px;background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;box-shadow:0 10px 24px -10px var(--roxo);transition:transform .2s}
+.cq-btn:hover{transform:translateY(-2px)}.escuro .cq-btn{background:linear-gradient(135deg,#f59e0b,#fbbf24);color:#1c1405}
+.cq-sw:focus-visible+.cq-btn{outline:3px solid #fde047;outline-offset:2px}
+.cq-card .b{display:none}.cq-sw:checked~* .a,.cq-sw:checked~.cq-btn .a{display:none}.cq-sw:checked~* .b,.cq-sw:checked~.cq-btn .b{display:inline}
+.cq-top{display:flex;gap:22px;align-items:center}
+.cq-top h3{font-size:clamp(26px,3vw,34px);font-weight:900;margin:8px 0 4px}.cq-top p{margin:0;color:var(--mudo);font-size:15px}.escuro .cq-top p{color:#d6cfc0}
+.cq-tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#b45309;background:#fef3c7;border-radius:999px;padding:4px 10px}.escuro .cq-tag{background:none;color:#fcd34d;padding:0}
+.cq-bar{height:8px;background:#eceef2;border-radius:9px;margin-top:12px;overflow:hidden}.escuro .cq-bar{background:#2d2a24}
+.cq-bar em{display:block;height:100%;width:8%;background:linear-gradient(90deg,#f59e0b,#ec4899);border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1) .3s}
+.escuro .cq-bar em{width:2%;background:#f59e0b}
+.cq-sw:checked~.cq-top .cq-bar em{width:100%}
+.cq-tro{flex:none;display:grid;grid-template-columns:repeat(9,12px);grid-template-rows:repeat(10,8px);gap:2px}
+.cq-tro i{border:1px dashed #cfd3da;border-radius:2px;transition:background .3s var(--d),border-color .3s var(--d),transform .3s var(--d)}
+.cq-tro i.f{background:#fbbf24;border:0}
+.cq-sw:checked~.cq-top .cq-tro i{background:#fbbf24;border-color:transparent;animation:tij .4s var(--d) both}
+.cq-sw:checked~.cq-top .cq-tro{filter:drop-shadow(0 0 14px rgba(251,191,36,.6))}
+.cq-pir{position:relative;flex:none;display:grid;grid-template-columns:repeat(11,13px);grid-template-rows:repeat(5,10px);gap:2px;padding-top:24px}
+.cq-pir i{background:#3a3428;border-radius:2px;transition:background .3s var(--d)}
+.cq-pir i:nth-last-child(-n+3){background:#d4a017}
+.cq-pir .bandeira{position:absolute;top:0;left:50%;transform:translateX(-30%);color:#6b6455;font-size:18px;transition:color .3s 1.1s}
+.cq-sw:checked~.cq-top .cq-pir i{background:#fbbf24;animation:tij .4s var(--d) both}
+.cq-sw:checked~.cq-top .cq-pir .bandeira{color:#fde047;text-shadow:0 0 12px #fbbf24}
+.cq-sw:checked~.cq-top .cq-pir{filter:drop-shadow(0 0 18px rgba(251,191,36,.55))}
+@keyframes tij{from{transform:translateY(-14px);opacity:0}}
+.cq-mote{text-align:center;font-size:11px;letter-spacing:.16em;color:#bfb6a2;margin:18px 0 0}
+.cq-conf{position:absolute;inset:0;pointer-events:none;overflow:hidden;display:none}
+.cq-conf i{position:absolute;top:-12px;width:7px;height:12px;border-radius:2px;opacity:0}
+.cq-sw:checked~.cq-conf{display:block}
+.cq-sw:checked~.cq-conf i{animation:cai 2.6s var(--d) cubic-bezier(.3,.6,.5,1) forwards}
+@keyframes cai{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),560px) rotate(calc(var(--r) + 540deg))}}
+.rel{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .7s ease .9s,opacity .5s ease .9s}
+.rel>*{overflow:hidden;min-height:0}
+.cq-sw:checked~.rel{grid-template-rows:1fr;opacity:1}
+.rel{display:block;max-height:0;overflow:hidden;transition:max-height .9s ease .9s,opacity .5s ease 1s}
+.cq-sw:checked~.rel{max-height:900px}
+.rel-h{text-align:center;padding-top:22px;border-top:1px dashed var(--linha);margin-top:22px}.escuro .rel-h{border-color:#3a2e14}
+.rel-h span{font-size:30px;display:block}.rel-h b{display:block;font-size:22px;font-weight:900}.rel-h small{display:block;color:var(--mudo);font-size:14px;max-width:36ch;margin:4px auto 0}.escuro .rel-h small{color:#d6cfc0}
+.rel-g{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.rel-g div{background:var(--suave);border-radius:12px;padding:10px 12px}.escuro .rel-g div{background:rgba(255,255,255,.06)}
+.rel-g small{display:block;font-size:12px;color:var(--mudo)}.rel-g b{display:block;font-size:20px;font-weight:900}.rel-g span{font-size:12px;color:var(--mudo)}
+.escuro .rel-g small,.escuro .rel-g span{color:#bfb6a2}
+.rel-s{display:block;margin:6px 0 4px}
+.rel-b{margin-top:8px}.rel-b div{display:flex;justify-content:space-between;font-size:14px;font-weight:600}.rel-b small{color:var(--mudo);font-weight:500}.escuro .rel-b small{color:#bfb6a2}
+.rel-b i{display:block;height:6px;background:#eceef2;border-radius:9px;margin-top:4px;overflow:hidden}.escuro .rel-b i{background:#2d2a24}
+.rel-b em{display:block;height:100%;width:0;border-radius:9px;transition:width 1s ease 1.6s}
+.cq-sw:checked~.rel .rel-b em{width:var(--w)}
+@media(max-width:900px){.cq-grid{grid-template-columns:1fr}.cq-top{flex-direction:column;text-align:center}}
+
+
+/* galeria de conquistas */
+.bd-wrap{margin-top:46px;background:#fff;border:1px solid var(--linha);border-radius:28px;padding:28px}
+.bd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.bd-head h3{font-size:clamp(24px,3vw,32px);font-weight:900}.bd-head p{margin:6px 0 0;color:var(--mudo)}
+.bd-prog{width:min(260px,100%);height:10px;background:#eceef2;border-radius:9px;overflow:hidden}.bd-prog em{display:block;height:100%;background:linear-gradient(90deg,var(--roxo),var(--roxo2),var(--rosa));border-radius:9px}
+.bd-f{position:absolute;opacity:0;pointer-events:none}
+.bd-chips{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0}
+.bd-chips label{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;border:1px solid var(--linha);background:var(--suave);transition:.2s}
+.bd-chips i{width:9px;height:9px;border-radius:50%}
+#f-t:checked~.bd-chips [for=f-t],#f-c:checked~.bd-chips [for=f-c],#f-r:checked~.bd-chips [for=f-r],#f-e:checked~.bd-chips [for=f-e],#f-l:checked~.bd-chips [for=f-l]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+#f-c:checked~.bd-grid .bd:not(.c),#f-r:checked~.bd-grid .bd:not(.r),#f-e:checked~.bd-grid .bd:not(.e),#f-l:checked~.bd-grid .bd:not(.l){display:none}
+#f-c:checked~.bd-grid .bd-g:not(:has(.c)),#f-r:checked~.bd-grid .bd-g:not(:has(.r)),#f-e:checked~.bd-grid .bd-g:not(:has(.e)),#f-l:checked~.bd-grid .bd-g:not(:has(.l)){display:none}
+.bd-grid{columns:3 280px;column-gap:16px;max-height:620px;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+.bd-g{break-inside:avoid;margin-bottom:14px}
+.bd-cat{font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--roxo);margin:6px 0 8px}
+.bd{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--linha);border-radius:16px;padding:12px;margin-bottom:8px;background:#fff;transition:transform .2s,box-shadow .2s;animation:bdIn .4s ease both}
+.bd:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(76,29,149,.5)}
+.bd>div{flex:1}
+.bd-ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:19px;background:#f1f2f6;filter:grayscale(1);opacity:.75}
+.bd.ok .bd-ic{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 60%,#ff2e7e));filter:none;opacity:1;box-shadow:0 8px 18px -8px var(--c)}
+.bd.ok{border-color:color-mix(in srgb,var(--roxo) 25%,var(--linha))}
+.bd b{font-size:15px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bd b small{font-size:9px;font-weight:800;letter-spacing:.06em;color:#fff;border-radius:999px;padding:2px 7px}
+.bd p{margin:2px 0 0;font-size:13px;color:var(--mudo)}
+.bd-ok{display:inline-block;margin-top:5px;font-size:12px;font-weight:700;color:var(--ok)}
+.bd-bar{height:6px;background:#eceef2;border-radius:9px;margin-top:8px;overflow:hidden}.bd-bar em{display:block;height:100%;border-radius:9px}
+.bd-n{font-size:12px;color:var(--mudo)}
+@keyframes bdIn{from{opacity:0;transform:scale(.96)}}
+@media(max-width:720px){.bd-wrap{padding:20px}.bd-grid{max-height:520px}}
+
+/* monte seu dia (sem JS) */
+.dia{padding:80px 0}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.dgrid h2{font-size:clamp(32px,5vw,50px);font-weight:900}
+.dgrid>div>p{color:var(--mudo);font-size:18px;margin:14px 0 0}
+.caixa{background:linear-gradient(160deg,#1e1145,#2e1065);color:#fff;border-radius:30px;padding:28px;counter-reset:feitos;box-shadow:0 30px 70px -30px #4c1d95}
+.caixa h3{font-size:24px}.caixa .sub{opacity:.75;font-size:14px;margin:4px 0 18px}
+.habs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.habs input{position:absolute;opacity:0;pointer-events:none}
+.habs label{display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 8px;border-radius:18px;background:rgba(255,255,255,.07);border:2px dashed rgba(255,255,255,.2);cursor:pointer;font-size:13px;font-weight:600;text-align:center;transition:.25s}
+.habs label span{font-size:28px;transition:transform .3s}
+.habs input:checked+label{background:linear-gradient(135deg,#6d28d9,#c026d3);border:2px solid #fde047;counter-increment:feitos}
+.habs input:checked+label span{transform:scale(1.2)}
+.habs input:focus-visible+label{outline:3px solid #fde047}
+.barra{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:22px 0 12px}
+.barra i{height:12px;border-radius:99px;background:rgba(255,255,255,.15);transition:background .3s}
+.caixa:has(.habs input:checked) .barra i:nth-child(1),
+.caixa:has(.habs input:checked ~ input:checked) .barra i:nth-child(2),
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked) .barra i:nth-child(3),
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked ~ input:checked) .barra i:nth-child(4),
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked ~ input:checked ~ input:checked) .barra i:nth-child(5),
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked ~ input:checked ~ input:checked ~ input:checked) .barra i:nth-child(6){background:#fde047}
+.placar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.placar b{font-size:20px}.placar b::before{counter-reset:none;content:counter(feitos) " de 6 hábitos"}
+.placar .msg{font-size:14px;opacity:.8}
+.placar .msg::after{content:"Toque nos hábitos"}
+.caixa:has(.habs input:checked) .placar .msg::after{content:"Bom começo!"}
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked) .placar .msg::after{content:"Metade do caminho"}
+.caixa:has(.habs input:checked ~ input:checked ~ input:checked ~ input:checked ~ input:checked ~ input:checked) .placar .msg::after{content:"Dia perfeito!"}
+@media(max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* blocos de recursos */
+.rec{padding:40px 0 24px}
 .bloco{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center;padding:28px 0}
 .bloco:nth-child(even) .img{order:2}
-.bloco .img{justify-self:center;width:min(320px,100%)}
-.bloco .img{background:linear-gradient(160deg,#ede9fe,#fae8ff);border-radius:28px;padding:28px 28px 0;overflow:hidden}.bloco .img img{filter:drop-shadow(0 16px 30px rgba(76,29,149,.25));height:auto}
-.bloco h3{font-size:clamp(26px,3.4vw,34px)}
+.bloco .img{justify-self:center;width:min(320px,100%);background:linear-gradient(160deg,#ede9fe,#fae8ff);border-radius:28px;padding:28px 28px 0;overflow:hidden}
+.bloco .img img{filter:drop-shadow(0 16px 30px rgba(76,29,149,.25));height:auto;transition:transform .5s}
+.bloco:hover .img img{transform:translateY(-8px)}
+.bloco h3{font-size:clamp(28px,3.6vw,40px);font-weight:800}
 .bloco p{color:var(--mudo);margin:14px 0 0;max-width:46ch}
 .bloco ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .bloco li{display:flex;gap:10px;align-items:flex-start}
 .bloco li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--roxo) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/14px no-repeat}
-.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--roxo);background:var(--suave);border-radius:999px;padding:4px 12px;margin-bottom:12px}
 @media(max-width:820px){.bloco{grid-template-columns:minmax(0,1fr);gap:24px}.bloco:nth-child(even) .img{order:0}.bloco .img{width:min(280px,80%)}}
-</style>
-<section class="rec" id="recursos"><div class="w">
-  <div class="tit"><h2>Tudo o que importa, sem complicar</h2><p>Feito para quem tem a rotina corrida e quer ver a própria evolução todos os dias.</p></div>
-  <div>
-    <div class="bloco"><div class="img"><img src="img/2_lua.webp" alt="Conversa com a LUA mostrando padrões de gastos e sono" loading="lazy" width="640" height="1200"></div>
-      <div><span class="tag">LUA</span><h3>Fale do seu jeito. A LUA anota.</h3><p>"Gastei 30 no mercado", "uber 18", "quanto gastei com lanche?". A LUA entende, lança e responde, e aprende as palavras que você usa.</p>
-      <ul><li>Lança gastos por voz ou texto</li><li>Responde quanto você gastou, quando e com o quê</li><li>Mostra padrões: dia mais caro, sono e gastos, fim de semana</li></ul></div></div>
-    <div class="bloco"><div class="img"><img src="img/4_fin.webp" alt="Tela Finanças com saldo livre e previsão do mês" loading="lazy" width="640" height="1200"></div>
-      <div><span class="tag">Finanças</span><h3>Saiba quanto você ainda pode gastar</h3><p>Saldo livre do mês, contas para pagar e a previsão de como o mês vai fechar, antes de ele acabar.</p>
-      <ul><li>Contas do mês com lembrete</li><li>Gastos que se repetem todo mês são sugeridos sozinhos</li><li>Importa o extrato do banco (OFX ou CSV)</li></ul></div></div>
-    <div class="bloco"><div class="img"><img src="img/5_hab.webp" alt="Tela Hábitos com troféu e objetivo do ano" loading="lazy" width="640" height="1200"></div>
-      <div><span class="tag">Hábitos e metas</span><h3>Hábitos que viram conquistas</h3><p>Marque com um toque, acompanhe a sequência de dias e veja cada dia virar um tijolo da sua meta do ano.</p>
-      <ul><li>Hábitos diários ou algumas vezes por semana</li><li>Lembrete no horário que você escolher</li><li>Troféus, sequências e metas com prazo</li></ul></div></div>
-    <div class="bloco"><div class="img"><img src="img/6_analise.webp" alt="Análise da semana com hábitos, gastos e sono" loading="lazy" width="640" height="1200"></div>
-      <div><span class="tag">Inteligência Evolumo</span><h3>Sua semana explicada</h3><p>Onde foi o dinheiro, quais hábitos seguraram o ritmo e o que mudar na semana que vem, num plano de ação simples.</p>
-      <ul><li>Análise da semana completa</li><li>Plano de ação semanal</li><li>Alertas de saldo negativo e conta atrasada</li></ul></div></div>
-  </div>
-</div></section>
 
-<style>
-.priv{background:linear-gradient(160deg,#1e1145,#2e1065);color:#fff;margin-top:48px}
-.priv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:64px;padding-bottom:64px;align-items:center}
-.priv h2{font-size:clamp(28px,4vw,40px)}
+/* privacidade */
+.priv{background:linear-gradient(160deg,#1e1145,#2e1065);color:#fff;margin-top:48px;position:relative;overflow:hidden}
+.priv .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;padding-top:72px;padding-bottom:72px;align-items:center}
+.priv h2{font-size:clamp(34px,5vw,56px);font-weight:900}
 .priv p{opacity:.85;margin-top:14px}
+.priv .cad{font-size:90px;line-height:1;margin-bottom:10px}
 .priv .itens{display:grid;gap:14px}
 .priv .itens div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px 18px}
 .priv .itens b{display:block;margin-bottom:4px}
 .priv .itens span{opacity:.8;font-size:15px}
 @media(max-width:820px){.priv .w{grid-template-columns:minmax(0,1fr)}}
-</style>
-<section class="priv"><div class="w">
-  <div><h2>Seus dados são seus</h2><p>O Evolumo guarda o que você registra no seu próprio celular. Nada de vender dados, nada de marketing no seu e-mail.</p></div>
-  <div class="itens">
-    <div><b>No seu aparelho</b><span>Gastos, hábitos, metas e sono ficam no celular. No Premium, também numa cópia protegida na nuvem, no Brasil.</span></div>
-    <div><b>Sem inteligência artificial com seus dados</b><span>A LUA funciona por regras, no seu aparelho. Nada vai para empresas de IA.</span></div>
-    <div><b>Você no controle</b><span>Baixe ou apague tudo quando quiser, direto no app, seguindo a LGPD.</span></div>
-  </div>
-</div></section>
 
-<style>
-.planos{padding:80px 0}
-.planos .tit{text-align:center;margin-bottom:40px}
-.planos .tit h2{font-size:clamp(30px,4.5vw,44px)}
-.planos .tit p{color:var(--mudo);margin-top:10px}
-.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:stretch}
-.plano{border:1px solid var(--linha);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;background:#fff}
-.plano.top{border:2px solid var(--roxo);box-shadow:0 24px 60px rgba(109,40,217,.18);position:relative}
-.plano.top::before{content:"Mais escolhido";position:absolute;top:-13px;left:24px;background:var(--roxo);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:4px 12px}
+/* planos */
+.planos{padding:84px 0}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:center}
+.plano{border:1px solid var(--linha);border-radius:24px;padding:26px 24px;display:flex;flex-direction:column;background:#fff}
+.plano.top{border:2px solid var(--roxo);box-shadow:0 30px 70px rgba(109,40,217,.25);position:relative;padding:38px 26px;background:linear-gradient(180deg,var(--suave),#fff 45%)}
+.plano.top::before{content:"★ Mais escolhido";position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--roxo),var(--roxo2));color:#fff;font-size:12px;font-weight:800;border-radius:999px;padding:5px 14px;white-space:nowrap}
 .plano h3{font-size:22px}
-.plano .preco{font-size:38px;font-weight:800;margin:10px 0 2px;letter-spacing:-.02em}
+.plano .preco{font-size:42px;font-weight:900;margin:10px 0 2px;letter-spacing:-.03em}
 .plano .preco small{font-size:16px;font-weight:600;color:var(--mudo)}
 .plano .obs{font-size:14px;color:var(--mudo);min-height:22px}
 .plano ul{list-style:none;padding:0;margin:18px 0 22px;display:grid;gap:10px;font-size:15px;flex:1}
@@ -158,60 +359,339 @@ h1,h2,h3{line-height:1.08;margin:0;letter-spacing:-.02em}
 .plano .bt{width:100%}
 .plano .bt.cin{background:var(--suave);color:var(--roxo)}
 @media(max-width:900px){.pgrid{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto}}
-</style>
-<section class="planos" id="planos"><div class="w">
-  <div class="tit"><h2>Comece grátis. Evolua quando quiser.</h2><p>Sem fidelidade. Cancele direto no app, quando quiser.</p></div>
-  <div class="pgrid">
-    <div class="plano"><h3>Free</h3><div class="preco">R$ 0</div><div class="obs">Grátis para sempre, com anúncios</div>
-      <ul><li>Lançamentos, contas, metas, hábitos, estudos e sono sem limite</li><li>A LUA anota gastos por voz ou texto</li><li>Lembrete dos hábitos</li><li>Funciona sem internet</li></ul>
-      <a class="bt cin" href="../">Começar grátis</a></div>
-    <div class="plano top"><h3>Pro</h3><div class="preco">R$ 9,90 <small>/mês</small></div><div class="obs">7 dias grátis para testar</div>
-      <ul><li>Tudo do Free, sem anúncios</li><li>A LUA responde e analisa seus gastos</li><li>Inteligência Evolumo: análise da semana</li><li>Plano de ação semanal</li><li>Alertas de saldo e contas</li></ul>
-      <a class="bt esc" href="../">Testar 7 dias grátis</a></div>
-    <div class="plano"><h3>Premium</h3><div class="preco">R$ 19,90 <small>/mês</small></div><div class="obs">Para usar em mais de um aparelho</div>
-      <ul><li>Tudo do Pro</li><li>Cópia na nuvem com backup automático</li><li>O mesmo app no celular e no tablet</li><li>Troque de celular sem perder nada</li></ul>
-      <a class="bt cin" href="../">Assinar Premium</a></div>
-  </div>
-</div></section>
 
-<style>
+/* dúvidas */
 .duv{background:var(--suave);padding:72px 0}
-.duv h2{font-size:clamp(28px,4vw,40px);text-align:center;margin-bottom:28px}
+.duv h2{font-size:clamp(30px,4.5vw,46px);font-weight:900;text-align:center;margin-bottom:28px}
 .duv .lista{max-width:760px;margin:0 auto;display:grid;gap:10px}
 .duv details{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:16px 20px}
 .duv summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.duv summary::-webkit-details-marker{display:none}
 .duv summary::after{content:"+";font-weight:800;color:var(--roxo)}
 .duv details[open] summary::after{content:"–"}
 .duv details p{color:var(--mudo);margin:10px 0 0}
-</style>
-<section class="duv" id="duvidas"><div class="w">
-  <h2>Dúvidas frequentes</h2>
-  <div class="lista">
-    <details><summary>Preciso pagar para usar?</summary><p>Não. O plano Free é grátis para sempre e já tem finanças, hábitos, metas, estudos, sono e a LUA para anotar gastos. Os planos pagos acrescentam análises, alertas e a nuvem.</p></details>
-    <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular e pode ser adicionado à tela de início como um app. A versão da Google Play está chegando.</p></details>
-    <details><summary>Meus dados ficam seguros?</summary><p>O que você registra fica no seu celular. No Premium, há também uma cópia protegida na nuvem, no Brasil, que só a sua conta acessa. Você pode baixar ou apagar tudo quando quiser.</p></details>
-    <details><summary>A LUA usa inteligência artificial?</summary><p>Não. A LUA funciona por regras, no seu aparelho, e aprende as palavras que você usa. Seus dados não vão para empresas de IA.</p></details>
-    <details><summary>Como cancelo a assinatura?</summary><p>No app, em Configurações → Meu plano → Cancelar assinatura. Sem multa e sem falar com atendente. O plano continua até o fim do período já pago.</p></details>
-    <details><summary>Posso pedir o dinheiro de volta?</summary><p>Sim, em até 7 dias depois do primeiro pagamento. É só escrever para suporte.evolumo@gmail.com.</p></details>
-  </div>
-</div></section>
 
-<style>
-.cta{background:linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;text-align:center;padding:72px 0}
-.cta h2{font-size:clamp(30px,4.5vw,44px)}
-.cta p{opacity:.9;margin:12px 0 24px}
+/* cta e rodapé */
+.cta{background:radial-gradient(80% 90% at 50% 110%,#ff2e7e,transparent 60%),linear-gradient(135deg,#6d28d9,#c026d3);color:#fff;text-align:center;padding:100px 0}
+.cta h2{font-size:clamp(48px,9vw,110px);font-weight:900}
+.cta p{opacity:.9;margin:14px 0 28px;font-size:19px}
 .rodape{background:#120c2b;color:#cfc8ea;font-size:15px}
 .rodape .w{display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;padding-top:32px;padding-bottom:32px}
 .rodape .marca{display:flex;align-items:center;gap:10px;font-weight:800;color:#fff;margin-right:auto}
 .rodape .marca img{width:30px;height:30px;border-radius:8px}
-.rodape a{text-decoration:none}
-.rodape a:hover{text-decoration:underline}
+.rodape a{text-decoration:none}.rodape a:hover{text-decoration:underline}
+.rodape small{flex-basis:100%;opacity:.7}
+
+
+/* abertura estilo Serasa: tela cheia colorida, logo montando, cortina de transição */
+.abre{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:linear-gradient(135deg,#6d28d9,#c026d3);pointer-events:none;animation:somem .01s 1.9s forwards}
+.abre .lg{display:flex;align-items:center;gap:16px}
+.abre img{width:clamp(64px,12vw,96px);height:auto;border-radius:24%;box-shadow:0 20px 50px rgba(20,0,60,.45);animation:pula .8s cubic-bezier(.3,1.6,.5,1) .2s both}
+.abre .nome{display:flex;color:#fff;font-weight:900;font-size:clamp(40px,8vw,72px);letter-spacing:-.03em}
+.abre .nome span{display:inline-block;animation:letra .45s cubic-bezier(.3,1.5,.5,1) both}
+.abre .nome span:nth-child(1){animation-delay:.55s}.abre .nome span:nth-child(2){animation-delay:.62s}.abre .nome span:nth-child(3){animation-delay:.69s}.abre .nome span:nth-child(4){animation-delay:.76s}.abre .nome span:nth-child(5){animation-delay:.83s}.abre .nome span:nth-child(6){animation-delay:.9s}.abre .nome span:nth-child(7){animation-delay:.97s}
+.abre::before,.abre::after{content:"";position:absolute;inset:0;transform:translateX(-101%)}
+.abre::before{background:#fde047;animation:cortina .9s cubic-bezier(.7,0,.2,1) 1.05s both}
+.abre::after{background:#f5f1ff;animation:cortina .9s cubic-bezier(.7,0,.2,1) 1.17s both}
+@keyframes pula{from{opacity:0;transform:scale(0) rotate(-20deg)}}
+@keyframes letra{from{opacity:0;transform:translateY(40px) scale(.6)}}
+@keyframes cortina{0%{transform:translateX(-101%)}45%,55%{transform:translateX(0)}100%{transform:translateX(101%)}}
+@keyframes somem{to{visibility:hidden}}
+/* contadores subindo (estilo "até 10%... 99%") */
+@property --n{syntax:"<integer>";inherits:false;initial-value:0}
+.conta{--n:0;counter-reset:c var(--n);animation:sobeN 2s cubic-bezier(.2,.8,.2,1) 2s forwards}
+.conta::after{content:counter(c)}
+.conta.d21{--alvo:21}.conta.d1240{--alvo:1240}.conta.d365{--alvo:365}.conta.d7{--alvo:7}
+@keyframes sobeN{to{--n:var(--alvo)}}
+.heroi .destaque{display:flex;align-items:center;gap:14px;margin-top:18px;line-height:1.1;font-size:clamp(20px,2.6vw,28px);font-weight:800}
+.heroi .destaque b{font-size:clamp(46px,6vw,70px);font-weight:900;color:#fde047;line-height:1;text-shadow:0 6px 30px rgba(253,224,71,.4)}
+/* entrada do herói */
+.heroi h1,.heroi p.sub,.heroi .acoes,.heroi .nota,.palco{animation:entra 1s cubic-bezier(.2,.8,.2,1) both}
+.heroi h1{animation-delay:1.65s}.heroi p.sub{animation-delay:1.72s}.heroi .acoes{animation-delay:1.8s}.heroi .nota{animation-delay:1.88s}.palco{animation-delay:1.65s;animation-name:entraP}
+@keyframes entra{from{opacity:0;transform:translateY(40px)}}
+@keyframes entraP{from{opacity:0;transform:scale(.9) translateY(60px)}}
+.heroi .tel{animation:flutua 6s 3.4s ease-in-out infinite}
+/* objetos flutuando com profundidade */
+.obj{position:absolute;z-index:1;font-size:64px;pointer-events:none;filter:drop-shadow(0 20px 25px rgba(20,0,60,.5));animation:aparece 1.2s 1.8s both,deriva 9s 3.7s ease-in-out infinite alternate}
+.obj.longe{font-size:34px;filter:blur(2.5px);opacity:.7}
+.obj.perto{font-size:96px;filter:blur(1px) drop-shadow(0 30px 30px rgba(20,0,60,.5))}
+.o1{top:9%;left:44%}.o2{top:62%;left:40%;animation-delay:2.7s,4s}.o3{top:14%;right:3%;animation-delay:2.6s,3.9s}.o4{bottom:4%;left:44%}.o5{top:30%;left:47%;animation-delay:2.8s,4.2s}.o6{bottom:18%;right:38%}
+@keyframes aparece{from{opacity:0;transform:translateY(-80px) rotate(-30deg) scale(.6)}}
+@keyframes deriva{to{transform:translate(14px,-22px) rotate(12deg)}}
+@media(max-width:820px){.obj{display:none}}
+/* bento das áreas */
+.agrid{grid-template-columns:1.3fr 1fr 1fr;grid-template-rows:260px 260px}
+.ar:nth-child(1){grid-row:span 2;padding:30px}
+.ar:nth-child(1) h3{font-size:44px}.ar:nth-child(1) .em{font-size:130px;top:auto;bottom:90px;right:20px}
+.ar .qt{position:absolute;top:18px;left:18px;font-size:11px;font-weight:800;background:rgba(255,255,255,.2);padding:4px 10px;border-radius:999px}
+.ar .ex{display:inline-block;margin-top:14px;background:#fde047;color:var(--tinta);font-size:13px;font-weight:800;padding:7px 14px;border-radius:999px;text-decoration:none;width:max-content}
+@media(max-width:900px){.agrid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.ar:nth-child(1){grid-column:span 2;grid-row:auto;min-height:300px}.ar:nth-child(5){grid-column:auto}}
+
+/* ===== refinamentos (auditoria) ===== */
+.pular{position:absolute;left:12px;top:-60px;z-index:200;background:#fff;color:var(--roxo);font-weight:700;padding:10px 16px;border-radius:10px;text-decoration:none;transition:top .2s}
+.pular:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+:where(a,label,summary,button):focus-visible{outline:3px solid #fde047;outline-offset:3px;border-radius:10px}
+section[id],div[id]{scroll-margin-top:76px}
+.tit h2,.bloco h3,.priv h2{text-wrap:balance}.tit p,.bloco p{text-wrap:pretty}
+.heroi h1{text-wrap:balance}
+.heroi .nota{display:flex;flex-wrap:wrap;gap:6px 14px;font-weight:600}
+.heroi .nota span::before{content:"✓ ";color:#fde047}
+@media(max-width:820px){.heroi .nota{justify-content:center}}
+@media(max-width:820px){.n{min-height:170px;padding:20px}.n strong{font-size:clamp(30px,9vw,40px);white-space:nowrap}}
+@media(max-width:420px){.n strong{font-size:30px}}
+/* garantias nos planos */
+.garantias{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin:30px auto 0;max-width:900px;padding:16px 22px;border:1px solid var(--linha);border-radius:18px;background:var(--suave);font-size:14px;font-weight:600;color:var(--tinta)}
+.garantias span{display:inline-flex;align-items:center;gap:7px}
+@media(max-width:720px){.garantias{display:grid;grid-template-columns:1fr 1fr;justify-items:start;font-size:13px}}
+.garantias i{flex:none;font-style:normal;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:#fff;color:var(--roxo);box-shadow:0 2px 6px -2px rgba(76,29,149,.25)}.garantias span{line-height:1.25}
+.plano .obs{font-weight:600}
+.plano.top .obs{color:var(--roxo)}
+.plano .bt{min-height:52px}
+.plano .letra{margin:10px 0 0;font-size:12px;color:var(--mudo);text-align:center}
+/* chamadas no meio da página */
+.meio{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 18px;margin-top:34px;text-align:center}
+.meio p{margin:0;font-weight:700;font-size:17px}
+/* barra fixa no celular */
+.fixo{display:none}
+@media(max-width:720px){
+ .fixo{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:30;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:18px;background:rgba(20,17,43,.92);backdrop-filter:blur(12px);color:#fff;box-shadow:0 16px 40px -12px rgba(20,0,60,.6);animation:fixoIn .5s ease 2.4s both}
+ .fixo img{width:30px;height:30px;border-radius:9px}
+ .fixo div{flex:1;line-height:1.2}.fixo b{display:block;font-size:14px}.fixo small{font-size:12px;opacity:.75}
+ .fixo .bt{min-height:42px;padding:0 16px;font-size:14px}
+ body{padding-bottom:84px}
+ .rodape{padding-bottom:8px}
+}
+@keyframes fixoIn{from{transform:translateY(120%);opacity:0}}
+@supports (animation-timeline:scroll()){@media(max-width:720px){.fixo{animation:fixoMostra linear both;animation-timeline:scroll();animation-range:0 500px}@keyframes fixoMostra{from{transform:translateY(130%);opacity:0}to{transform:none;opacity:1}}}}
+/* animações mais suaves */
+.tel,.chip,.obj{will-change:transform}
+.bt{transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s,background .25s}
+.bt:active{transform:translateY(0) scale(.98)}
+.ar,.n,.tela,.bd{transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
+.tela:hover{box-shadow:0 30px 60px -32px rgba(76,29,149,.55)}
+@media(hover:none){.ar:hover,.n:hover,.bd:hover{transform:none}}
+/* rodapé com selo de privacidade */
+.rodape .selo-priv{display:inline-flex;gap:6px;align-items:center;font-size:13px;opacity:.85}
+
+
+/* ícones (substituem emojis) */
+.ix{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}
+.chip i{color:var(--roxo)}.chip i .ix{width:20px;height:20px}
+.obj{color:#fff}.obj .ix{width:.62em;height:.62em;padding:.2em;box-sizing:content-box;border-radius:.28em;background:linear-gradient(145deg,rgba(255,255,255,.3),rgba(255,255,255,.08));border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.obj.o3,.obj.o1{color:#fde047}
+.letreiro .ix{color:#fde047;margin-right:6px}
+.habs label span .ix{width:30px;height:30px;stroke-width:1.7}
+.app .ic{color:#fff}.app .ic .ix{width:12px;height:12px}
+.app .bt2 .ix{width:11px;height:11px;color:#374151}
+.app .mic{color:#f9a8d4}.app .mic .ix{width:10px;height:10px}
+.app .rb{color:#7c3aed}.app .rb .ix{width:15px;height:15px}
+.app .cq i{color:#fff}.app .cq i .ix{width:13px;height:13px}
+.app .en .ix{width:12px;height:12px}.app .en .on{color:#15803d}
+.bd-ic{color:#9ca3af}.bd-ic .ix{width:20px;height:20px}.bd.ok .bd-ic{color:#fff}
+.bd-cat .ix{width:13px;height:13px;margin-right:3px}
+.rel-h span{color:#f59e0b}.rel-h span .ix{width:34px;height:34px}
+.cq-tag .ix,.tag .ix{width:12px;height:12px}
+.cq-pir .bandeira .ix{width:18px;height:18px}
+.priv .cad{color:#fde047}.priv .cad .ix{width:64px;height:64px;stroke-width:1.6}
+.rodape .selo-priv .ix{width:14px;height:14px}
+/* aparecer ao rolar (navegadores modernos, sem JS) */
+@supports (animation-timeline:view()){
+ .sobe{animation:sobe linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+ @keyframes sobe{from{opacity:0;transform:translateY(50px)}}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
-<section class="cta"><div class="w"><h2>Bora evoluir?</h2><p>Leva um minuto para começar. Sem cartão.</p><a class="bt pri" href="../">Começar grátis</a></div></section>
+</head>
+<body>
+<div class="abre" aria-hidden="true"><div class="lg"><img src="img/icone.png" alt=""><div class="nome"><span>E</span><span>v</span><span>o</span><span>l</span><span>u</span><span>m</span><span>o</span></div></div></div>
+
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="w">
+ <a class="marca" href="#"><img src="img/icone.png" alt="">Evolumo</a>
+ <nav aria-label="Seções"><a href="#areas">Recursos</a><a href="#dia">Hábitos</a><a href="#conquista">Conquistas</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+ <a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Entrar</a>
+</div></header>
+
+<main id="conteudo">
+<section class="heroi">
+ <span class="obj o1 longe" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.9 0-3 .9-3 2.1 0 2.8 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.5-3.2-1.4M12 6.5v11"/></svg></span><span class="obj o2 longe" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></span><span class="obj o3 perto" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.8-1.7-1.2-3-1.2-1.9 0-3 .9-3 2.1 0 2.8 6 1.4 6 4.3 0 1.2-1.3 2.1-3 2.1-1.4 0-2.6-.5-3.2-1.4M12 6.5v11"/></svg></span><span class="obj o4 perto" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></span><span class="obj o5" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="obj o6 longe" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg></span>
+<div class="w">
+ <div>
+  <h1>Um tijolinho por dia. <span>Evolua o ano inteiro.</span></h1>
+  <div class="destaque"><b class="conta d365" aria-hidden="true"></b><span class="sr">365 </span><span style="max-width:13ch">dias pra evoluir, um toque por dia</span></div>
+  <p class="sub">Registre seus hábitos, acompanhe sua rotina e veja cada dia virar um tijolo das suas metas. Finanças, estudos e sono também no mesmo lugar, com a LUA.</p>
+  <div class="acoes"><a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis →</a><a class="bt cla" href="#telas">Ver o app por dentro</a></div>
+  <p class="nota"><span>Grátis para sempre</span><span>Sem cartão</span><span>Funciona no navegador do celular</span></p>
+ </div>
+ <div class="palco" aria-hidden="true">
+  <div class="luz"></div><div class="pedestal"></div>
+  <div class="tel"><img src="img/1_hoje.webp" alt="Tela Hoje do Evolumo" width="380" height="780" fetchpriority="high"></div>
+  <div class="chip c1"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></i><div>Saldo livre<b>R$ <span class="conta d1240" aria-hidden="true"></span><span class="sr">1.240</span></b></div></div>
+  <div class="chip c2"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></i><div>Sequência<b><span class="conta d21" aria-hidden="true"></span><span class="sr">21</span> dias</b></div></div>
+  <div class="chip c3"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></i><div>Estudos hoje<b>2h 30min</b></div></div>
+  <div class="chip c4"><i aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i><div>Sono<b>7h 40min</b></div></div>
+ </div>
+</div></section>
+
+<div class="letreiro" aria-hidden="true"><div>
+ <span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg> Finanças</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg> Hábitos</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> Metas</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg> Estudos</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Sono</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> LUA anota por voz</span><em>✦</em><span>R$ 0 para começar</span><em>✦</em>
+ <span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg> Finanças</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg> Hábitos</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> Metas</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg> Estudos</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Sono</span><em>✦</em><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> LUA anota por voz</span><em>✦</em><span>R$ 0 para começar</span><em>✦</em>
+</div></div>
+
+<section class="num"><div class="w ngrid sobe">
+ <div class="n a"><strong>1 toque</strong><p>para lançar um gasto comum ou marcar um hábito</p></div>
+ <div class="n"><strong>5 em 1</strong><p>dinheiro, hábitos, metas, estudos e sono num app só</p></div>
+ <div class="n"><strong>Offline</strong><p>abre e funciona sem internet</p></div>
+ <div class="n b"><strong>R$ 0</strong><p>para começar, sem cartão</p></div>
+</div></section>
+
+<section class="areas" id="areas"><div class="w">
+ <div class="tit sobe"><span class="tag">Tudo no mesmo lugar</span><h2>Uma vida, <span class="grad">cinco frentes</span>.</h2><p>Feito para quem tem a rotina corrida e quer ver a própria evolução todos os dias.</p></div>
+ <div class="agrid sobe">
+  <div class="ar"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19"/><path d="M16 14.5h2"/><path d="M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><span class="qt">Controle</span><h3>Finanças</h3><p>Saldo livre, contas e previsão do mês.</p><a class="ex" href="#telas">Explorar →</a></div>
+  <div class="ar"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="m8 12.5 2.8 2.8L16.5 9"/></svg></span><span class="qt">1 toque</span><h3>Hábitos</h3><p>Marque com um toque e mantenha a sequência.</p><a class="ex" href="#dia">Explorar →</a></div>
+  <div class="ar"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><span class="qt">Do ano</span><h3>Metas</h3><p>Cada dia vira um tijolo da meta do ano.</p><a class="ex" href="#conquista">Explorar →</a></div>
+  <div class="ar"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21.5h13"/><path d="M9 7h6M9 10.5h4"/></svg></span><span class="qt">Foco</span><h3>Estudos</h3><p>Registre o tempo e veja sua constância.</p><a class="ex" href="#telas">Explorar →</a></div>
+  <div class="ar"><span class="em" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><path d="M15 3h4l-4 4h4"/></svg></span><span class="qt">Descanso</span><h3>Sono</h3><p>Entenda como dormir mexe com o seu dia.</p><a class="ex" href="#telas">Explorar →</a></div>
+ </div>
+</div></section>
+
+<section class="vit" id="telas"><div class="tit sobe" style="margin-bottom:24px"><span class="tag">Por dentro do app</span><h2>Veja cada tela.</h2><p>Role cada tela para baixo, como no celular. Dados fictícios.</p></div>
+ <div class="trilho"><div class="tela"><span class=selo>Início</span><div class="arco comcel"><div class="cel app"><div class="rola"><div class="ah"><div><p class="hi">Bom dia, <b>Ana</b></p><h4>Hoje <small class="pm">✦PREMIUM</small></h4></div><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><em>2</em></span><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div><div class="dt">‹ Hoje, segunda, 14 de dezembro ›</div><div class="cd lua"><span class="rb"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 4v4M9 13h.01M15 13h.01M9.5 17h5"/></svg></span><span class="bl">Bom dia! 3 hábitos feitos, faltam 5.</span><div class="in"><span class="mic"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4"/></svg></span><span class="tx">Fale ou escreva...</span><span class="go">→</span></div></div><div class="cd row"><span class="ring" style="--p:37">37%</span><div><b class="big">3 de 8</b><p>Mandando bem! Faltam 5.</p></div></div><div class="cd"><p class="lb">MEUS HÁBITOS</p><div class="hb"><i class="ic" style="background:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><div><b>Arrumar o quarto</b><p>12 dias seguidos</p></div><span class="ck ok">✓</span></div><div class="hb"><i class="ic" style="background:#ec4899"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></i><div><b>Academia</b><p>2 de 4 nesta semana</p></div><span class="ck ok">✓</span></div><div class="hb"><i class="ic" style="background:#ef4444"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></i><div><b>Praticar inglês</b><p>Meta de hoje: 15 min</p></div><span class="ck "></span></div><div class="hb"><i class="ic" style="background:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m7 21 3-6 3 2v4M6 12l3-4 4 1 3 3h3M10 15l1-5"/></svg></i><div><b>Corrida</b><p>0 de 1 nesta semana</p></div><span class="ck "></span></div><div class="hb"><i class="ic" style="background:#3b82f6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></i><div><b>Estudar 1h</b><p>1 de 3 nesta semana</p></div><span class="ck ok">✓</span></div><div class="hb"><i class="ic" style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></i><div><b>Projeto pessoal</b><p>5 dias seguidos</p></div><span class="ck "></span></div><div class="hb"><i class="ic" style="background:#14b8a6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></i><div><b>Leitura</b><p>Meta de hoje: 10 páginas</p></div><span class="ck "></span></div><div class="hb"><i class="ic" style="background:#0ea5e9"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg></i><div><b>Beber 2 L de água</b><p>todo dia</p></div><span class="ck "></span></div></div><div class="cd"><b><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> Boa noite, Ana!</b><p>5 tijolos esperando por você hoje.</p><div class="pill2">Próximo tijolo: Leitura →</div><div class="tags"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg> 12 dias</span><span>R$ 320 livre</span></div></div><div class="cd"><b>Últimos 7 dias</b><div class="bars"><div><small>50%</small><i style="height:25.0px"></i><span>ter</span></div><div><small>75%</small><i style="height:37.5px"></i><span>qua</span></div><div><small>62%</small><i style="height:31.0px"></i><span>qui</span></div><div><small>88%</small><i style="height:44.0px"></i><span>sex</span></div><div><small>40%</small><i style="height:20.0px"></i><span>sáb</span></div><div><small>63%</small><i style="height:31.5px"></i><span>dom</span></div><div><small>37%</small><i style="height:18.5px"></i><span>seg</span></div></div></div><div class="cd"><b>Sono e energia</b><div class="row g"><span>Dormi</span><span class="sq">−</span><b>7h30</b><span class="sq">+</span></div><div class="en"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M5 10v4"/></svg><br>Exausto</span><span>Cansado</span><span>Ok</span><span class="on"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="18" height="10" rx="2"/><path d="M22 11v2M5 10v4M9 10v4M13 10v4M17 10v4"/></svg><br>Bem</span><span>Ótimo</span></div></div><div class="cd"><b>Revisão da semana</b><p>Domingo é dia de olhar a semana e escolher uma meta para a próxima.</p><div class="cta2">Fazer minha revisão</div></div><div class="sp"></div></div><div class="anav"><span class="on"><b>✓</b>Hoje</span><span class=""><b>▦</b>Hábitos</span><span class=""><b>◎</b>Metas</span><span class=""><b>▭</b>Finanças</span></div><div class="fab">+</div><span class="role">Role a tela ↓</span></div></div><h3>Hoje</h3><p>Seu dia numa tela só: hábitos, LUA, sono e revisão da semana.</p></div><div class="tela"><span class=selo>Destaque</span><div class="arco comcel"><div class="cel app"><div class="rola"><div class="ah"><div><h4>Hábitos</h4></div><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><em>2</em></span><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div><div class="dt">‹ Dezembro de 2026 ›</div><div class="cd tr row"><div class="tro"><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></div><div><span class="tg"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> TROFÉU DE DEZEMBRO</span><b class="big">41% construído</b><p>38 tijolos · meta 60%</p><div class="row g"><small>Nível 3</small><div class="br"><i style="width:72%;background:linear-gradient(90deg,#f59e0b,#ec4899)"></i></div></div></div></div><div class="cd dk row"><div class="pir"><div><i></i></div><div><i></i><i></i></div><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i></div><div><i></i><i></i><i></i><i></i><i></i></div></div><div><span class="tg2">◎ OBJETIVO DO ANO</span><b class="big">38% concluído</b><p>139 tijolos</p><div class="br"><i style="width:38%;background:#f59e0b"></i></div><p class="mn">UM TIJOLO POR DIA.</p></div></div><div class="cd"><div class="row sb"><b>Conquistas</b><small>12 de 34</small></div><div class="cq"><div><i style="background:linear-gradient(135deg,#c026d3,#6d28d9)"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></i>Sobra de 20%</div><div><i style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></i>7 dias seguidos</div><div><i style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></i>100 lançam.</div><div><i style="background:linear-gradient(135deg,#f97316,#ec4899)"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg></i>Primeiro tijolo</div></div></div><div class="cd row"><span class="ring pk" style="--p:58">58%</span><div><b class="big">38 quadrinhos</b><p>Seu forte: Arrumar o quarto.<br>Mais atrasado: Corrida.</p></div></div><div class="cd"><div class="dt c">Dezembro · mês atual</div><div class="hg"><span></span><small>8</small><small>9</small><small>10</small><small>11</small><small>12</small><small>13</small><small>14</small><span>Arrumar o qu</span><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><i style="background:#f59e0b;border-color:#f59e0b"></i><span>Academia</span><i style=""></i><i style=""></i><i style="background:#ec4899;border-color:#ec4899"></i><i style=""></i><i style="background:#ec4899;border-color:#ec4899"></i><i style="background:#ec4899;border-color:#ec4899"></i><i style="background:#ec4899;border-color:#ec4899"></i><span>Praticar ing</span><i style="background:#ef4444;border-color:#ef4444"></i><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style="background:#ef4444;border-color:#ef4444"></i><i style="background:#ef4444;border-color:#ef4444"></i><span>Corrida</span><i style=""></i><i style=""></i><i style=""></i><i style=""></i><i style="background:#f97316;border-color:#f97316"></i><i style=""></i><i style=""></i><span>Estudar 1h</span><i style=""></i><i style="background:#3b82f6;border-color:#3b82f6"></i><i style=""></i><i style="background:#3b82f6;border-color:#3b82f6"></i><i style=""></i><i style=""></i><i style=""></i><span>Projeto pess</span><i style="background:#8b5cf6;border-color:#8b5cf6"></i><i style=""></i><i style="background:#8b5cf6;border-color:#8b5cf6"></i><i style=""></i><i style=""></i><i style="background:#8b5cf6;border-color:#8b5cf6"></i><i style="background:#8b5cf6;border-color:#8b5cf6"></i><span>Leitura</span><i style=""></i><i style=""></i><i style="background:#14b8a6;border-color:#14b8a6"></i><i style="background:#14b8a6;border-color:#14b8a6"></i><i style=""></i><i style="background:#14b8a6;border-color:#14b8a6"></i><i style="background:#14b8a6;border-color:#14b8a6"></i><span>Beber 2 L de</span><i style=""></i><i style="background:#0ea5e9;border-color:#0ea5e9"></i><i style="background:#0ea5e9;border-color:#0ea5e9"></i><i style="background:#0ea5e9;border-color:#0ea5e9"></i><i style="background:#0ea5e9;border-color:#0ea5e9"></i><i style=""></i><i style="background:#0ea5e9;border-color:#0ea5e9"></i></div></div><div class="cd"><b>Cada hábito no mês</b><div class="hb2"><i class="ic" style="background:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><div><div class="row sb"><b>Arrumar o quarto</b><b>95%</b></div><div class="br"><i style="width:95%;background:#f59e0b"></i></div></div></div><div class="hb2"><i class="ic" style="background:#ec4899"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></i><div><div class="row sb"><b>Academia</b><b>50%</b></div><div class="br"><i style="width:50%;background:#ec4899"></i></div></div></div><div class="hb2"><i class="ic" style="background:#ef4444"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></i><div><div class="row sb"><b>Praticar inglês</b><b>48%</b></div><div class="br"><i style="width:48%;background:#ef4444"></i></div></div></div><div class="hb2"><i class="ic" style="background:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m7 21 3-6 3 2v4M6 12l3-4 4 1 3 3h3M10 15l1-5"/></svg></i><div><div class="row sb"><b>Corrida</b><b>30%</b></div><div class="br"><i style="width:30%;background:#f97316"></i></div></div></div><div class="hb2"><i class="ic" style="background:#3b82f6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></i><div><div class="row sb"><b>Estudar 1h</b><b>45%</b></div><div class="br"><i style="width:45%;background:#3b82f6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="11" rx="2"/><path d="M2 19h20"/></svg></i><div><div class="row sb"><b>Projeto pessoal</b><b>75%</b></div><div class="br"><i style="width:75%;background:#8b5cf6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#14b8a6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></i><div><div class="row sb"><b>Leitura</b><b>40%</b></div><div class="br"><i style="width:40%;background:#14b8a6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#0ea5e9"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg></i><div><div class="row sb"><b>Beber 2 L de água</b><b>60%</b></div><div class="br"><i style="width:60%;background:#0ea5e9"></i></div></div></div></div><div class="cd"><b>Sono e resultados</b><div class="kv"><span>Média de sono</span><b>7,2h</b><span>Hábitos dormindo 7h+</span><b>68%</b><span>Hábitos dormindo menos</span><b>41%</b></div></div><div class="cd"><b>Tempo de foco no mês</b><div class="hb2"><i class="ic" style="background:#ef4444"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.8A8 8 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg></i><div><div class="row sb"><b>Praticar inglês</b><b>6h40</b></div><div class="br"><i style="width:80%;background:#ef4444"></i></div></div></div></div><div class="sp"></div></div><div class="anav"><span class=""><b>✓</b>Hoje</span><span class="on"><b>▦</b>Hábitos</span><span class=""><b>◎</b>Metas</span><span class=""><b>▭</b>Finanças</span></div><div class="fab">+</div><span class="role">Role a tela ↓</span></div></div><h3>Hábitos</h3><p>Troféu do mês, objetivo do ano, conquistas e o quadro de cada dia.</p></div><div class="tela"><div class="arco comcel"><div class="cel app"><div class="rola"><div class="ah"><div><h4>Metas</h4></div><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><em>2</em></span><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div><p class="sub2">Quanto você já fez e quanto falta para cada objetivo.</p><div class="cd pv"><p class="lb">SEU PAINEL DE EVOLUÇÃO</p><span class="tg"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 17 6-6 4 4 8-8M15 7h6v6"/></svg> +12% vs semana passada</span><div class="row"><span class="ring or" style="--p:46">46%</span><div class="st"><div><b>9</b>ativas</div><div><b class="gr">3</b>concluídas</div><div><b class="og">1</b>atrasada</div></div></div><p>Conquistas: 12 de 34</p></div><div class="cd"><b>Dinheiro</b><div class="g4"><div>Entrou<b>R$ 4.500</b></div><div>Despesas<b class="rd">R$ 3.380</b></div><div>Sobrou<b class="gr">R$ 1.120</b></div><div>Guardado<b>R$ 600</b></div></div><div class="gl"><b>Reserva de emergência</b><div class="br"><i style="width:36%;background:#16a34a"></i></div><div class="row sb"><small>R$ 3.600 de R$ 10.000 · 36%</small></div></div><div class="gl"><b>Viagem de férias</b><div class="br"><i style="width:45%;background:#14b8a6"></i></div><div class="row sb"><small>R$ 1.800 de R$ 4.000 · 45%</small></div></div><div class="gl"><b>Meta de renda do mês</b><div class="br"><i style="width:90%;background:#3b82f6"></i></div><div class="row sb"><small>R$ 4.500 de R$ 5.000 · 90%</small></div></div></div><div class="cd"><b>Metas de estudo</b><p class="lb">ESTUDO ATIVO · questões, revisão</p><div class="gl"><b>Questões por semana</b><div class="br"><i style="width:64%;background:#3b82f6"></i></div><small>320 de 500 questões · 64%</small></div><p class="lb">ESTUDO PASSIVO · leitura</p><div class="gl"><b>Livros no ano</b><div class="br"><i style="width:58%;background:#14b8a6"></i></div><small>7 de 12 livros · 58%</small></div><div class="chips"><span>+ 10 h por semana</span><span>+ 20 aulas por mês</span></div></div><div class="cd"><b>Calendário de consistência</b><div class="dt c">‹ Dezembro de 2026 ›</div><div class="cal"><small>S</small><small>T</small><small>Q</small><small>Q</small><small>S</small><small>S</small><small>D</small><span></span><span class="g">1</span><span class="g">2</span><span class="g">3</span><span class="r">4</span><span class="g">5</span><span class="g">6</span><span class="r">7</span><span class="g">8</span><span class="g">9</span><span class="g">10</span><span class="r">11</span><span class="g">12</span><span class="y">13</span><span class="h">14</span><span class="p">15</span><span class="p">16</span><span class="p">17</span><span class="p">18</span><span class="p">19</span><span class="p">20</span><span class="p">21</span><span class="p">22</span><span class="p">23</span><span class="p">24</span><span class="p">25</span><span class="p">26</span><span class="p">27</span><span class="p">28</span><span class="p">29</span><span class="p">30</span><span class="p">31</span></div><div class="lg"><i style="background:#22c55e"></i>Tudo <i style="background:#fbbf24"></i>Parcial <i style="background:#fbcfe8"></i>Não feito</div></div><div class="sp"></div></div><div class="anav"><span class=""><b>✓</b>Hoje</span><span class=""><b>▦</b>Hábitos</span><span class="on"><b>◎</b>Metas</span><span class=""><b>▭</b>Finanças</span></div><div class="fab">+</div><span class="role">Role a tela ↓</span></div></div><h3>Metas</h3><p>Painel de evolução, metas de dinheiro, de estudo e calendário de consistência.</p></div><div class="tela"><div class="arco comcel"><div class="cel app"><div class="rola"><div class="ah"><div><h4>Finanças</h4></div><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><em>2</em></span><span class="bt2"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 14H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 3V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 10h0a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span></div><div class="dt">‹ Dezembro de 2026 ›</div><p class="sub2">Seus dados ficam salvos neste aparelho.</p><div class="tabs"><span class="on">Visão geral</span><span>Contas</span><span>Planejar</span><span>Renda</span></div><div class="cd"><div class="row sb"><small>Saldo livre do mês</small><span class="ok2">● Saudável</span></div><b class="huge">R$ 1.120,00</b><span class="tg3">25% da renda livre ou guardada ✓</span><div class="g3"><div>Entrou<b class="gr">R$ 4.500</b></div><div>Saiu<b class="rd">R$ 3.380</b></div><div>Guardado<b class="pp">R$ 600</b></div></div></div><div class="cd"><span class="tg">PROJEÇÃO</span><p>Previsão para o fim do mês</p><b class="big">R$ 480,00</b><small>Estimativa. Não é dinheiro disponível agora.</small></div><div class="cd"><b>Para onde foi o dinheiro</b><div class="dn" style="background:conic-gradient(#64748b 0% 35%,#3b82f6 35% 53%,#22c55e 53% 79%,#ef4444 79% 89%,#8b5cf6 89% 95%,#06b6d4 95% 97%,#14b8a6 97% 99%)"><span><b>R$ 3.380</b>gastos</span></div><div class="hb2"><i class="ic" style="background:#64748b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><div><div class="row sb"><b>Aluguel</b><b>35%</b></div><small>R$ 1.200,00</small><div class="br"><i style="width:87.5%;background:#64748b"></i></div></div></div><div class="hb2"><i class="ic" style="background:#3b82f6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 17h14M3 13l2-6h14l2 6v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="13.5" r=".8" fill="currentColor"/><circle cx="16.5" cy="13.5" r=".8" fill="currentColor"/></svg></i><div><div class="row sb"><b>Transporte</b><b>18%</b></div><small>R$ 620,00</small><div class="br"><i style="width:45.0%;background:#3b82f6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#22c55e"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 2v9M4 2v5a3 3 0 0 0 6 0V2M7 11v11M17 2c-2 2-3 5-3 8h3v12"/></svg></i><div><div class="row sb"><b>Alimentação</b><b>26%</b></div><small>R$ 890,00</small><div class="br"><i style="width:65.0%;background:#22c55e"></i></div></div></div><div class="hb2"><i class="ic" style="background:#ef4444"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16M3 21h12M4 10h10M14 8l3 2v8a1.5 1.5 0 0 0 3 0V9l-3-3"/></svg></i><div><div class="row sb"><b>Contas da casa</b><b>10%</b></div><small>R$ 340,00</small><div class="br"><i style="width:25.0%;background:#ef4444"></i></div></div></div><div class="hb2"><i class="ic" style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg></i><div><div class="row sb"><b>Lazer</b><b>6%</b></div><small>R$ 210,00</small><div class="br"><i style="width:15.0%;background:#8b5cf6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#06b6d4"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i><div><div class="row sb"><b>Celular</b><b>2%</b></div><small>R$ 60,00</small><div class="br"><i style="width:5.0%;background:#06b6d4"></i></div></div></div><div class="hb2"><i class="ic" style="background:#14b8a6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M10 2v4l-2 3v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-3V2M8 13h8"/></svg></i><div><div class="row sb"><b>Higiene</b><b>2%</b></div><small>R$ 60,00</small><div class="br"><i style="width:5.0%;background:#14b8a6"></i></div></div></div></div><div class="cd"><b>De onde veio o dinheiro</b><div class="dn" style="background:conic-gradient(#14b8a6 0% 84%,#22c55e 84% 96%,#f59e0b 96% 100%)"><span><b>R$ 4.500</b>entradas</span></div><div class="hb2"><i class="ic" style="background:#14b8a6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18"/></svg></i><div><div class="row sb"><b>Salário</b><b>84%</b></div><small>R$ 3.800,00</small><div class="br"><i style="width:84%;background:#14b8a6"></i></div></div></div><div class="hb2"><i class="ic" style="background:#22c55e"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1 6.2L12 17.3 6.5 20.2l1-6.2L3 9.6l6.2-.9z"/></svg></i><div><div class="row sb"><b>Freelas</b><b>12%</b></div><small>R$ 550,00</small><div class="br"><i style="width:12%;background:#22c55e"></i></div></div></div><div class="hb2"><i class="ic" style="background:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h12l2-8H6.2"/></svg></i><div><div class="row sb"><b>Vendas online</b><b>4%</b></div><small>R$ 150,00</small><div class="br"><i style="width:4%;background:#f59e0b"></i></div></div></div></div><div class="cd"><div class="row sb"><b>Contas do mês</b><small class="lk">+ Nova conta</small></div><p>Falta pagar <b>R$ 1.480</b> em 3 contas · <b class="rd">1 atrasada</b></p><div class="br"><i style="width:40%;background:linear-gradient(90deg,#ec4899,#7c3aed)"></i></div><div class="ct"><i class="ic" style="background:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg></i><div><b>Aluguel</b><p>Vence dia 10</p></div><div class="r"><b>R$ 1.200</b><span class="at">Atrasada</span><span class="pg2">Paguei</span></div></div><div class="ct"><i class="ic" style="background:#ef4444"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div><b>Luz</b><p>Vence dia 18</p></div><div class="r"><b>R$ 180</b><span class="pe">Pendente</span><span class="pg2">Paguei</span></div></div><div class="ct"><i class="ic" style="background:#3b82f6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0M12 19h.01"/></svg></i><div><b>Internet</b><p>Vence dia 20</p></div><div class="r"><b>R$ 100</b><span class="pe">Pendente</span><span class="pg2">Paguei</span></div></div><div class="ct"><i class="ic" style="background:#ec4899"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M17.5 6.5v11M3 9.5v5M21 9.5v5M6.5 12h11"/></svg></i><div><b>Academia</b><p>Vence dia 5</p></div><div class="r"><b>R$ 99</b><span class="pg">Paga</span><span class="pg2">Desfazer</span></div></div><div class="ct"><i class="ic" style="background:#06b6d4"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i><div><b>Celular</b><p>Vence dia 12</p></div><div class="r"><b>R$ 60</b><span class="pg">Paga</span><span class="pg2">Desfazer</span></div></div><div class="pill2">Marcar todas como pagas</div></div><div class="cd"><div class="row sb"><b>Despesas variáveis</b><b>R$ 270</b></div><p>Gastos do mês fora das contas fixas.</p><div class="ct"><i class="ic" style="background:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg></i><div><b>Lazer</b><p>limite R$ 300</p></div><div class="r"><b>R$ 210</b></div></div><div class="ct"><i class="ic" style="background:#14b8a6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 2h6M10 2v4l-2 3v11a2 2 0 0 0 2 2h4a2 2 0 0 0 2-2V9l-2-3V2M8 13h8"/></svg></i><div><b>Higiene</b><p>sem limite</p></div><div class="r"><b>R$ 60</b></div></div></div><div class="sp"></div></div><div class="anav"><span class=""><b>✓</b>Hoje</span><span class=""><b>▦</b>Hábitos</span><span class=""><b>◎</b>Metas</span><span class="on"><b>▭</b>Finanças</span></div><div class="fab">+</div><span class="role">Role a tela ↓</span></div></div><h3>Finanças</h3><p>Saldo livre, previsão, para onde foi o dinheiro e contas do mês.</p></div><div class="tela"><div class="arco"><img src="img/2_lua.webp" alt="Conversa com a LUA" loading="lazy" decoding="async" width="640" height="1174"></div><h3>LUA</h3><p>“Uber 18”, “li 20 páginas”. Ela entende e anota.</p></div><div class="tela"><span class=selo>Pro</span><div class="arco"><img src="img/6_analise.webp" alt="Análise da semana" loading="lazy" decoding="async" width="640" height="1174"></div><h3>Análise</h3><p>Sua semana explicada, com plano de ação.</p></div></div>
+ <p class="dica">← Arraste para o lado →</p>
+ <div class="meio w"><a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Quero testar grátis →</a><a class="bt cin" style="background:#fff;color:var(--roxo);border:1px solid var(--linha)" href="#planos">Ver planos</a></div>
+</section>
+
+<section class="dia" id="dia"><div class="w dgrid">
+ <div class="sobe">
+  <span class="tag">Experimente aqui</span>
+  <h2>Monte o seu <span class="grad">dia perfeito</span>.</h2>
+  <p>Toque nos hábitos que você quer cumprir hoje. No Evolumo é assim: um toque por hábito, e a sequência vai crescendo dia após dia.</p>
+ </div>
+ <div class="caixa sobe">
+  <h3>Meu dia</h3><p class="sub">6 hábitos · toque para marcar</p>
+  <div class="habs">
+   <input type="checkbox" id="h1"><label for="h1"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7S5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg></span>Beber 2L de água</label>
+   <input type="checkbox" id="h2"><label for="h2"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="4.5" r="1.8"/><path d="m7 21 3-6 3 2v4M6 12l3-4 4 1 3 3h3M10 15l1-5"/></svg></span>Treinar</label>
+   <input type="checkbox" id="h3"><label for="h3"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></span>Estudar 1h</label>
+   <input type="checkbox" id="h4"><label for="h4"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2zM22 5h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>Ler 10 páginas</label>
+   <input type="checkbox" id="h5"><label for="h5"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span>Anotar gastos</label>
+   <input type="checkbox" id="h6"><label for="h6"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span>Dormir 7h</label>
+  </div>
+  <div class="barra"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="placar"><b></b><span class="msg"></span></div>
+ </div>
+</div></section>
+
+
+<section class="conq" id="conquista"><div class="w">
+ <div class="tit sobe"><span class="tag">Recompensa</span><h2>Cada tijolo vira uma <span class="grad">conquista</span>.</h2><p>Seus hábitos constroem um troféu por mês e uma pirâmide no ano. Toque em “Simular conclusão” e veja o que acontece quando você chega lá.</p></div>
+ <div class="cq-grid">
+  <div class="cq-card sobe">
+   <input type="checkbox" id="sm" class="cq-sw"><label for="sm" class="cq-btn"><span class="a">▶ Simular conclusão do mês</span><span class="b">↺ Voltar</span></label>
+   <div class="cq-top">
+    <div class="cq-tro"><i class="t" style="grid-area:1/1;--d:1.23s"></i><i class="t" style="grid-area:1/2;--d:1.22s"></i><i class="t" style="grid-area:1/3;--d:1.27s"></i><i class="t" style="grid-area:1/4;--d:1.21s"></i><i class="t" style="grid-area:1/5;--d:1.25s"></i><i class="t" style="grid-area:1/6;--d:1.24s"></i><i class="t" style="grid-area:1/7;--d:1.21s"></i><i class="t" style="grid-area:1/8;--d:1.25s"></i><i class="t" style="grid-area:1/9;--d:1.20s"></i><i class="t" style="grid-area:2/1;--d:1.12s"></i><i class="t" style="grid-area:2/2;--d:1.09s"></i><i class="t" style="grid-area:2/3;--d:1.09s"></i><i class="t" style="grid-area:2/4;--d:1.12s"></i><i class="t" style="grid-area:2/5;--d:1.16s"></i><i class="t" style="grid-area:2/6;--d:1.09s"></i><i class="t" style="grid-area:2/7;--d:1.10s"></i><i class="t" style="grid-area:2/8;--d:1.14s"></i><i class="t" style="grid-area:2/9;--d:1.17s"></i><i class="t" style="grid-area:3/2;--d:1.02s"></i><i class="t" style="grid-area:3/3;--d:1.00s"></i><i class="t" style="grid-area:3/4;--d:1.06s"></i><i class="t" style="grid-area:3/5;--d:0.96s"></i><i class="t" style="grid-area:3/6;--d:1.05s"></i><i class="t" style="grid-area:3/7;--d:0.99s"></i><i class="t" style="grid-area:3/8;--d:0.97s"></i><i class="t" style="grid-area:4/2;--d:0.85s"></i><i class="t" style="grid-area:4/3;--d:0.87s"></i><i class="t" style="grid-area:4/4;--d:0.92s"></i><i class="t" style="grid-area:4/5;--d:0.86s"></i><i class="t" style="grid-area:4/6;--d:0.90s"></i><i class="t" style="grid-area:4/7;--d:0.90s"></i><i class="t" style="grid-area:4/8;--d:0.88s"></i><i class="t" style="grid-area:5/3;--d:0.77s"></i><i class="t" style="grid-area:5/4;--d:0.73s"></i><i class="t" style="grid-area:5/5;--d:0.73s"></i><i class="t" style="grid-area:5/6;--d:0.74s"></i><i class="t" style="grid-area:5/7;--d:0.79s"></i><i class="t" style="grid-area:6/4;--d:0.64s"></i><i class="t" style="grid-area:6/5;--d:0.63s"></i><i class="t" style="grid-area:6/6;--d:0.66s"></i><i class="t" style="grid-area:7/5;--d:0.53s"></i><i class="t f" style="grid-area:8/5;--d:0.39s"></i><i class="t f" style="grid-area:9/3;--d:0.32s"></i><i class="t f" style="grid-area:9/4;--d:0.31s"></i><i class="t f" style="grid-area:9/5;--d:0.26s"></i><i class="t f" style="grid-area:9/6;--d:0.30s"></i><i class="t f" style="grid-area:9/7;--d:0.29s"></i><i class="t f" style="grid-area:10/2;--d:0.21s"></i><i class="t f" style="grid-area:10/3;--d:0.19s"></i><i class="t f" style="grid-area:10/4;--d:0.15s"></i><i class="t f" style="grid-area:10/5;--d:0.22s"></i><i class="t f" style="grid-area:10/6;--d:0.13s"></i><i class="t f" style="grid-area:10/7;--d:0.16s"></i><i class="t f" style="grid-area:10/8;--d:0.20s"></i></div>
+    <div>
+     <span class="cq-tag"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg> TROFÉU DE DEZEMBRO</span>
+     <h3><span class="a">27% construído</span><span class="b">Conquistado!</span></h3>
+     <p><span class="a">21 tijolos · meta 60%</span><span class="b">102 tijolos · 78% feito · meta 60%</span></p>
+     <div class="cq-bar"><em></em></div>
+    </div>
+   </div>
+   <div class="cq-conf"><i style="left:21%;background:#ff2e7e;--d:0.51s;--r:342deg;--x:-31px"></i><i style="left:73%;background:#22c55e;--d:0.95s;--r:160deg;--x:3px"></i><i style="left:90%;background:#6d28d9;--d:0.71s;--r:296deg;--x:18px"></i><i style="left:10%;background:#fde047;--d:1.13s;--r:242deg;--x:-32px"></i><i style="left:9%;background:#38bdf8;--d:0.84s;--r:331deg;--x:33px"></i><i style="left:89%;background:#ff2e7e;--d:0.34s;--r:197deg;--x:4px"></i><i style="left:4%;background:#ff2e7e;--d:0.43s;--r:312deg;--x:-26px"></i><i style="left:65%;background:#fde047;--d:0.26s;--r:147deg;--x:-24px"></i><i style="left:96%;background:#c026d3;--d:0.48s;--r:254deg;--x:-30px"></i><i style="left:23%;background:#ff2e7e;--d:0.48s;--r:142deg;--x:-23px"></i><i style="left:57%;background:#22c55e;--d:0.33s;--r:212deg;--x:5px"></i><i style="left:89%;background:#ff2e7e;--d:1.15s;--r:77deg;--x:-30px"></i><i style="left:24%;background:#c026d3;--d:0.28s;--r:119deg;--x:-39px"></i><i style="left:64%;background:#22c55e;--d:0.22s;--r:144deg;--x:-40px"></i><i style="left:20%;background:#ff2e7e;--d:0.64s;--r:312deg;--x:32px"></i><i style="left:42%;background:#c026d3;--d:0.83s;--r:263deg;--x:39px"></i><i style="left:85%;background:#38bdf8;--d:0.89s;--r:233deg;--x:31px"></i><i style="left:52%;background:#ff2e7e;--d:0.48s;--r:53deg;--x:21px"></i><i style="left:83%;background:#ff2e7e;--d:0.07s;--r:34deg;--x:-14px"></i><i style="left:58%;background:#c026d3;--d:0.13s;--r:307deg;--x:-34px"></i><i style="left:15%;background:#fde047;--d:0.68s;--r:274deg;--x:-28px"></i><i style="left:48%;background:#22c55e;--d:0.03s;--r:106deg;--x:38px"></i><i style="left:50%;background:#c026d3;--d:0.76s;--r:177deg;--x:37px"></i><i style="left:48%;background:#ff2e7e;--d:0.15s;--r:249deg;--x:19px"></i><i style="left:63%;background:#ff2e7e;--d:0.37s;--r:73deg;--x:-27px"></i><i style="left:97%;background:#6d28d9;--d:0.89s;--r:245deg;--x:-20px"></i><i style="left:68%;background:#fde047;--d:0.25s;--r:270deg;--x:6px"></i><i style="left:20%;background:#38bdf8;--d:0.65s;--r:13deg;--x:27px"></i><i style="left:40%;background:#38bdf8;--d:1.04s;--r:356deg;--x:-7px"></i><i style="left:68%;background:#6d28d9;--d:1.09s;--r:182deg;--x:-12px"></i><i style="left:70%;background:#22c55e;--d:0.93s;--r:168deg;--x:-12px"></i><i style="left:80%;background:#c026d3;--d:0.97s;--r:205deg;--x:-11px"></i><i style="left:27%;background:#22c55e;--d:0.59s;--r:14deg;--x:-37px"></i><i style="left:37%;background:#ff2e7e;--d:0.31s;--r:354deg;--x:37px"></i><i style="left:46%;background:#ff2e7e;--d:0.97s;--r:178deg;--x:6px"></i><i style="left:12%;background:#c026d3;--d:0.12s;--r:240deg;--x:-15px"></i><i style="left:45%;background:#c026d3;--d:0.58s;--r:312deg;--x:-40px"></i><i style="left:63%;background:#38bdf8;--d:0.41s;--r:329deg;--x:-30px"></i><i style="left:86%;background:#fde047;--d:1.09s;--r:102deg;--x:21px"></i><i style="left:24%;background:#ff2e7e;--d:0.95s;--r:170deg;--x:-29px"></i></div>
+   <div class="rel">
+    <div class="rel-h"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg></span><b>Relatório de dezembro</b><small>Troféu do mês conquistado! Você cumpriu boa parte do que se propôs.</small></div>
+    <div class="rel-g"><div><small>Tijolos no mês</small><b>102</b><span>78% do proposto</span></div><div><small>Hábitos na meta</small><b>8 de 9</b><span>com 60% ou mais</span></div><div><small>Dias completos</small><b>9</b><span>todos os hábitos do dia</span></div><div><small>Estudos</small><b>21h</b><span>380 questões · 18 aulas</span></div><div><small>Guardado no mês</small><b>R$ 600</b><span>de R$ 4.500 que entrou</span></div><div><small>Melhor sequência</small><b>12 dias</b><span>Arrumar o quarto</span></div></div>
+    <b class="rel-s">Cada hábito</b><div class="rel-b"><div><span>Arrumar o quarto</span><small>19 de 20</small></div><i><em style="--w:95%;background:#f59e0b"></em></i></div><div class="rel-b"><div><span>Academia</span><small>12 de 16</small></div><i><em style="--w:75%;background:#ec4899"></em></i></div><div class="rel-b"><div><span>Praticar inglês</span><small>14 de 20</small></div><i><em style="--w:70%;background:#ef4444"></em></i></div><div class="rel-b"><div><span>Estudar 1h</span><small>10 de 12</small></div><i><em style="--w:83%;background:#3b82f6"></em></i></div><div class="rel-b"><div><span>Leitura</span><small>15 de 20</small></div><i><em style="--w:75%;background:#14b8a6"></em></i></div>
+   </div>
+  </div>
+  <div class="cq-card escuro sobe">
+   <input type="checkbox" id="sa" class="cq-sw"><label for="sa" class="cq-btn"><span class="a">▶ Simular conclusão do ano</span><span class="b">↺ Voltar</span></label>
+   <div class="cq-top">
+    <div class="cq-pir"><span class="bandeira"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 22V3M5 4h12l-2 4 2 4H5"/></svg></span><i style="grid-area:1/5;--d:0.75s"></i><i style="grid-area:2/4;--d:0.60s"></i><i style="grid-area:2/5;--d:0.63s"></i><i style="grid-area:2/6;--d:0.66s"></i><i style="grid-area:3/3;--d:0.45s"></i><i style="grid-area:3/4;--d:0.48s"></i><i style="grid-area:3/5;--d:0.51s"></i><i style="grid-area:3/6;--d:0.54s"></i><i style="grid-area:3/7;--d:0.57s"></i><i style="grid-area:4/2;--d:0.30s"></i><i style="grid-area:4/3;--d:0.33s"></i><i style="grid-area:4/4;--d:0.36s"></i><i style="grid-area:4/5;--d:0.39s"></i><i style="grid-area:4/6;--d:0.42s"></i><i style="grid-area:4/7;--d:0.45s"></i><i style="grid-area:4/8;--d:0.48s"></i><i style="grid-area:5/1;--d:0.15s"></i><i style="grid-area:5/2;--d:0.18s"></i><i style="grid-area:5/3;--d:0.21s"></i><i style="grid-area:5/4;--d:0.24s"></i><i style="grid-area:5/5;--d:0.27s"></i><i style="grid-area:5/6;--d:0.30s"></i><i style="grid-area:5/7;--d:0.33s"></i><i style="grid-area:5/8;--d:0.36s"></i><i style="grid-area:5/9;--d:0.39s"></i></div>
+    <div>
+     <span class="cq-tag">◎ OBJETIVO DO ANO</span>
+     <h3><span class="a">1% concluído</span><span class="b">Concluído!</span></h3>
+     <p><span class="a">21 tijolos · meta 60% até dez/27</span><span class="b">1.849 tijolos · 79% dos hábitos</span></p>
+     <div class="cq-bar"><em></em></div>
+    </div>
+   </div>
+   <p class="cq-mote">UM TIJOLO POR DIA. UMA GRANDE CONQUISTA NO FIM DO ANO.</p>
+   <div class="cq-conf"><i style="left:21%;background:#ff2e7e;--d:0.51s;--r:342deg;--x:-31px"></i><i style="left:73%;background:#22c55e;--d:0.95s;--r:160deg;--x:3px"></i><i style="left:90%;background:#6d28d9;--d:0.71s;--r:296deg;--x:18px"></i><i style="left:10%;background:#fde047;--d:1.13s;--r:242deg;--x:-32px"></i><i style="left:9%;background:#38bdf8;--d:0.84s;--r:331deg;--x:33px"></i><i style="left:89%;background:#ff2e7e;--d:0.34s;--r:197deg;--x:4px"></i><i style="left:4%;background:#ff2e7e;--d:0.43s;--r:312deg;--x:-26px"></i><i style="left:65%;background:#fde047;--d:0.26s;--r:147deg;--x:-24px"></i><i style="left:96%;background:#c026d3;--d:0.48s;--r:254deg;--x:-30px"></i><i style="left:23%;background:#ff2e7e;--d:0.48s;--r:142deg;--x:-23px"></i><i style="left:57%;background:#22c55e;--d:0.33s;--r:212deg;--x:5px"></i><i style="left:89%;background:#ff2e7e;--d:1.15s;--r:77deg;--x:-30px"></i><i style="left:24%;background:#c026d3;--d:0.28s;--r:119deg;--x:-39px"></i><i style="left:64%;background:#22c55e;--d:0.22s;--r:144deg;--x:-40px"></i><i style="left:20%;background:#ff2e7e;--d:0.64s;--r:312deg;--x:32px"></i><i style="left:42%;background:#c026d3;--d:0.83s;--r:263deg;--x:39px"></i><i style="left:85%;background:#38bdf8;--d:0.89s;--r:233deg;--x:31px"></i><i style="left:52%;background:#ff2e7e;--d:0.48s;--r:53deg;--x:21px"></i><i style="left:83%;background:#ff2e7e;--d:0.07s;--r:34deg;--x:-14px"></i><i style="left:58%;background:#c026d3;--d:0.13s;--r:307deg;--x:-34px"></i><i style="left:15%;background:#fde047;--d:0.68s;--r:274deg;--x:-28px"></i><i style="left:48%;background:#22c55e;--d:0.03s;--r:106deg;--x:38px"></i><i style="left:50%;background:#c026d3;--d:0.76s;--r:177deg;--x:37px"></i><i style="left:48%;background:#ff2e7e;--d:0.15s;--r:249deg;--x:19px"></i><i style="left:63%;background:#ff2e7e;--d:0.37s;--r:73deg;--x:-27px"></i><i style="left:97%;background:#6d28d9;--d:0.89s;--r:245deg;--x:-20px"></i><i style="left:68%;background:#fde047;--d:0.25s;--r:270deg;--x:6px"></i><i style="left:20%;background:#38bdf8;--d:0.65s;--r:13deg;--x:27px"></i><i style="left:40%;background:#38bdf8;--d:1.04s;--r:356deg;--x:-7px"></i><i style="left:68%;background:#6d28d9;--d:1.09s;--r:182deg;--x:-12px"></i><i style="left:70%;background:#22c55e;--d:0.93s;--r:168deg;--x:-12px"></i><i style="left:80%;background:#c026d3;--d:0.97s;--r:205deg;--x:-11px"></i><i style="left:27%;background:#22c55e;--d:0.59s;--r:14deg;--x:-37px"></i><i style="left:37%;background:#ff2e7e;--d:0.31s;--r:354deg;--x:37px"></i><i style="left:46%;background:#ff2e7e;--d:0.97s;--r:178deg;--x:6px"></i><i style="left:12%;background:#c026d3;--d:0.12s;--r:240deg;--x:-15px"></i><i style="left:45%;background:#c026d3;--d:0.58s;--r:312deg;--x:-40px"></i><i style="left:63%;background:#38bdf8;--d:0.41s;--r:329deg;--x:-30px"></i><i style="left:86%;background:#fde047;--d:1.09s;--r:102deg;--x:21px"></i><i style="left:24%;background:#ff2e7e;--d:0.95s;--r:170deg;--x:-29px"></i></div>
+   <div class="rel">
+    <div class="rel-h"><span><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9.5 21V10M14.5 21V10M19 21V10M2 10l10-7 10 7z"/></svg></span><b>Relatório do seu ano</b><small>Você cumpriu boa parte do que se propôs. É assim que a vida muda: tijolo por tijolo.</small></div>
+    <div class="rel-g"><div><small>Tijolos colocados</small><b>1.849</b><span>79% do proposto</span></div><div><small>Hábitos na meta</small><b>8 de 9</b><span>com 60% ou mais</span></div><div><small>Melhor sequência</small><b>41 dias</b><span>Arrumar o quarto</span></div><div><small>Melhor mês</small><b>julho</b><span>91% dos hábitos</span></div><div><small>Estudos</small><b>242h</b><span>4.380 questões</span></div><div><small>Guardado no ano</small><b>R$ 8.500</b><span>reserva de emergência</span></div></div>
+    <b class="rel-s">Cada hábito</b><div class="rel-b"><div><span>Arrumar o quarto</span><small>336 de 365</small></div><i><em style="--w:92%;background:#f59e0b"></em></i></div><div class="rel-b"><div><span>Academia</span><small>170 de 208</small></div><i><em style="--w:82%;background:#ec4899"></em></i></div><div class="rel-b"><div><span>Praticar inglês</span><small>251 de 365</small></div><i><em style="--w:69%;background:#ef4444"></em></i></div><div class="rel-b"><div><span>Estudar 1h</span><small>120 de 156</small></div><i><em style="--w:77%;background:#3b82f6"></em></i></div><div class="rel-b"><div><span>Leitura</span><small>280 de 365</small></div><i><em style="--w:77%;background:#14b8a6"></em></i></div>
+   </div>
+  </div>
+ </div>
+
+ <div class="bd-wrap sobe">
+  <div class="bd-head"><div><h3>34 conquistas para desbloquear</h3><p><b>17 de 34</b> desbloqueadas neste exemplo. Quanto mais rara, mais difícil.</p></div><div class="bd-prog"><em style="width:50%"></em></div></div>
+  <input type="radio" name="rar" id="f-t" checked class="bd-f"><input type="radio" name="rar" id="f-c" class="bd-f"><input type="radio" name="rar" id="f-r" class="bd-f"><input type="radio" name="rar" id="f-e" class="bd-f"><input type="radio" name="rar" id="f-l" class="bd-f">
+  <div class="bd-chips"><label for="f-t">Todas 34</label><label for="f-c"><i style="background:#f97316"></i>Comums 10/10</label><label for="f-r"><i style="background:#8b5cf6"></i>Raras 6/9</label><label for="f-e"><i style="background:#c026d3"></i>Épicas 1/8</label><label for="f-l"><i style="background:#f59e0b"></i>Lendárias 0/7</label></div>
+  <div class="bd-grid"><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg> HÁBITOS</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg></span><div><b>Primeiro tijolo <small style="background:#f97316">COMUM</small></b><p>Marque seu primeiro hábito</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg></span><div><b>50 tijolos <small style="background:#f97316">COMUM</small></b><p>Some 50 hábitos feitos</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg></span><div><b>Dia completo <small style="background:#f97316">COMUM</small></b><p>Faça todos os hábitos de um dia</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9.3h18M3 14.6h18M9 4v5.3M15 9.3v5.3M9 14.6V20"/></svg></span><div><b>100 tijolos <small style="background:#8b5cf6">RARA</small></b><p>Some 100 hábitos feitos</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Semana perfeita <small style="background:#8b5cf6">RARA</small></b><p>Bata 100% da meta numa semana</p><div class="bd-bar"><em style="width:0%;background:#8b5cf6"></em></div><small class="bd-n">0 de 1</small></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>500 tijolos <small style="background:#c026d3">ÉPICA</small></b><p>Some 500 hábitos feitos</p><div class="bd-bar"><em style="width:62%;background:#c026d3"></em></div><small class="bd-n">312 de 500</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Mil tijolos <small style="background:#f59e0b">LENDÁRIA</small></b><p>Some 1.000 hábitos feitos</p><div class="bd-bar"><em style="width:31%;background:#f59e0b"></em></div><small class="bd-n">312 de 1.000</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg> SEQUÊNCIA</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></span><div><b>3 dias seguidos <small style="background:#f97316">COMUM</small></b><p>Mesmo hábito 3 dias seguidos</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22a7 7 0 0 0 7-7c0-4-3-6-4-9-1 2-2 3-3.5 3.5C11 7 10 4 9 2 7 6 5 9 5 15a7 7 0 0 0 7 7z"/></svg></span><div><b>7 dias seguidos <small style="background:#8b5cf6">RARA</small></b><p>Mesmo hábito 7 dias seguidos</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>30 dias seguidos <small style="background:#c026d3">ÉPICA</small></b><p>Mesmo hábito 30 dias seguidos</p><div class="bd-bar"><em style="width:60%;background:#c026d3"></em></div><small class="bd-n">18 de 30</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>100 dias seguidos <small style="background:#f59e0b">LENDÁRIA</small></b><p>Mesmo hábito 100 dias seguidos</p><div class="bd-bar"><em style="width:18%;background:#f59e0b"></em></div><small class="bd-n">18 de 100</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg> MESES PERFEITOS</p><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Mês perfeito <small style="background:#c026d3">ÉPICA</small></b><p>100% dos hábitos num mês</p><div class="bd-bar"><em style="width:0%;background:#c026d3"></em></div><small class="bd-n">0 de 1</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>3 meses perfeitos <small style="background:#f59e0b">LENDÁRIA</small></b><p>100% dos hábitos em 3 meses</p><div class="bd-bar"><em style="width:0%;background:#f59e0b"></em></div><small class="bd-n">0 de 3</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Ano perfeito <small style="background:#f59e0b">LENDÁRIA</small></b><p>100% dos hábitos em 12 meses</p><div class="bd-bar"><em style="width:0%;background:#f59e0b"></em></div><small class="bd-n">0 de 12</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg> ESTUDO E FOCO</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></span><div><b>Meta de estudo batida <small style="background:#f97316">COMUM</small></b><p>Bata uma meta de estudo</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></span><div><b>100 questões <small style="background:#8b5cf6">RARA</small></b><p>Resolva 100 questões</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2zM4 19.5A2 2 0 0 0 6 21.5h13M9 7h6M9 10.5h4"/></svg></span><div><b>10 horas de foco <small style="background:#8b5cf6">RARA</small></b><p>Some 10 horas no pomodoro</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>50 horas de foco <small style="background:#c026d3">ÉPICA</small></b><p>Some 50 horas no pomodoro</p><div class="bd-bar"><em style="width:64%;background:#c026d3"></em></div><small class="bd-n">32 de 50</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>1.000 questões <small style="background:#f59e0b">LENDÁRIA</small></b><p>Resolva 1.000 questões</p><div class="bd-bar"><em style="width:42%;background:#f59e0b"></em></div><small class="bd-n">420 de 1.000</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg> DINHEIRO</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><div><b>Primeiro lançamento <small style="background:#f97316">COMUM</small></b><p>Registre uma receita ou gasto</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><div><b>Mês no azul <small style="background:#f97316">COMUM</small></b><p>Feche um mês sem gastar mais do que entrou</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><div><b>100 lançamentos <small style="background:#8b5cf6">RARA</small></b><p>Registre 100 receitas ou gastos</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd e ok"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="13" rx="3"/><path d="M2.5 10h19M16 14.5h2M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span><div><b>Sobra de 20% <small style="background:#c026d3">ÉPICA</small></b><p>Feche um mês sobrando 20% da renda</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Cofre cheio <small style="background:#f59e0b">LENDÁRIA</small></b><p>Alcance a sua meta de guardar dinheiro</p><div class="bd-bar"><em style="width:36%;background:#f59e0b"></em></div><small class="bd-n">3.600 de 10.000</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg> SONO</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></span><div><b>Primeira noite <small style="background:#f97316">COMUM</small></b><p>Registre uma noite de sono</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Diário do sono <small style="background:#8b5cf6">RARA</small></b><p>Registre 30 noites</p><div class="bd-bar"><em style="width:70%;background:#8b5cf6"></em></div><small class="bd-n">21 de 30</small></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Semana bem dormida <small style="background:#c026d3">ÉPICA</small></b><p>7 noites seguidas com 7h ou mais</p><div class="bd-bar"><em style="width:57%;background:#c026d3"></em></div><small class="bd-n">4 de 7</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg> METAS</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></span><div><b>Meta batida <small style="background:#f97316">COMUM</small></b><p>Chegue a 100% de uma meta</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Objetivo concluído <small style="background:#8b5cf6">RARA</small></b><p>Conclua um objetivo seu</p><div class="bd-bar"><em style="width:0%;background:#8b5cf6"></em></div><small class="bd-n">0 de 1</small></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>5 objetivos <small style="background:#c026d3">ÉPICA</small></b><p>Conclua 5 objetivos</p><div class="bd-bar"><em style="width:0%;background:#c026d3"></em></div><small class="bd-n">0 de 5</small></div></div></div><div class="bd-g"><p class="bd-cat"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg> CONSTÂNCIA NO APP</p><div class="bd c ok"><span class="bd-ic" style="--c:#f97316"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Uma semana de Evolumo <small style="background:#f97316">COMUM</small></b><p>Use o app em 7 dias diferentes</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd r ok"><span class="bd-ic" style="--c:#8b5cf6"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span><div><b>Um mês de Evolumo <small style="background:#8b5cf6">RARA</small></b><p>Use o app em 30 dias diferentes</p><span class="bd-ok">✓ Desbloqueada</span></div></div><div class="bd e"><span class="bd-ic" style="--c:#c026d3"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>100 dias de Evolumo <small style="background:#c026d3">ÉPICA</small></b><p>Use o app em 100 dias diferentes</p><div class="bd-bar"><em style="width:64%;background:#c026d3"></em></div><small class="bd-n">64 de 100</small></div></div><div class="bd l"><span class="bd-ic" style="--c:#f59e0b"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span><div><b>Um ano evoluindo <small style="background:#f59e0b">LENDÁRIA</small></b><p>Use o app em 365 dias diferentes</p><div class="bd-bar"><em style="width:18%;background:#f59e0b"></em></div><small class="bd-n">64 de 365</small></div></div></div></div>
+ </div>
+ <p class="dica">Demonstração com números de exemplo.</p>
+ <div class="meio"><p>Seu primeiro tijolo leva 1 toque.</p><a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis →</a></div>
+</div></section>
+
+<section class="rec"><div class="w">
+ <div class="tit sobe"><span class="tag">Recursos</span><h2>Tudo o que importa, sem complicar</h2></div>
+ <div class="bloco sobe"><div class="img"><img src="img/2_lua.webp" alt="Conversa com a LUA" loading="lazy" decoding="async" width="640" height="1174"></div><div><span class="tag">LUA</span><h3>Fale do seu jeito. A LUA anota.</h3><p>"Gastei 30 no mercado", "uber 18", "quanto gastei com lanche?". A LUA entende, lança e responde, e aprende as palavras que você usa.</p><ul><li>Lança gastos por voz ou texto</li><li>Responde quanto você gastou, quando e com o quê</li><li>Mostra padrões: dia mais caro, sono e gastos, fim de semana</li></ul></div></div>
+ <div class="bloco sobe"><div class="img"><img src="img/5_hab.webp" alt="Tela Hábitos" loading="lazy" decoding="async" width="640" height="1174"></div><div><span class="tag">Hábitos e metas</span><h3>Hábitos que viram conquistas</h3><p>Marque com um toque, acompanhe a sequência de dias e veja cada dia virar um tijolo da sua meta do ano.</p><ul><li>Hábitos diários ou algumas vezes por semana</li><li>Lembrete no horário que você escolher</li><li>Troféus, sequências e metas com prazo</li></ul></div></div>
+ <div class="bloco sobe"><div class="img"><img src="img/4_fin.webp" alt="Tela Finanças" loading="lazy" decoding="async" width="640" height="1174"></div><div><span class="tag">Finanças</span><h3>Saiba quanto você ainda pode gastar</h3><p>Saldo livre do mês, contas para pagar e a previsão de como o mês vai fechar, antes de ele acabar.</p><ul><li>Contas do mês com lembrete</li><li>Gastos que se repetem todo mês são sugeridos sozinhos</li><li>Importa o extrato do banco (OFX ou CSV)</li></ul></div></div>
+ <div class="bloco sobe"><div class="img"><img src="img/6_analise.webp" alt="Análise da semana" loading="lazy" decoding="async" width="640" height="1174"></div><div><span class="tag">Inteligência Evolumo</span><h3>Sua semana explicada</h3><p>Onde foi o dinheiro, quais hábitos seguraram o ritmo e o que mudar na semana que vem, num plano de ação simples.</p><ul><li>Análise da semana completa</li><li>Plano de ação semanal</li><li>Alertas de saldo negativo e conta atrasada</li></ul></div></div>
+</div></section>
+
+<section class="priv"><div class="w">
+ <div class="sobe"><div class="cad" aria-hidden="true"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h2>Seus dados são seus</h2><p>O Evolumo guarda o que você registra no seu próprio celular. Nada de vender dados, nada de marketing no seu e-mail.</p></div>
+ <div class="itens sobe">
+  <div><b>No seu aparelho</b><span>Gastos, hábitos, metas e sono ficam no celular. No Premium, também numa cópia protegida na nuvem, no Brasil.</span></div>
+  <div><b>Sem inteligência artificial com seus dados</b><span>A LUA funciona por regras, no seu aparelho. Nada vai para empresas de IA.</span></div>
+  <div><b>Você no controle</b><span>Baixe ou apague tudo quando quiser, direto no app, seguindo a LGPD.</span></div>
+ </div>
+</div></section>
+
+<section class="planos" id="planos"><div class="w">
+ <div class="tit sobe"><span class="tag">Planos</span><h2>Comece grátis. Evolua quando quiser.</h2><p>Sem fidelidade. Cancele direto no app, quando quiser.</p></div>
+ <div class="pgrid sobe">
+  <div class="plano"><h3>Free</h3><div class="preco">R$ 0</div><div class="obs">Grátis para sempre, com anúncios</div><ul><li>Lançamentos, contas, metas, hábitos, estudos e sono sem limite</li><li>A LUA anota gastos por voz ou texto</li><li>Lembrete dos hábitos</li><li>Funciona sem internet</li></ul><a class="bt cin" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis</a></div>
+  <div class="plano top"><h3>Pro</h3><div class="preco">R$ 9,90 <small>/mês</small></div><div class="obs">7 dias grátis · cerca de R$ 0,33 por dia</div><ul><li>Tudo do Free, sem anúncios</li><li>A LUA responde e analisa seus gastos</li><li>Inteligência Evolumo: análise da semana</li><li>Plano de ação semanal</li><li>Alertas de saldo e contas</li></ul><a class="bt esc" href="https://pferreiradasilva08-afk.github.io/financas/">Testar 7 dias grátis</a><p class="letra">Depois, R$ 9,90/mês. Cancele quando quiser.</p></div>
+  <div class="plano"><h3>Premium</h3><div class="preco">R$ 19,90 <small>/mês</small></div><div class="obs">Para usar em mais de um aparelho</div><ul><li>Tudo do Pro</li><li>Cópia na nuvem com backup automático</li><li>O mesmo app no celular e no tablet</li><li>Troque de celular sem perder nada</li></ul><a class="bt cin" href="https://pferreiradasilva08-afk.github.io/financas/">Assinar Premium</a></div>
+ </div>
+ <div class="garantias"><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.5-2"/></svg></i>Sem fidelidade</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></svg></i>Cancele no app, sem atendente</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></i>Reembolso em até 7 dias</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></i>Dados no seu aparelho</span><span><i><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-3.5 8-10V5l-8-3-8 3v7c0 6.5 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg></i>Seguindo a LGPD</span></div>
+</div></section>
+
+<section class="duv" id="duvidas"><div class="w">
+ <h2>Dúvidas frequentes</h2>
+ <div class="lista">
+  <details><summary>Preciso pagar para usar?</summary><p>Não. O plano Free é grátis para sempre e já tem finanças, hábitos, metas, estudos, sono e a LUA para anotar gastos. Os planos pagos acrescentam análises, alertas e a nuvem.</p></details>
+  <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular e pode ser adicionado à tela de início como um app. A versão da Google Play está chegando.</p></details>
+  <details><summary>Meus dados ficam seguros?</summary><p>O que você registra fica no seu celular. No Premium, há também uma cópia protegida na nuvem, no Brasil, que só a sua conta acessa. Você pode baixar ou apagar tudo quando quiser.</p></details>
+  <details><summary>A LUA usa inteligência artificial?</summary><p>Não. A LUA funciona por regras, no seu aparelho, e aprende as palavras que você usa. Seus dados não vão para empresas de IA.</p></details>
+  <details><summary>Como cancelo a assinatura?</summary><p>No app, em Configurações → Meu plano → Cancelar assinatura. Sem multa e sem falar com atendente. O plano continua até o fim do período já pago.</p></details>
+  <details><summary>Posso pedir o dinheiro de volta?</summary><p>Sim, em até 7 dias depois do primeiro pagamento. É só escrever para suporte.evolumo@gmail.com.</p></details>
+ </div>
+</div></section>
+
+<section class="cta"><div class="w sobe">
+ <h2>Bora evoluir?</h2>
+ <p>Leva um minuto para começar. Sem cartão.</p>
+ <a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Começar grátis</a>
+</div></section>
+
+<div class="fixo" aria-label="Atalho para começar"><img src="img/icone.png" alt=""><div><b>Evolumo</b><small>Grátis · sem cartão</small></div><a class="bt pri" href="https://pferreiradasilva08-afk.github.io/financas/">Começar</a></div>
+</main>
 <footer class="rodape"><div class="w">
-  <span class="marca"><img src="img/icone.png" alt="">Evolumo</span>
-  <a href="../termos.html">Termos de uso</a><a href="../privacidade.html">Privacidade</a><a href="../excluir-conta.html">Excluir conta</a><a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>
-  <span style="width:100%;font-size:13px;opacity:.7">© 2026 Evolumo. Todos os direitos reservados. Imagens com dados de exemplo.</span>
+ <span class="marca"><img src="img/icone.png" alt="">Evolumo</span>
+ <a href="https://pferreiradasilva08-afk.github.io/financas/termos.html">Termos de uso</a>
+ <a href="https://pferreiradasilva08-afk.github.io/financas/privacidade.html">Privacidade</a>
+ <a href="https://pferreiradasilva08-afk.github.io/financas/excluir-conta.html">Excluir conta</a>
+ <a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>
+ <span class="selo-priv"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Seus dados ficam no seu celular</span>
+ <small>© 2026 Evolumo. Todos os direitos reservados. Imagens com dados de exemplo.</small>
 </div></footer>
 </body>
 </html>
