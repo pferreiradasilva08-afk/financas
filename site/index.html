@@ -564,6 +564,9 @@ section[id],div[id]{scroll-margin-top:76px}
 @media (prefers-reduced-motion:reduce){.telV{display:none}.tel .telImg{display:block}}
 .palco{height:auto;min-height:520px;padding-top:28px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.duv .todas{text-align:center;margin-top:18px}.duv .todas a{color:var(--roxo,#6d28d9);font-weight:800}
+.depoG{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.depoG figure{margin:0;padding:22px;border-radius:20px;background:#fff;border:1px solid #e7e2f5}.depoG blockquote{margin:0;font-size:17px;font-weight:600}.depoG figcaption{margin-top:10px;color:#5d5a72;font-size:14px}@media(max-width:720px){.depoG{grid-template-columns:1fr}}
+.rodape .vend{width:100%;opacity:.7}
 </style>
 </head>
 <body>
@@ -748,13 +751,25 @@ section[id],div[id]{scroll-margin-top:76px}
   <details><summary>Funciona no iPhone e no Android?</summary><p>Sim. O Evolumo abre no navegador de qualquer celular. Para usar como um app: no iPhone, abra no Safari, toque em Compartilhar e depois em "Adicionar à Tela de Início". No Android, abra no Chrome, toque nos três pontinhos e em "Adicionar à tela inicial".</p></details>
    <details><summary>Quando o app sai na Play Store?</summary><p>Em breve. Enquanto isso, você já pode usar tudo pelo navegador do celular. Quando a versão da Play Store sair, é só entrar com a mesma conta.</p></details>
    <details><summary>Como funciona o plano anual?</summary><p>Você paga uma vez por ano e economiza cerca de 2 meses: o Pro sai por R$ 99 por ano (cerca de R$ 8,25 por mês) e o Premium por R$ 199 por ano (cerca de R$ 16,58 por mês). Renova sozinho depois de 12 meses e você pode cancelar quando quiser, direto no app.</p></details>
-   <details><summary>Perco meus dados se trocar de celular?</summary><p>Não, se você se preparar. No Premium, seus dados ficam numa cópia protegida na nuvem e aparecem no celular novo assim que você entra na conta. No Free e no Pro, eles ficam só no aparelho: antes de trocar, vá em Configurações, toque em "Exportar backup" e, no celular novo, use "Restaurar backup".</p></details>
+   <details><summary>Perco meus dados se trocar de celular?</summary><p>Não, se você se preparar. No Premium, seus dados ficam numa cópia protegida na nuvem e aparecem no celular novo assim que você entra na conta. No Free e no Pro, eles ficam só no aparelho, mas é fácil levar: em Configurações → "Levar dados para outro aparelho", gere um código de 6 letras no celular antigo e digite no novo.</p></details>
   <details><summary>Meus dados ficam seguros?</summary><p>O que você registra fica no seu celular. No Premium, há também uma cópia protegida na nuvem, no Brasil, que só a sua conta acessa. Você pode baixar ou apagar tudo quando quiser.</p></details>
   <details><summary>A LUA usa inteligência artificial?</summary><p>Não. A LUA funciona por regras, no seu aparelho, e aprende as palavras que você usa. Seus dados não vão para empresas de IA.</p></details>
   <details><summary>Como cancelo a assinatura?</summary><p>No app, em Configurações → Meu plano → Cancelar assinatura. Sem multa e sem falar com atendente. O plano continua até o fim do período já pago.</p></details>
   <details><summary>Posso pedir o dinheiro de volta?</summary><p>Sim, em até 7 dias depois do primeiro pagamento. É só escrever para suporte.evolumo@gmail.com.</p></details>
  </div>
+ <p class="todas"><a href="perguntas.html">Ver todas as perguntas →</a></p>
 </div></section>
+
+<!-- DEPOIMENTOS: só publicar com frases reais e com permissão escrita de cada pessoa. Para ativar, tire este comentário e troque os textos.
+<section class="depo" id="depoimentos"><div class="w">
+ <h2>Quem usa, conta</h2>
+ <div class="depoG">
+  <figure><blockquote>“Frase real da pessoa.”</blockquote><figcaption>Nome, cidade</figcaption></figure>
+  <figure><blockquote>“Frase real da pessoa.”</blockquote><figcaption>Nome, cidade</figcaption></figure>
+  <figure><blockquote>“Frase real da pessoa.”</blockquote><figcaption>Nome, cidade</figcaption></figure>
+ </div>
+</div></section>
+-->
 
 <section class="cta"><div class="w sobe">
  <h2>Bora evoluir?</h2>
@@ -767,11 +782,13 @@ section[id],div[id]{scroll-margin-top:76px}
 <footer class="rodape"><div class="w">
  <span class="marca"><img src="img/icone.webp" alt="">Evolumo</span>
  <a href="sobre.html">Quem criou</a>
+ <a href="perguntas.html">Perguntas frequentes</a>
  <a href="https://evolumo.app.br/termos.html">Termos de uso</a>
  <a href="https://evolumo.app.br/privacidade.html">Privacidade</a>
  <a href="https://evolumo.app.br/excluir-conta.html">Excluir conta</a>
  <a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>
  <span class="selo-priv"><svg class="ix" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Seus dados ficam no seu celular</span>
+ <!-- VENDEDOR: preencher com os dados da empresa e tirar o comentário: <small class="vend">Evolumo · RAZÃO SOCIAL · CNPJ 00.000.000/0000-00</small> -->
  <small>© 2026 Evolumo. Todos os direitos reservados. Imagens com dados de exemplo.</small>
 </div></footer>
 <img class="px" src="https://culiuojpzjtvkzurcgku.supabase.co/functions/v1/evolumo/visita?p=site" alt="" width="1" height="1" referrerpolicy="unsafe-url">
