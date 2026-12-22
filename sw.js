@@ -1,7 +1,7 @@
 /* Evolumo: service worker.
    1) Abre sem internet: guarda o app no aparelho. Sempre tenta a versão nova primeiro (rede), e só usa a cópia guardada se estiver sem internet ou a rede demorar.
    2) Lembretes: recebe as notificações (do servidor do Evolumo ou do FAL). Lembrete sem texto vira "Faltam N hábitos hoje", lendo o resumo que o próprio app deixou no aparelho. */
-const CACHE = "evolumo-app-v2";
+const CACHE = "evolumo-app-v3";
 const BASE = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png", "icon-192.png", "icon-512.png"];
 const RESUMO = "__resumo-lembrete";
 
