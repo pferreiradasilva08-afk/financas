@@ -1,0 +1,10 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "br.com.evolumo.app",
+      "sha256_cert_fingerprints": ["C6:6C:3B:9F:5E:13:48:76:8B:39:02:CD:C0:78:40:D2:11:00:DE:C0:EA:6F:88:16:E6:7F:12:1D:A1:3A:EE:F5"]
+    }
+  }
+]
