@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-6Q5tHWIuuSGmBTT3Eb5hdWWI7Tfkgjh12tv1qvas7X0='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-Hw3GsmZUdu2DR6Fzrac8Cg5rvpaZg/o6Li3zkj3b8yU='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Painel do Evolumo</title>
 <link rel="icon" href="apple-touch-icon.png">
 <style>
@@ -43,6 +43,7 @@ main{max-width:1100px;margin:0 auto;padding:18px}
   <button type="button" data-aba="usuarios" aria-selected="false">Usuários</button>
   <button type="button" data-aba="avisos" aria-selected="false">Avisos no app</button>
   <button type="button" data-aba="faq" aria-selected="false">Perguntas frequentes</button>
+  <button type="button" data-aba="sugestoes" aria-selected="false">Sugestões</button>
   <button type="button" data-aba="erros" aria-selected="false">Erros</button>
 </div></nav>
 
@@ -119,6 +120,11 @@ h3{margin:24px 0 10px;font-size:17px}
   <div id="lFaq"></div><div class="row"><button type="button" class="bt" id="faqAdd">+ Pergunta</button><button type="button" class="bt pri" id="faqSalva" style="margin-left:auto">Salvar perguntas</button></div><div class="msg" id="mFaq"></div></div>
 </section>
 
+<section id="vSug" hidden>
+  <div class="bloco"><h3>Sugestões e erros mandados pelo app</h3><p class="small mute" style="margin:0 0 10px">O que as pessoas escreveram no botão "Mandar sugestão ou erro". Marque como lida depois de ver. Se tiver e-mail, a pessoa pediu resposta.</p>
+  <label class="small" style="display:flex;gap:8px;align-items:center;margin-bottom:10px"><input type="checkbox" id="sgNovas" checked style="width:auto"> Só as não lidas</label><div id="lSug"></div></div>
+</section>
+
 <section id="vErros" hidden>
   <div class="bloco"><h3>Erros nos últimos 30 dias</h3><p class="small mute" style="margin:0 0 10px">Mensagens técnicas de erro no celular das pessoas, sem dados pessoais. Se algo aparecer muitas vezes, copie e mande para o Claude.</p><div id="lErros"></div></div>
 </section>
@@ -156,7 +162,7 @@ $("#fLogin").onsubmit = async e => { e.preventDefault(); $("#mLogin").textConten
     $("#se").value = ""; entrouOk(); } catch (x) { $("#mLogin").textContent = x.message; } };
 $("#fAtivar").onsubmit = async e => { e.preventDefault(); try { if (await rpc("painel_reivindicar", { codigo: $("#cod").value })) entrouOk(); else $("#mAtivar").textContent = "Código errado ou já usado."; } catch (x) { $("#mAtivar").textContent = x.message; } };
 document.querySelectorAll("[data-aba]").forEach(b => b.onclick = () => abre(b.dataset.aba));
-const ABAS = { geral: ["vGeral", geral], usuarios: ["vUsuarios", convites], avisos: ["vAvisos", avisos], faq: ["vFaq", faq], erros: ["vErros", erros] };
+const ABAS = { geral: ["vGeral", geral], usuarios: ["vUsuarios", convites], avisos: ["vAvisos", avisos], faq: ["vFaq", faq], sugestoes: ["vSug", sugestoes], erros: ["vErros", erros] };
 function abre(a) { document.querySelectorAll("[data-aba]").forEach(b => b.setAttribute("aria-selected", b.dataset.aba === a)); mostra(ABAS[a][0]); Promise.resolve().then(ABAS[a][1]).catch(x => alert(x.message)); }
 
 async function geral() {
@@ -205,6 +211,11 @@ document.addEventListener("click", e => { let b = e.target.closest("[data-mv]");
   b = e.target.closest("[data-rm]"); if (b) { FAQ.splice(+b.dataset.rm, 1); pintaFaq(); } });
 $("#faqAdd").onclick = () => { FAQ.push({ p: "", r: "" }); pintaFaq(); const q = document.querySelectorAll("[data-c=p]"); q[q.length - 1].focus(); };
 $("#faqSalva").onclick = async () => { const m = $("#mFaq"); m.style.color = ""; const L = FAQ.map(q => ({ p: q.p.trim(), r: q.r.trim() })).filter(q => q.p && q.r); try { await rpc("painel_conteudo", { chave_nova: "faq", valor_novo: L }); m.style.color = "var(--verde)"; m.textContent = "Salvo! O app mostra as perguntas novas na próxima vez que abrir."; } catch (x) { m.textContent = x.message; } };
+const TIPO_SG = { sugestao: "💡 Sugestão", erro: "🐞 Erro", elogio: "💜 Elogio" };
+async function sugestoes() { const L = await rpc("painel_sugestoes", { p_so_novas: $("#sgNovas").checked });
+  $("#lSug").innerHTML = L.length ? L.map(x => `<div class="ficha" style="display:block;${x.lida ? "opacity:.6" : ""}"><b>${TIPO_SG[x.tipo] || esc(x.tipo)}</b> <span class="small mute">${dt(x.criado)} · ${esc(x.versao || "")}${x.tela ? " · tela " + esc(x.tela) : ""}</span><p style="white-space:pre-wrap;margin:6px 0">${esc(x.texto)}</p>${x.imagem && /^data:image\/jpeg;base64,/.test(x.imagem) ? `<a href="${x.imagem}" download="print-${x.id}.jpg"><img src="${x.imagem}" alt="Print" style="max-width:160px;max-height:220px;border-radius:10px;border:1px solid var(--line)"></a>` : ""}${x.email ? `<p class="small" style="margin:6px 0">Responder para: <a href="mailto:${esc(x.email)}?subject=${encodeURIComponent("Sua mensagem no Evolumo")}">${esc(x.email)}</a></p>` : ""}<p class="small mute" style="margin:6px 0 0;overflow-wrap:anywhere">${esc(x.aparelho || "")}</p><button type="button" data-sglida="${x.id}:${x.lida ? 0 : 1}" style="margin-top:8px">${x.lida ? "Marcar como não lida" : "Marcar como lida"}</button></div>`).join("") : '<p class="mute">Nenhuma mensagem por aqui.</p>'; }
+document.addEventListener("click", async e => { const b = e.target.closest("[data-sglida]"); if (!b) return; const [id, l] = b.dataset.sglida.split(":"); b.disabled = true; try { await rpc("painel_sugestao_lida", { p_id: +id, p_lida: l === "1" }); await sugestoes(); } catch (x) { b.disabled = false; } });
+document.addEventListener("change", e => { if (e.target.id === "sgNovas") sugestoes(); });
 async function erros() { const L = await rpc("painel_erros");
   $("#lErros").innerHTML = L.map(x => `<details class="ficha" style="display:block"><summary><b>${esc(x.msg || "(sem mensagem)")}</b><br><span class="small mute">${x.vezes} vez(es) · último ${dt(x.ultimo)} · ${esc(x.versao || "")} · tela ${esc(x.tela || "—")}</span></summary><pre style="white-space:pre-wrap;font-size:12px;margin:8px 0 0">${esc(x.pilha || "")}\n${esc(x.navegador || "")}</pre></details>`).join("") || '<p class="mute">Nenhum erro nos últimos 30 dias. 🎉</p>'; }
 if (ses) entrouOk(); else mostra("vLogin");
