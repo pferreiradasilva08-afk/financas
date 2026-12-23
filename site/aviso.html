@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aviso de lançamento · Evolumo</title>
+<meta name="theme-color" content="#6d28d9">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'none'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="img/icone.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--roxo:#6d28d9;--roxo2:#c026d3;--rosa:#ff2e7e;--tinta:#14112b;--mudo:#5d5a72;--suave:#f5f1ff}
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:24px 20px;font:17px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--tinta);background:radial-gradient(80% 70% at 85% 0%,rgba(255,46,126,.45),transparent 60%),linear-gradient(135deg,#6d28d9,#c026d3)}
+main{width:min(100%,460px);background:#fff;border-radius:28px;padding:36px 28px;text-align:center;box-shadow:0 30px 60px -24px rgba(20,0,60,.6)}
+main>img{width:64px;height:64px;border-radius:16px;margin:0 auto 18px;display:block}
+h1{font-size:30px;line-height:1.1;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+p{color:var(--mudo);margin:12px 0 0;text-wrap:pretty}
+.bt{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:22px;border:0;border-radius:14px;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;color:#fff;background:linear-gradient(135deg,var(--roxo),var(--roxo2))}
+.bt.cla{background:var(--suave);color:var(--roxo);margin-top:10px}
+.bt:focus-visible,a:focus-visible{outline:3px solid var(--rosa);outline-offset:2px}
+a{color:var(--roxo)}[hidden]{display:none!important}
+.m{display:none}.m:target{display:block}main:not(:has(.m:target)) .pad{display:block}
+</style>
+</head>
+<body>
+<main>
+<img src="img/icone.webp" alt="Evolumo">
+<section class="m" id="ok"><h1>Pronto, você está na lista</h1><p>Quando o app sair na loja que você escolheu, mandamos um e-mail com o link para baixar. Se ele não aparecer, confira a pasta de spam ou promoções.</p><a class="bt" href="https://evolumo.app.br/">Usar agora no navegador</a><a class="bt cla" href="./">Voltar ao site</a></section>
+<section class="m" id="email"><h1>Confira o seu e-mail</h1><p>O endereço parece incompleto. Ele precisa ter o formato voce@email.com.</p><a class="bt" href="./#avise">Voltar e tentar de novo</a></section>
+<section class="m" id="loja"><h1>Escolha o seu celular</h1><p>Marque Android, iPhone ou os dois, para a gente avisar da loja certa.</p><a class="bt" href="./#avise">Voltar e tentar de novo</a></section>
+<section class="m" id="espere"><h1>Muitos pedidos seguidos</h1><p>Espere 10 minutos e tente de novo.</p><a class="bt" href="./#avise">Voltar e tentar de novo</a></section>
+<section class="m" id="erro"><h1>Não deu certo agora</h1><p>Seu pedido não foi salvo. Tente de novo em alguns minutos ou escreva para <a href="mailto:suporte.evolumo@gmail.com">suporte.evolumo@gmail.com</a>.</p><a class="bt" href="./#avise">Voltar e tentar de novo</a></section>
+<section class="m" id="saiu"><h1>Você saiu da lista</h1><p>Seu e-mail foi apagado da lista de avisos. Você não vai receber o aviso de lançamento.</p><a class="bt" href="./">Ir para o site</a></section>
+<section class="m pad" id="inicio"><h1>Aviso de lançamento</h1><p>Deixe seu e-mail no site para saber quando o app sair.</p><a class="bt" href="./#avise">Ir para o site</a></section>
+</main>
+</body>
+</html>
