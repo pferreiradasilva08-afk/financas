@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-I14WB7ht3JgitehfaGGUhJMxIh/Bb2LdSYHvJYnCvJk='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-osbkpGoOSgFAGwMESTfwybHmObcIhLckpJWPTwdugGI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Painel do Evolumo</title>
 <link rel="icon" href="apple-touch-icon.png">
 <style>
@@ -119,6 +119,10 @@ h3{margin:24px 0 10px;font-size:17px}
 <section id="vLanc" hidden>
   <p class="small mute" style="margin:0 0 12px">Quem deixou o e-mail no site esperando o app. Quando o app estiver na loja de verdade, cole o link e toque em Avisar todo mundo. Os e-mails saem aos poucos, até 60 por dia.</p>
   <div class="duas" id="lLanc"></div><div class="msg" id="mLanc" role="status"></div>
+  <div class="bloco"><h3>Obrigado aos testadores</h3><p class="small mute" style="margin:0 0 10px">Quando você liberar o Android ali em cima, cada testador desta lista recebe um e-mail de agradecimento e vê os confetes com o nome dele no app. Antes disso, nada aparece.</p>
+  <div class="linhas" id="lTest" style="border:0;padding:0;margin-bottom:10px"></div>
+  <label class="small mute" for="tLista">Adicionar ou corrigir: um por linha, com o e-mail e depois o nome</label><textarea id="tLista" rows="4" placeholder="ana@gmail.com Ana"></textarea>
+  <div class="row"><button type="button" class="bt pri" id="tSalva">Salvar na lista</button><button type="button" class="bt" id="tTeste">Mandar um teste para mim</button></div><div class="msg" id="mTest" role="status"></div></div>
 </section>
 
 <section id="vFaq" hidden>
@@ -213,9 +217,18 @@ const LOJAS = { android: ["Android", "Google Play", "https://play.google.com/sto
 async function lanc() { const R = await rpc("painel_interessados");
   $("#lLanc").innerHTML = Object.keys(LOJAS).map(k => { const [n, loja, pad] = LOJAS[k], r = R[k], falta = r.total - r.enviados - r.recusados, l = (a, b) => `<div><span class="mute">${a}</span><b>${esc(b)}</b></div>`;
     return `<div class="bloco"><h3>${n}</h3><div class="ficha" style="margin:0 0 10px">${l("Esperando o aviso", falta)}${l("Já avisados (30 dias)", r.enviados)}${r.recusados ? l("E-mail não existe", r.recusados) : ""}${l("Situação", r.liberado ? "enviando desde " + dt(r.liberado) : "aguardando o lançamento")}</div>
-    <label class="small mute" for="lk_${k}">Link na ${loja}</label><input id="lk_${k}" type="url" value="${esc(r.link || pad)}" placeholder="https://"><div class="row"><button type="button" class="bt" data-lt="${k}">Mandar um teste para mim</button>${r.liberado ? `<button type="button" class="bt del" data-lp="${k}">Pausar envio</button>` : `<button type="button" class="bt pri" data-la="${k}">Avisar todo mundo</button>`}</div></div>`; }).join(""); }
+    <label class="small mute" for="lk_${k}">Link na ${loja}</label><input id="lk_${k}" type="url" value="${esc(r.link || pad)}" placeholder="https://"><div class="row"><button type="button" class="bt" data-lt="${k}">Mandar um teste para mim</button>${r.liberado ? `<button type="button" class="bt del" data-lp="${k}">Pausar envio</button>` : `<button type="button" class="bt pri" data-la="${k}">Avisar todo mundo</button>`}</div></div>`; }).join(""); await testadores(); }
+async function testadores() { const L = await rpc("painel_testadores");
+  $("#lTest").innerHTML = L.map(t => `<div style="flex-wrap:wrap"><span style="flex:1 1 200px;overflow-wrap:anywhere"><b>${esc(t.nome || "Sem nome")}</b><br><span class="small mute">${esc(t.email)} · ${t.enviado ? "e-mail enviado em " + dt(t.enviado) : t.tentativas >= 5 ? "e-mail não existe" : "e-mail ainda não enviado"}${t.conta ? "" : " · sem conta no app com este e-mail"}</span></span><button type="button" class="bt del" data-tt="${esc(t.email)}">Tirar</button></div>`).join("") || '<p class="mute">Nenhum testador na lista.</p>'; }
+$("#tSalva").onclick = async () => { const m = $("#mTest"), l = [], ruins = []; m.style.color = "";
+  for (const x of $("#tLista").value.split("\n").map(s => s.trim()).filter(Boolean)) { const g = x.match(/^([^\s,;<>"']+@[^\s,;<>"']+\.[a-z]{2,})[\s,;]*(.*)$/i); if (g) l.push({ email: g[1], nome: g[2].trim().slice(0, 40) }); else ruins.push(x); }
+  if (ruins.length || !l.length) { m.textContent = ruins.length ? "Não entendi: " + ruins[0] : "Escreva pelo menos um e-mail."; return; }
+  try { await rpc("painel_testadores_salva", { lista: l }); $("#tLista").value = ""; await testadores(); m.style.color = "var(--verde)"; m.textContent = "Lista salva."; } catch (x) { m.textContent = x.message; } };
+$("#tTeste").onclick = async () => { const m = $("#mTest"), b = $("#tTeste"); m.style.color = ""; m.textContent = ""; b.disabled = true;
+  try { const r = await fetch(URL_SB + "/functions/v1/obrigado", { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + await token(), "Content-Type": "application/json" }, body: "{}" }), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.erro || "O teste não saiu. Tente de novo."); m.style.color = "var(--verde)"; m.textContent = "Teste enviado para " + d.para + "."; } catch (x) { m.textContent = x.message; } b.disabled = false; };
+document.addEventListener("click", async e => { const b = e.target.closest("[data-tt]"); if (!b || !confirm("Tirar " + b.dataset.tt + " da lista?")) return; try { await rpc("painel_testador_tira", { email_tira: b.dataset.tt }); await testadores(); } catch (x) { $("#mTest").textContent = x.message; } });
 document.addEventListener("click", async e => { const b = e.target.closest("[data-lt],[data-la],[data-lp]"); if (!b) return; const m = $("#mLanc"), { lt, la, lp } = b.dataset, k = lt || la || lp, link = $("#lk_" + k).value.trim(); m.style.color = ""; m.textContent = "";
-  if (la && !confirm("O app para " + LOJAS[k][0] + " já dá para baixar neste link?\n\n" + link + "\n\nO e-mail vai para todo mundo que pediu e não dá para desfazer.")) return;
+  if (la && !confirm("O app para " + LOJAS[k][0] + " já dá para baixar neste link?\n\n" + link + "\n\nO e-mail vai para todo mundo que pediu" + (la === "android" ? ", e os testadores recebem o agradecimento" : "") + ". Não dá para desfazer.")) return;
   b.disabled = true;
   try {
     if (lt) { const r = await fetch(URL_SB + "/functions/v1/evolumo/aviso-teste", { method: "POST", headers: { apikey: CHAVE, Authorization: "Bearer " + await token(), "Content-Type": "application/json" }, body: JSON.stringify({ plataforma: k, link }) }), d = await r.json().catch(() => ({})); if (!r.ok) throw new Error(d.erro || "O teste não saiu. Tente de novo."); m.textContent = "Teste enviado para " + d.para + "."; }
