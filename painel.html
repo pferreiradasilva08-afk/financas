@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-osbkpGoOSgFAGwMESTfwybHmObcIhLckpJWPTwdugGI='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'sha256-mHB5BCa0m1D5eLXnNPmw3p3gAid1QvJ071SHjRHC6EM='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src https://culiuojpzjtvkzurcgku.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
 <title>Painel do Evolumo</title>
 <link rel="icon" href="apple-touch-icon.png">
 <style>
@@ -218,7 +218,7 @@ async function lanc() { const R = await rpc("painel_interessados");
   $("#lLanc").innerHTML = Object.keys(LOJAS).map(k => { const [n, loja, pad] = LOJAS[k], r = R[k], falta = r.total - r.enviados - r.recusados, l = (a, b) => `<div><span class="mute">${a}</span><b>${esc(b)}</b></div>`;
     return `<div class="bloco"><h3>${n}</h3><div class="ficha" style="margin:0 0 10px">${l("Esperando o aviso", falta)}${l("Já avisados (30 dias)", r.enviados)}${r.recusados ? l("E-mail não existe", r.recusados) : ""}${l("Situação", r.liberado ? "enviando desde " + dt(r.liberado) : "aguardando o lançamento")}</div>
     <label class="small mute" for="lk_${k}">Link na ${loja}</label><input id="lk_${k}" type="url" value="${esc(r.link || pad)}" placeholder="https://"><div class="row"><button type="button" class="bt" data-lt="${k}">Mandar um teste para mim</button>${r.liberado ? `<button type="button" class="bt del" data-lp="${k}">Pausar envio</button>` : `<button type="button" class="bt pri" data-la="${k}">Avisar todo mundo</button>`}</div></div>`; }).join(""); await testadores(); }
-async function testadores() { const L = await rpc("painel_testadores");
+async function testadores() { let L; try { L = await rpc("painel_testadores"); } catch (x) { $("#lTest").innerHTML = '<p class="mute">Não consegui abrir a lista de testadores.</p>'; return; }
   $("#lTest").innerHTML = L.map(t => `<div style="flex-wrap:wrap"><span style="flex:1 1 200px;overflow-wrap:anywhere"><b>${esc(t.nome || "Sem nome")}</b><br><span class="small mute">${esc(t.email)} · ${t.enviado ? "e-mail enviado em " + dt(t.enviado) : t.tentativas >= 5 ? "e-mail não existe" : "e-mail ainda não enviado"}${t.conta ? "" : " · sem conta no app com este e-mail"}</span></span><button type="button" class="bt del" data-tt="${esc(t.email)}">Tirar</button></div>`).join("") || '<p class="mute">Nenhum testador na lista.</p>'; }
 $("#tSalva").onclick = async () => { const m = $("#mTest"), l = [], ruins = []; m.style.color = "";
   for (const x of $("#tLista").value.split("\n").map(s => s.trim()).filter(Boolean)) { const g = x.match(/^([^\s,;<>"']+@[^\s,;<>"']+\.[a-z]{2,})[\s,;]*(.*)$/i); if (g) l.push({ email: g[1], nome: g[2].trim().slice(0, 40) }); else ruins.push(x); }
